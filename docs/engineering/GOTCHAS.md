@@ -2,3 +2,61 @@
 
 Use the Task-ID trailer to resolve the associated commit with
 `git log --format=%H --grep='^Task-ID: TASK$'`. Keep sensitive diagnostics local.
+
+## sqlite.closed-overlap.legacy-accepted
+
+Spec 06 originally constrained only open rows. In SQLite 3.55.0 the
+v2 fixture accepted an overlapping closed segment. Run
+`python3 Preflight/SQL/test_storage.py Storage.test_full_migrations_and_legacy_regression`.
+The third migration rejects conflicting history and rolls back without
+deleting it. Fix the source data before retrying. Commit 9e36ec6 adds
+[portable tests](../../evidence/P0-SQL.json). fd3dc2c reproduces the
+upgrade rollback under GRDB. The same migration blocks session deletion
+while independent thoughts still need their session shell.
+
+## swiftpm.swiftbuild.property-list
+
+On this Command Line Tools installation, `swift build --package-path Preflight/GRDB`
+reported “Unknown error parsing property list” during build system startup.
+Dependency resolution succeeded. The same lock builds with
+`Preflight/GRDB/run.sh` using the explicitly selected deprecated native
+build system. [fd3dc2c](../../evidence/P0-GRDB.json) verifies the workaround.
+The underlying SwiftBuild problem remains unresolved pending full Xcode.
+
+## sdk.codesign.entitlements-format
+
+The local codesign text display of entitlements was not a plist and
+plistlib raised InvalidFileException. Request XML explicitly and compare
+the decoded entitlements. Run `python3 Preflight/SDK/run.py` on the tested
+host. [401ea56](../../evidence/P0-SDK.json) verifies the sandbox probe.
+This does not establish distribution entitlements.
+
+## speech.converter.end-of-file
+
+Both local test voices failed with NSOSStatusErrorDomain -39 when the
+converter asked for more frames than remained. Installed locales alone
+could not prevent this failure. Limit the final read to remaining frames
+and explicitly signal end of stream. Run `python3 Preflight/SDK/run.py`.
+[d596ef0](../../evidence/P0-STREAM.json) verifies progressive results and
+finalization for both synthetic fixtures.
+
+## audio.tap.silent-global
+
+A successful Core Audio start did not prove nonzero delivery. The initial
+spoken-count attempt did not establish active rendering. The PID-scoped
+fixture waits for the child's player clock to advance before opening a tap.
+An initial lifetime check failed even with signal. Keeping the child alive
+but muted during teardown repaired that check in cf41bd2. Global capture
+remained inconclusive in 19e9939. See [observations](EXPERIMENTS.md) and
+the authorized commands in [the probe guide](../../Preflight/SDK/README.md).
+Do not attribute global silence to any single cause or retry automatically.
+
+## journal.interrupted-evidence-write
+
+A crash between writing the evidence and appending VERIFIED left no
+recorded checksum for a retry. Preserve a local copy first and recognize
+only identical interrupted writes. Revalidate from scratch. Unknown files
+remain untouched. [072cb7e](../../evidence/P0-RECOVERY.json) tests that
+boundary and dirty worktree protection with
+`python3 -m unittest -v tools.test_state`. A competing journal process
+receives a lock error. Wait for the owner to finish and replay status.
