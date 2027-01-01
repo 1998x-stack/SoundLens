@@ -1,0 +1,30 @@
+{
+  "taskID": "P0-KEY",
+  "parent": "52c18290c5daea3312997c021ba382d2a96aac76",
+  "testedTree": "967e63ecda1f82b6cbed2c3452b51edf3ef7904f",
+  "runs": [
+    {
+      "command": "Preflight/SDK/shortcut.sh",
+      "output": "registered Control-Option-Shift-9\nshortcut and handler removed\n",
+      "exitCode": 0
+    },
+    {
+      "command": "Preflight/SDK/shortcut.sh --self-test",
+      "output": "registered Control-Option-Shift-9\nin-process fixture accepted=true, different ID rejected\nshortcut and handler removed\n",
+      "exitCode": 0
+    },
+    {
+      "command": "xcrun --sdk macosx26.5 swiftc -target arm64-apple-macosx26.0 -swift-version 6 -warnings-as-errors -parse-as-library -typecheck Preflight/SDK/HotKey.swift",
+      "output": "",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-U04-1",
+    "R-U02-1"
+  ],
+  "tests": [
+    "T-U04-1",
+    "T-U02-1"
+  ]
+}
