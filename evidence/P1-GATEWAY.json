@@ -1,0 +1,28 @@
+{
+  "taskID": "P1-GATEWAY",
+  "parent": "f827c4dff1fff95ccdb4ad80619f78591f48f5de",
+  "testedTree": "9def544653ed187e6393d20abe5241e469901aeb",
+  "runs": [
+    {
+      "command": "python3.12 Tests/IntelligenceTests/provider.py",
+      "output": "{\"details\": {\"keyedRedirect\": true, \"requestCounts\": {\"/auth\": 1, \"/bad\": 1, \"/cancel\": 1, \"/credential\": 1, \"/large\": 1, \"/ok\": 3, \"/redirect\": 1, \"/retry\": 2}}, \"observed\": {\"authHeader\": false, \"forwardedBytes\": 0, \"localSuccess\": true}, \"test\": \"T-K01-4\"}\n{\"observed\": {\"thoughtBytesBefore\": 0, \"thoughtIncludedAfter\": true}, \"test\": \"T-U05-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D02-2",
+    "R-D02-3",
+    "R-K01-2",
+    "R-K01-3",
+    "R-K01-4",
+    "R-U05-3"
+  ],
+  "tests": [
+    "T-D02-2",
+    "T-D02-3",
+    "T-K01-2",
+    "T-K01-3",
+    "T-K01-4",
+    "T-U05-3"
+  ]
+}
