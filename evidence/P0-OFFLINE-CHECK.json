@@ -1,0 +1,30 @@
+{
+  "taskID": "P0-OFFLINE-CHECK",
+  "parent": "94049f4fff0e22de6548a23717e31ed789fbe7e1",
+  "testedTree": "951f2c879bfa50ab4d0b0d7d0bec686ef72bb160",
+  "runs": [
+    {
+      "command": "python3 -m unittest -v Preflight.SDK.test_offline",
+      "output": "test_probe_must_succeed (Preflight.SDK.test_offline.OfflineChecks.test_probe_must_succeed) ... ok\ntest_reconnected_after_start (Preflight.SDK.test_offline.OfflineChecks.test_reconnected_after_start) ... ok\ntest_refuse_reachable_or_unknown_before_launch (Preflight.SDK.test_offline.OfflineChecks.test_refuse_reachable_or_unknown_before_launch) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/sbin/scutil -r 0.0.0.0",
+      "output": "Reachable\n",
+      "exitCode": 0
+    },
+    {
+      "command": "/usr/sbin/scutil -r ::",
+      "output": "Reachable\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S01-1",
+    "R-S02-1"
+  ],
+  "tests": [
+    "T-S01-1",
+    "T-S02-1"
+  ]
+}
