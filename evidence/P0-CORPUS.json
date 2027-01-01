@@ -1,0 +1,32 @@
+{
+  "taskID": "P0-CORPUS",
+  "parent": "c595c4c3e9dc8a022aa704da8b965abc2c816701",
+  "testedTree": "8f34c2b36b1bdbb2953324bdfa0311dbea6647f0",
+  "runs": [
+    {
+      "command": "python3.12 Benchmarks/corpus.py",
+      "output": "{\"sha256\": \"1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf\", \"clips\": 24, \"seconds\": 239.345}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 Benchmarks/test_metrics.py",
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.010s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 Benchmarks/check.py",
+      "output": "{\"details\": {\"clips\": 24, \"sessionOverlapRejected\": true, \"sha256\": \"1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf\"}, \"observed\": {\"acceptedHashMismatches\": 0, \"missingPermissionRejected\": true, \"overlapRejected\": true}, \"test\": \"T-E02-1\"}\n{\"details\": {\"after\": {\"deletions\": 22, \"insertions\": 0, \"macro\": 0.07333333333333333, \"micro\": 0.03338391502276176, \"sessions\": 4, \"substitutions\": 0, \"units\": 659}, \"before\": {\"deletions\": 0, \"insertions\": 0, \"macro\": 0.0, \"micro\": 0.0, \"sessions\": 4, \"substitutions\": 0, \"units\": 659}, \"failureErrors\": {\"deletions\": 22, \"insertions\": 0, \"substitutions\": 0, \"units\": 22}, \"fixture\": \"reference-fault\", \"heldOut\": 22, \"paired\": {\"delta\": 0.07333333333333333, \"interval95\": [0.0, 0.22], \"resamples\": 10000, \"seed\": 42, \"sessions\": 4}, \"sha256\": \"1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf\"}, \"observed\": {\"failuresDropped\": 0, \"intervalReported\": true, \"resamples\": 10000, \"seed\": 42, \"unmatchedInputs\": 0}, \"test\": \"T-E02-2\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E02-1",
+    "R-E02-2",
+    "R-P06-2"
+  ],
+  "tests": [
+    "T-E02-1",
+    "T-E02-2",
+    "T-P06-2"
+  ]
+}
