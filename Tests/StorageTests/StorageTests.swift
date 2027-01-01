@@ -187,3 +187,164 @@ struct StorageTests {
         }
     }
 }
+
+extension StorageTests {
+    @Test func exportRoundTrip() throws {
+        try fixture { library, dir in
+            try populate(library)
+            let raw = try #require(library.search("quartz").first)
+            try library.pool.write { db in
+                try db.execute(sql: """
+                    INSERT INTO transcript_revisions VALUES('rev',?,1,'ai','quartz revised','test',NULL)
+                    """, arguments: [raw.id])
+                try Library.index(db, id: "rev", kind: "revision", text: "quartz revised")
+            }
+            let output = dir.appending(path: "export")
+            try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
+            var readable = 0, captions = 0, ids = false
+            for format in ExportFormat.allCases {
+                let bytes = try library.export(session: "s", format: format)
+                let dest = output.appending(path: "text." + format.rawValue)
+                try bytes.write(to: dest)
+                let text = try String(contentsOf: dest, encoding: .utf8)
+                switch format {
+                case .json:
+                    struct Snapshot: Decodable {
+                        let timeline, thoughtFinals: [Entry]
+                        let schemaVersion: Int
+                    }
+                    let file = try JSONDecoder().decode(Snapshot.self, from: bytes)
+                    ids = try file.timeline == library.timeline(session: "s")
+                    try #require(ids && file.schemaVersion == 1 && file.thoughtFinals.count == 2)
+                    #expect(file.timeline.first { $0.id == "rev" }?.parent == raw.id)
+                case .md, .txt:
+                    try #require([raw.id, "00:00:01.000", "00:00:02.000", "quartz revised", "Chapter one",
+                                  "memory point", "source=" + raw.id].allSatisfy(text.contains))
+                case .srt, .vtt:
+                    let timings = text.components(separatedBy: "\n").filter { $0.contains(" --> ") }
+                    let expected = [1,3,4].map { i in
+                        let tick = format == .srt ? ",000" : ".000"
+                        return "00:00:0\(i)\(tick) --> 00:00:0\(i+1)\(tick)"
+                    }
+                    try #require(timings == expected && text.contains("[Thought] memory") && !text.contains("revised"))
+                    captions += 1
+                }
+                readable += 1
+            }
+            let files = try FileManager.default.contentsOfDirectory(at: output, includingPropertiesForKeys: nil)
+            let audio = files.filter { ExportFormat(rawValue:$0.pathExtension) == nil }.count
+            try report("T-D03-1", ["readableFormats":readable,"jsonIDsPreserved":ids,
+                                    "captionTimingValid":captions == 2,"audioFiles":audio])
+        }
+    }
+
+    @Test func backupUnderWrite() throws {
+        try fixture { library, dir in
+            try populate(library)
+            try library.pool.write { db in
+                try db.execute(sql: """
+                    INSERT INTO consent_grants VALUES('grant','https://example.invalid','session','s',1,0,NULL);
+                    INSERT INTO audio_chunks VALUES('c','a',1,0,1,16000,1,1,'privateChunk.caf',NULL,4,'ready');
+                    INSERT INTO ai_jobs(id,segment_id,idempotency_key,snapshot_json,consent_generation,state)
+                        VALUES('j','g','k','privateSnapshot',1,'pending');
+                    """)
+            }
+            let backup = dir.appending(path:"copy.zip")
+            let start = DispatchSemaphore(value:0)
+            let finish = DispatchSemaphore(value:0)
+            let writer = DispatchGroup()
+            writer.enter()
+            DispatchQueue.global().async {
+                defer { writer.leave() }
+                do {
+                    try library.pool.write { db in
+                        try db.execute(sql: "INSERT INTO bookmarks VALUES('later','s',9,'in-flight')")
+                        start.signal()
+                        guard finish.wait(timeout: .now() + 10) == .success else { throw LibraryError.invalidState }
+                    }
+                } catch { Issue.record("Concurrent WAL writer failed") }
+            }
+            try #require(start.wait(timeout: .now() + 5) == .success)
+            do { try library.backup(to:backup) }
+            catch { finish.signal(); throw error }
+            finish.signal()
+            try #require(writer.wait(timeout: .now() + 5) == .success)
+            #expect(try library.timeline(session:"s").contains(where: { $0.id == "later" }))
+            let data = try Archive.unpack(from: backup)
+            for canary in ["privateChunk.caf","privateSnapshot","in-flight"] {
+                #expect(data.range(of: Data(canary.utf8)) == nil)
+            }
+            let restored = try Library(root:dir.appending(path:"copy"))
+            try restored.restore(from: backup)
+            let metrics = try restored.pool.read { db in
+                (try String.fetchOne(db, sql:"PRAGMA integrity_check") ?? "",
+                 try Int.fetchOne(db, sql:"SELECT count(*) FROM bookmarks WHERE id='later'") ?? -1,
+                 try Int.fetchOne(db, sql:"SELECT count(*) FROM consent_grants WHERE revoked_at IS NULL") ?? -1,
+                 try Int.fetchOne(db, sql:"SELECT count(*) FROM audio_chunks") ?? -1)
+            }
+            #expect(metrics.0 == "ok" && metrics.1 == 0 && metrics.2 == 0 && metrics.3 == 0)
+            try report("T-D03-2",["integrity":metrics.0,"partialRows":metrics.1,
+                                   "restoredActiveGrants":metrics.2,"temporaryFiles":metrics.3])
+        }
+    }
+
+    @Test func rejectUnsafeArchiveAndMigrate() throws {
+        try fixture { library, dir in
+            try populate(library)
+            let current = try library.export(session:"s", format:.json)
+            let oldURL = dir.appending(path:"old.sqlite3")
+            let old = try DatabaseQueue(path:oldURL.path)
+            try Schema.migrator.migrate(old, upTo:"guards")
+            try old.write { db in
+                try db.execute(sql:"""
+                    INSERT INTO sessions VALUES('old',0,'saved',0);
+                    INSERT INTO segments VALUES('sg','old',0,5,'Demo');
+                    INSERT INTO source_intervals VALUES('src','old',1,'external',0,5);
+                    INSERT INTO transcript_units VALUES('unit','old','sg','src','evt',0,4,'amethyst');
+                    """)
+            }
+            try old.close()
+            let bytes = try Archive.pack(Data(contentsOf: oldURL))
+            let source = dir.appending(path:"legacy.zip")
+            try bytes.write(to: source)
+            var traversal = bytes
+            let central = try #require(bytes.range(of:Data([0x50,0x4b,0x01,0x02]),options:.backwards))
+            var link = bytes
+            link[central.lowerBound+5] = 3 // Unix host
+            link[central.lowerBound+41] = 0xa1 // symlink mode
+            traversal.replaceSubrange(30..<33, with: Data("../".utf8))
+            var corrupt = bytes
+            corrupt[100] ^= 1
+            var huge = bytes
+            huge.replaceSubrange(22..<26, with: Data(repeating: 255, count:4))
+            let extra = try DatabaseQueue(path: oldURL.path)
+            try extra.write { try $0.execute(sql: "CREATE TABLE altered(x TEXT)") }
+            try extra.close()
+            let unexpected = try Archive.pack(Data(contentsOf:oldURL))
+            let invalid = dir.appending(path:"invalid.zip")
+            var accepted = 0, changed = 0
+            func reject(_ kind:String) throws {
+                do { try library.restore(from:invalid); accepted += 1; print("Unexpectedly accepted",kind) }
+                catch { /* expected rejection, verify active database independently */ }
+                if try library.export(session:"s",format:.json) != current { changed += 1 }
+            }
+            for (kind,bytes) in [("path",traversal),("corrupt",corrupt),("size",huge),("schema",unexpected),("linkEntry",link)] {
+                try bytes.write(to:invalid)
+                try reject(kind)
+            }
+            let file = try FileHandle(forWritingTo:invalid)
+            try file.truncate(atOffset:UInt64(Archive.limit+4096))
+            try file.close()
+            try reject("oversizedFile")
+            try FileManager.default.removeItem(at:invalid)
+            try FileManager.default.createSymbolicLink(at:invalid,withDestinationURL:source)
+            try reject("symlink")
+            try library.restore(from: source)
+            let fk = try library.pool.read { try Row.fetchAll($0, sql:"PRAGMA foreign_key_check").count }
+            let rebuilt = try library.search("amethyst").map(\.id) == ["unit"]
+            #expect(accepted == 0 && changed == 0 && fk == 0 && rebuilt)
+            try report("T-D03-3",["invalidAccepted":accepted,"liveChangesBeforeConfirm":changed,
+                                   "foreignKeyErrors":fk,"ftsRebuilt":rebuilt])
+        }
+    }
+}

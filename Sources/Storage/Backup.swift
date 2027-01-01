@@ -1,4 +1,5 @@
 import CryptoKit
+import Darwin
 import Foundation
 import GRDB
 import zlib
@@ -51,12 +52,16 @@ enum Archive {
     }
 
     static func unpack(from url: URL) throws -> Data {
-        let file = try FileHandle(forReadingFrom: url)
+        // URL resource values can be stale after a path replacement. Check the
+        // actual descriptor, never follow the last component or block on a FIFO.
+        guard url.isFileURL else { throw LibraryError.invalidBackup }
+        let fd = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
+        guard fd >= 0 else { throw LibraryError.invalidBackup }
+        let file = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
         defer { try? file.close() }
         var info = stat()
         guard fstat(file.fileDescriptor,&info) == 0, (info.st_mode & S_IFMT) == S_IFREG,
               info.st_size <= limit + 1024, info.st_size > 1024,
-              try url.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == false,
               let zip = try file.read(upToCount: limit+1025), zip.count == info.st_size
         else { throw LibraryError.invalidBackup }
         let size = zip.withUnsafeBytes { Int(UInt32(littleEndian: $0.loadUnaligned(fromByteOffset: 22, as: UInt32.self))) }

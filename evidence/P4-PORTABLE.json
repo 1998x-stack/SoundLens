@@ -1,0 +1,32 @@
+{
+  "taskID": "P4-PORTABLE",
+  "parent": "52476227786099d00b7d5ff261e3049d4279a324",
+  "testedTree": "064842f5d84364a6ac260fda779ca7f2d2427be1",
+  "runs": [
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.80s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite StorageTests started.\n◇ Test syntheticRetrieval() started.\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":0.90529199999999999,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.5026670000000002,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":1}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":0.97887500000000005,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":1.7857909999999999,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":2}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":0.81387500000000002,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":0.88283299999999998,\"queries\":200,\"rebuilt\":true,\"Recall@10\":1,\"seed\":42,\"trial\":3}\n✔ Test syntheticRetrieval() passed after 1.269 seconds.\n◇ Test frozenMigrations() started.\n✔ Test frozenMigrations() passed after 0.002 seconds.\n◇ Test immutableFinalAndReplay() started.\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n✔ Test immutableFinalAndReplay() passed after 0.011 seconds.\n◇ Test segmentAndSourceBoundary() started.\n✔ Test segmentAndSourceBoundary() passed after 0.013 seconds.\n◇ Test atomicRollbackAndSearch() started.\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n✔ Test atomicRollbackAndSearch() passed after 0.012 seconds.\n◇ Test searchAndNormalization() started.\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n✔ Test searchAndNormalization() passed after 0.019 seconds.\n◇ Test interruptedThought() started.\n✔ Test interruptedThought() passed after 0.011 seconds.\n◇ Test forgetAndRestore() started.\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n✔ Test forgetAndRestore() passed after 0.048 seconds.\n◇ Test exportRoundTrip() started.\n{\"observed\":{\"audioFiles\":0,\"captionTimingValid\":true,\"jsonIDsPreserved\":true,\"readableFormats\":5},\"test\":\"T-D03-1\"}\n✔ Test exportRoundTrip() passed after 0.015 seconds.\n◇ Test backupUnderWrite() started.\n{\"observed\":{\"integrity\":\"ok\",\"partialRows\":0,\"restoredActiveGrants\":0,\"temporaryFiles\":0},\"test\":\"T-D03-2\"}\n✔ Test backupUnderWrite() passed after 0.032 seconds.\n◇ Test rejectUnsafeArchiveAndMigrate() started.\n{\"observed\":{\"foreignKeyErrors\":0,\"ftsRebuilt\":true,\"invalidAccepted\":0,\"liveChangesBeforeConfirm\":0},\"test\":\"T-D03-3\"}\n✔ Test rejectUnsafeArchiveAndMigrate() passed after 0.041 seconds.\n✔ Suite StorageTests passed after 1.480 seconds.\n✔ Test run with 11 tests in 1 suite passed after 1.480 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D03-1",
+    "R-D03-2",
+    "R-D03-3",
+    "R-D02-4",
+    "R-K03-1",
+    "R-K03-2",
+    "R-K03-3",
+    "R-K04-1"
+  ],
+  "tests": [
+    "T-D03-1",
+    "T-D03-2",
+    "T-D03-3",
+    "T-D02-4",
+    "T-K03-1",
+    "T-K03-2",
+    "T-K03-3",
+    "T-K04-1"
+  ]
+}
