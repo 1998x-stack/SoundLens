@@ -1,0 +1,7 @@
+# E04 — Persistent evidence-driven delivery
+
+Status: Accepted, 2027-01-01.
+
+Decision: D+ — 纵向切片 + 持久化执行 + 证据驱动持续工程 + 强制发布门槛。
+
+Preserve all 31 prior ADRs and unsuperseded supplements. Audit repository and actual SDK feasibility first; deliver runnable vertical slices: native capture, Apple ASR, continuous sessions and Thought Capture, local knowledge/BM25/export/backup, optional AI, hardening and release. Test throughout. Maintain recoverable .state/ task journal, checkpoint, evidence and blockers; reconcile Git HEAD and task IDs after interruption. DONE requires implementation, real validation, evidence and commit. Bounded repair attempts; continue independent unblocked tasks. Deduplicate GOTCHAS, record experiments and handoff. At most three coordinated subagents, no conflicting edits. Separate verified commits, proposed feat/soundlens-mvp branch, no force push, no secrets/audio/models/database in Git. Trace every requirement to ADR, implementation, test and evidence. Release gates cover build, core features, no-AI, ASR, AI, retrieval, privacy, recovery, performance, endurance, traceability and installation/distribution. Never claim tests or signing without evidence; external prerequisites remain blocked. Produce consolidated specifications, roadmap, acceptance matrix, AGENTS.md and English Codex prompt. Proposed file names and milestones may adapt to actual repository. No implementation or benchmark claimed.
