@@ -1,0 +1,28 @@
+{
+  "taskID": "P6-SOURCES",
+  "parent": "92604e4ef7e542621e15e10e34293eb4a1558f68",
+  "testedTree": "fdd0094409c63c8154f052570dd6687613dc6ecf",
+  "runs": [
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter ProvenanceTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (1.00s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite ProvenanceTests started.\n◇ Test stableItemsAndLatestProjection() started.\n{\"observed\":{\"firstVersions\":2,\"itemIDs\":2,\"searchableItems\":2,\"secondVersions\":1},\"test\":\"T-K02-1\"}\n✔ Test stableItemsAndLatestProjection() passed after 0.054 seconds.\n◇ Test roundTripIDsAndRevisionScope() started.\n{\"observed\":{\"accepted\":1,\"mismatchesAccepted\":0,\"resolved\":1},\"test\":\"T-K02-2\"}\n{\"observed\":{\"changedIDs\":0,\"changedTimes\":0,\"resolved\":2},\"test\":\"T-P01-2\"}\n✔ Test roundTripIDsAndRevisionScope() passed after 0.020 seconds.\n◇ Test lateFinalAndCrossingCandidate() started.\n{\"observed\":{\"crossEpochAccepted\":false,\"oldFinalInMic\":false},\"test\":\"T-S02-2\"}\n✔ Test lateFinalAndCrossingCandidate() passed after 0.012 seconds.\n✔ Suite ProvenanceTests passed after 0.087 seconds.\n✔ Test run with 3 tests in 1 suite passed after 0.087 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P01-2",
+    "R-U03-2",
+    "R-K02-1",
+    "R-K02-2",
+    "R-S03-2",
+    "R-S02-2"
+  ],
+  "tests": [
+    "T-P01-2",
+    "T-U03-2",
+    "T-K02-1",
+    "T-K02-2",
+    "T-S03-2",
+    "T-S02-2"
+  ]
+}
