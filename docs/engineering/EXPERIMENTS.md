@@ -71,3 +71,15 @@ retry advanced the cursor once to 20. A response accepted in a positive
 control was rejected after deletion and on the restored copy. The independent
 thought survived. Search tests used synthetic rows only. The [audit](../../evidence/P0-NATIVE-CASES.json)
 now checks each reported observation against a single successful command.
+
+## P0-HOST
+
+Start bfbf9f36e91fa48a062af2feaea079b958f65448 matched the fetched branch.
+Fresh clone with no local journal. On arm64 16 GiB, 129 GiB free at audit,
+full Xcode 27.3 now builds the pinned MIT GRDB with default SwiftBuild.
+Run `bash tools/host.sh` for toolchain, migration, FTS, synthetic streaming
+and scale checks. Both host routes reachable. CLI microphone authorization
+undetermined, AX untrusted. App grants are separate. No TCC resets.
+The public repository already tracks an interview JSON. A limited pattern
+scan found no common token formats but cannot establish redaction. Exclude
+it from app resources, artifacts and future exports. Preserve history.

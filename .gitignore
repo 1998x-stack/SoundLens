@@ -41,3 +41,8 @@ corpus/
 models/
 credentials*
 secrets*
+assets/ChatGPT-*.json
+*.aifc
+*.raw
+*.zip
+*.xcresult/

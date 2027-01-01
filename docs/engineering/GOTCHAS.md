@@ -81,3 +81,10 @@ also warned on a mutable captured file-read error under SDK 26.5. Capturing
 a local noncopyable Mutex failed code generation even after type checking.
 c8d9df5 uses a synchronized error slot only on the file conversion worker.
 Keep synchronization out of capture callbacks. Both SDK builds now compile.
+
+## audit.python.zip-strict
+
+System Python 3.9 rejects zip(strict=True). Use Python 3.12 for
+`tools/audit.py --matrix` and regression checks (P0-HOST). No Python
+runtime in the app. Full Xcode also resolves the previous SwiftBuild
+initialization failure on this host.
