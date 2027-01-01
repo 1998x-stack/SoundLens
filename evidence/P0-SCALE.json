@@ -1,0 +1,22 @@
+{
+  "taskID": "P0-SCALE",
+  "parent": "fd3dc2c193ff5f189e8b71e98a389b7e8c18819a",
+  "testedTree": "a68648cd299fc1d2f17c3a3f88ce99517a433974",
+  "runs": [
+    {
+      "command": "python3 Preflight/SQL/scale.py",
+      "output": "transcript_units 1000000\nsearch_documents 1000000\nreopen integrity, FK, external-content FTS and five boundary lookups OK\nrebuild integrity, FK, external-content FTS and five boundary lookups OK\ndeleted final hit, retained neighbor\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-1",
+    "R-D01-2",
+    "R-K03-2"
+  ],
+  "tests": [
+    "T-D01-1",
+    "T-D01-2",
+    "T-K03-2"
+  ]
+}
