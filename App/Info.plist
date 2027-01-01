@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>SoundLens</string>
+<key>CFBundleName</key><string>SoundLens</string>
+<key>CFBundleIdentifier</key><string>org.soundlens.desktop</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Record microphone speech and personal thoughts when you start capture. Transcription runs on this Mac.</string>
+<key>NSAudioCaptureUsageDescription</key><string>Transcribe playing system audio when you choose System audio and start recording.</string>
+</dict></plist>

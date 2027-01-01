@@ -88,3 +88,13 @@ System Python 3.9 rejects zip(strict=True). Use Python 3.12 for
 `tools/audit.py --matrix` and regression checks (P0-HOST). No Python
 runtime in the app. Full Xcode also resolves the previous SwiftBuild
 initialization failure on this host.
+
+## build.incremental-stat-cache
+
+On SDK 27.3 several concurrent SwiftBuild invocations in the package
+queued behind a stalled clang-stat-cache. Isolate the native SwiftPM
+scratch directory and serialize builds. The explicit native builder is
+deprecated. Recheck default SwiftBuild before it is removed. The SwiftPM
+executable is already ad hoc signed. Packaging must replace that signature
+on the staged copy after installing resources. Regression P1-NATIVE runs
+`bash App/verify.sh`, including signature verification and Launch Services.

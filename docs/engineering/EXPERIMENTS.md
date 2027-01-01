@@ -83,3 +83,22 @@ undetermined, AX untrusted. App grants are separate. No TCC resets.
 The public repository already tracks an interview JSON. A limited pattern
 scan found no common token formats but cannot establish redaction. Exclude
 it from app resources, artifacts and future exports. Preserve history.
+
+## P0-WATCH, P0-CORPUS and P1-NATIVE
+
+Launchd supervised PID 32505 and child 32510. A concurrent worker failed
+to acquire the lock. The disposable million-unit job finished on the first
+attempt. See evidence/P0-WATCH.json. This worker runs queued checks only.
+
+The public speech test uses the manifest in Benchmarks/README.md. Limiting
+LibriSpeech ranges to two concurrent HTTPS requests and two retries resolved
+a download failure. A second clean materialization reproduced the hash.
+The paired failure is injected into the scorer only, never substituted for
+measured recognition. No audio or hypotheses enter Git.
+
+First file pipeline trial (debug, realtime, Apple installed en-US and zh-CN,
+arm64 macOS 27.4) produced 22/22 held-out nonzero waveforms, partials, durable
+text and first-unit BM25 hits. 30 finals. Wall start through first partial
+including setup P95 4.052 s. No UI latency inference. This exploratory run
+preceded the final stop guard. Re-score with the frozen input digest and
+repeat on the committed app before drawing performance conclusions.

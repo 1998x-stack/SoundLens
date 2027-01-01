@@ -1,0 +1,216 @@
+import SwiftUI
+import Storage
+import Audio
+import AVFoundation
+
+struct Workspace: View {
+    @Bindable var model: Model
+    @State private var settings = false
+    @State private var filter = "All"
+    @State private var follow = true
+    var idle: Bool { model.live.phase == .idle && !model.working }
+    var body: some View {
+        NavigationSplitView {
+            List(model.sessions, selection: $model.selection) { item in
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(item.created.formatted(date: .abbreviated, time: .shortened)).fontWeight(.medium)
+                    HStack {
+                        Text(clockText(item.duration)).monospacedDigit()
+                        Text(item.state.capitalized)
+                        if item.retain { Image(systemName: "waveform") }
+                    }.font(.caption).foregroundStyle(.secondary)
+                }.padding(.vertical, 5)
+            }
+            .navigationTitle("Sessions")
+            .navigationSplitViewColumnWidth(min: 190, ideal: 221)
+            .onChange(of: model.selection) {
+                model.query = ""
+                model.selectedEntry = nil
+                model.refresh()
+            }
+            .safeAreaInset(edge: .bottom) {
+                Button("Settings and backups", systemImage: "gearshape") { settings = true }
+                    .buttonStyle(.plain).padding()
+            }
+        } content: {
+            VStack(spacing: 0) {
+                Picker("Filter", selection: $filter) {
+                    ForEach(["All","Thoughts","Knowledge","Marks"], id: \.self) { Text($0) }
+                }.pickerStyle(.segmented).labelsHidden().padding()
+                Divider()
+                timeline
+                if !model.message.isEmpty { Text(model.message).font(.callout).padding(8) }
+                if model.live.phase != .idle {
+                    HStack {
+                        Text(model.live.phase.rawValue)
+                        Spacer()
+                        Toggle("Follow live", isOn: $follow)
+                        Button("Recorder") { model.show() }
+                    }.padding()
+                }
+            }
+            .searchable(text: $model.query, prompt: "Search all sessions")
+            .onChange(of: model.query) { model.refresh() }
+            .navigationTitle(model.query.isEmpty ? "Timeline" : "Search results")
+            .navigationSplitViewColumnWidth(min: 300, ideal: 408)
+        } detail: {
+            detail.frame(minWidth: 250)
+        }
+        .toolbar {
+            Button("Show recorder", systemImage: "waveform.circle") { model.show() }
+            Button("Transcribe file", systemImage: "doc.badge.plus") {
+                if let file = model.choose([.audio]) { model.start(file) }
+            }.disabled(!idle)
+            Menu("Export", systemImage: "square.and.arrow.up") {
+                ForEach(ExportFormat.allCases, id: \.rawValue) { format in
+                    Button(format.rawValue.uppercased()) { model.export(format) }
+                }
+            }.disabled(model.selection == nil || !idle)
+            Menu("Delete", systemImage: "trash") {
+                Button("Delete recording, keep thoughts") { model.forget(false) }
+                Button("Delete including thoughts", role: .destructive) { model.forget(true) }
+            }.disabled(model.selection == nil || !idle || !model.query.isEmpty)
+        }
+        .sheet(isPresented: $settings) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    Text("Settings").font(.title2.bold())
+                    Spacer()
+                    Button("Done") { settings = false }.keyboardShortcut(.defaultAction)
+                }
+                SettingsPane(model: model).disabled(!idle)
+            }.padding(24).frame(width: 520)
+        }
+    }
+
+    var entries: [Entry] {
+        model.rows.filter { entry in
+            switch filter {
+            case "Thoughts": return entry.kind == "thought"
+            case "Knowledge": return entry.kind == "knowledge"
+            case "Marks": return ["bookmark","segment"].contains(entry.kind)
+            default: return true
+            }
+        }
+    }
+
+    var timeline: some View {
+        ScrollViewReader { reader in
+            List(entries, selection: $model.selectedEntry) { item in
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack {
+                        Text(clockText(item.start)).monospacedDigit()
+                        Text(item.kind.capitalized).fontWeight(.semibold)
+                        if item.model != nil { Image(systemName: "sparkles") }
+                    }.font(.caption).foregroundStyle(.secondary)
+                    Text(item.text).lineLimit(5)
+                }.padding(.vertical, 6).tag(item)
+            }
+            .overlay {
+                if entries.isEmpty {
+                    ContentUnavailableView(model.query.isEmpty ? "No entries" : "No matches",
+                        systemImage: model.query.isEmpty ? "waveform" : "magnifyingglass",
+                        description: Text(model.query.isEmpty ? "Record speech or transcribe an audio file." : "Try another word or filter."))
+                }
+            }
+            .onChange(of: model.rows.last?.id) {
+                if follow && model.query.isEmpty && model.selection == model.live.session, let last = entries.last {
+                    reader.scrollTo(last.id, anchor: .bottom)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder var detail: some View {
+        if let entry = model.selectedEntry {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(entry.kind.capitalized).font(.title.bold())
+                    Text("\(clockText(entry.start)) – \(clockText(entry.end))").monospacedDigit()
+                    Text(entry.text).font(.title3).textSelection(.enabled)
+                    Divider()
+                    if let engine = entry.model { Text("\(engine) · Revision \(entry.version)") }
+                    Text("Session").font(.headline)
+                    Text(entry.session).font(.caption.monospaced()).textSelection(.enabled)
+                    Text("Source reference").font(.headline)
+                    Text(entry.parent ?? entry.id).font(.caption.monospaced()).textSelection(.enabled)
+                    if let source = entry.source,
+                       model.sessions.contains(where: { $0.id == entry.session && $0.retain }) {
+                        HStack {
+                            Button("Play source") { model.play(source) }
+                            Button("Stop") { model.player?.pause() }
+                            Button("Export audio") { model.exportAudio(source) }
+                        }.disabled(!idle)
+                    }
+                    if !model.query.isEmpty || entry.parent != nil {
+                        Button("Open in timeline") {
+                            let id = entry.parent ?? entry.id
+                            model.selection = entry.session
+                            model.query = ""
+                            filter = "All"
+                            model.refresh()
+                            model.pendingEntry = id
+                        }
+                    }
+                }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            }
+        } else {
+            ContentUnavailableView("Source details", systemImage: "text.quote",
+                description: Text("Select a transcript, thought or bookmark to inspect its source and time."))
+        }
+    }
+}
+
+struct SettingsPane: View {
+    @Bindable var model: Model
+    var body: some View {
+        HStack {
+            Language(model: model)
+            Button("Install Apple speech assets") {
+                model.run { [language = model.locale] in try await AudioEpoch.installAssets(locale: language) }
+            }
+        }
+        Toggle("Keep audio for new recordings on this launch", isOn: $model.retain)
+        Text("By default SoundLens keeps text only. Failed temporary chunks may remain for up to 24 hours of recovery, with cleanup on launch. No auxiliary model is installed.")
+            .foregroundStyle(.secondary)
+        Divider()
+        HStack {
+            Button("Back up text library") { model.backup() }
+            Button("Restore…") { model.restore() }
+            Button("Rebuild index") { model.run { [library = model.library] in try library.rebuildIndex() } }
+        }
+        Text("Exports and backups are unencrypted local copies. Keep them in a trusted location.").font(.caption)
+        if !model.recovery.isEmpty {
+            Text("Interrupted audio • \(model.recovery.count) sources")
+            Button("Inspect temporary chunks") { NSWorkspace.shared.open(model.files.url) }
+        }
+        Text(model.message).font(.caption)
+    }
+}
+
+extension Model {
+    func play(_ source: String) {
+        do {
+            let urls = try files.chunks(source)
+            guard !urls.isEmpty else { throw CocoaError(.fileNoSuchFile) }
+            player = AVQueuePlayer(items: urls.map { AVPlayerItem(url: $0) })
+            player?.play()
+        } catch { message = "Archived audio is missing or failed verification." }
+    }
+
+    func exportAudio(_ source: String) {
+        let destination = NSOpenPanel()
+        destination.canChooseDirectories = true
+        destination.canChooseFiles = false
+        guard destination.runModal() == .OK, let folder = destination.url else { return }
+        run { [files] in
+            let urls = try files.chunks(source)
+            guard !urls.isEmpty else { throw CocoaError(.fileNoSuchFile) }
+            let output = folder.appendingPathComponent("SoundLens-" + source)
+            try FileManager.default.createDirectory(at: output, withIntermediateDirectories: false)
+            for url in urls {
+                try FileManager.default.copyItem(at: url, to: output.appendingPathComponent(url.lastPathComponent))
+            }
+        }
+    }
+}
