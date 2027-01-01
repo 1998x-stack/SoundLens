@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-WATCH",
+  "parent": "684b80717f741680806169a74ae86db7a278dede",
+  "testedTree": "8f150b1904495ca79d630bc6403915ea870d9ed1",
+  "runs": [
+    {
+      "command": "python3.12 tools/worker.py status",
+      "output": "{\"attempts\": 1, \"ended\": 1798818786.59416, \"exit\": 0, \"head\": \"684b80717f741680806169a74ae86db7a278dede\", \"job\": \"scale\", \"started\": 1798818753.92677, \"state\": \"passed\", \"supervisor\": 32505, \"worker\": 32510}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_state",
+      "output": "To .state/remote\n * [new branch]      84ff3b06f7f2316da1dfc04ef3e3343ba59da361 -> feat/soundlens-mvp\n.........\n----------------------------------------------------------------------\nRan 9 tests in 3.237s\n\nOK\n{\"artifact\": {\"commit\": \"84ff3b06f7f2316da1dfc04ef3e3343ba59da361\", \"sequence\": 9, \"trailer\": \"9b36ee39ab166238e74ff1f83353f91239bbc09593c1829d9a4a761726504356\"}, \"observed\": {\"corruptEvidenceAccepted\": false, \"matchingCommits\": 1, \"reconciled\": true}, \"test\": \"T-E04-3\"}\n[Errno 2] No such file or directory: './nonexistent'",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-2",
+    "R-E04-4"
+  ],
+  "tests": [
+    "T-E04-2",
+    "T-E04-4"
+  ]
+}
