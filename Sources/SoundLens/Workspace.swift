@@ -6,6 +6,7 @@ import AVFoundation
 
 struct Workspace: View {
     @Bindable var model: Model
+    @State private var editing: Entry?
     @State private var settings = false
     @State private var intelligence = false
     @State private var filter = "All"
@@ -79,11 +80,14 @@ struct Workspace: View {
                 ForEach(ExportFormat.allCases, id: \.rawValue) { format in
                     Button(format.rawValue.uppercased()) { model.export(format) }
                 }
-            }.disabled(model.selection == nil || !idle)
+            }.disabled(model.selection == nil || !idle || !model.query.isEmpty)
             Menu("Delete", systemImage: "trash") {
                 Button("Delete recording, keep thoughts") { model.forget(false) }
                 Button("Delete including thoughts", role: .destructive) { model.forget(true) }
             }.disabled(model.selection == nil || !idle || !model.query.isEmpty || model.ai.active || model.ai.busy).help("Disable AI before deleting a session")
+        }
+        .sheet(item: $editing) { entry in
+            NoteEditor(model: model, entry: entry)
         }
         .sheet(isPresented: $intelligence) {
             AssistantPane(ai: model.ai, model: model)
@@ -101,7 +105,7 @@ struct Workspace: View {
     }
 
     var entries: [Entry] {
-        model.rows.filter { entry in
+        NoteAccess.latest(model.rows).filter { entry in
             switch filter {
             case "Thoughts": return entry.kind == "thought"
             case "Knowledge": return entry.kind == "knowledge"
@@ -130,6 +134,9 @@ struct Workspace: View {
                         description: Text(model.query.isEmpty ? "Record speech or transcribe an audio file." : "Try another word or filter."))
                 }
             }
+            .onChange(of: model.selectedEntry?.id) {
+                if let id = model.selectedEntry?.id { reader.scrollTo(id) }
+            }
             .onChange(of: model.rows.last?.id) {
                 if follow && model.query.isEmpty && model.selection == model.live.session, let last = entries.last {
                     reader.scrollTo(last.id, anchor: .bottom)
@@ -146,6 +153,20 @@ struct Workspace: View {
                     Text("\(clockText(entry.start)) – \(clockText(entry.end))").monospacedDigit()
                     Text(entry.text).font(.title3).textSelection(.enabled)
                     Divider()
+                    if ["external","mic","revision","knowledge","thought"].contains(entry.kind) {
+                        Button(entry.kind == "knowledge" ? "Revise note" : "Save linked note", systemImage: "square.and.pencil") {
+                            filter = "All"
+                            editing = entry
+                        }.disabled(!idle)
+                    }
+                    if entry.kind == "knowledge" && entry.model == nil { Text("Local note · Revision \(entry.version)") }
+                    if entry.kind == "knowledge" && entry.version > 1 && model.query.isEmpty {
+                        DisclosureGroup("Earlier versions") {
+                            ForEach(model.rows.filter { $0.id == entry.id && $0.version < entry.version }, id: \.revision) { old in
+                                Text("v\(old.version) · " + old.text).textSelection(.enabled)
+                            }
+                        }
+                    }
                     if let engine = entry.model { Text("\(engine) · Revision \(entry.version)") }
                     Text("Session").font(.headline)
                     Text(entry.session).font(.caption.monospaced()).textSelection(.enabled)

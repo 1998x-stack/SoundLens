@@ -273,7 +273,7 @@ import UniformTypeIdentifiers
                 guard revision == expected else { return }
                 sessions = data.0
                 rows = data.1
-                if let id = pendingEntry { selectedEntry = rows.first { $0.id == id }; pendingEntry = nil }
+                if let id = pendingEntry { selectedEntry = NoteAccess.latest(rows).first { $0.id == id }; pendingEntry = nil }
                 if let entry = selectedEntry, !rows.contains(entry) { selectedEntry = nil }
             } catch is CancellationError {} catch { message = "Could not read this library." }
         }

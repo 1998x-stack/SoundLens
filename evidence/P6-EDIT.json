@@ -1,0 +1,32 @@
+{
+  "taskID": "P6-EDIT",
+  "parent": "cc08f7a25366093fd91735f2a370dbe420585073",
+  "testedTree": "4db46dc814a84e6d27e6b0891af51ba58132397d",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 04:50:06.441.\nTest Suite 'All tests' passed at 2027-01-02 04:50:06.450.\n➜ Test localWorkflow() skipped.\n➜ Test scopeWorkflow() skipped.\nring capacity=8 received=8 rejected=4\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"observed\":{\"firstVersions\":2,\"itemIDs\":2,\"searchableItems\":2,\"secondVersions\":1},\"test\":\"T-K02-1\"}\n{\"test\":\"T-S04-2\",\"observed\":{\"aiVersions\":2,\"orphanParents\":0,\"originalChanged\":false,\"modelRecorded\":true}}\n{\"observed\":{\"accepted\":1,\"mismatchesAccepted\":0,\"resolved\":1},\"test\":\"T-K02-2\"}\n{\"observed\":{\"changedIDs\":0,\"changedTimes\":0,\"resolved\":2},\"test\":\"T-P01-2\"}\n{\"observed\":{\"crossEpochAccepted\":false,\"oldFinalInMic\":false},\"test\":\"T-S02-2\"}\nOwned lecture, prior pause, replacement and unsupported resume decisions [true, false, false, false]\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.8711660000000001,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.9432499999999999,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":1}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.879542,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.6615829999999998,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":2}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.925,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":3.0868340000000001,\"queries\":200,\"rebuilt\":true,\"Recall@10\":1,\"seed\":42,\"trial\":3}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n{\"observed\":{\"audioFiles\":0,\"captionTimingValid\":true,\"jsonIDsPreserved\":true,\"readableFormats\":5},\"test\":\"T-D03-1\"}\n{\"observed\":{\"integrity\":\"ok\",\"partialRows\":0,\"restoredActiveGrants\":0,\"temporaryFiles\":0},\"test\":\"T-D03-2\"}\n{\"observed\":{\"foreignKeyErrors\":0,\"ftsRebuilt\":true,\"invalidAccepted\":0,\"liveChangesBeforeConfirm\":0},\"test\":\"T-D03-3\"}\nSpeechTranscriber realtime=true beforeEOF=12 finals=2 durationNS=3184807256 lastNS=3180000000\nSpeechTranscriber realtime=false beforeEOF=0 finals=2 durationNS=3184807256 lastNS=3180000000\n✔ Test run with 43 tests in 7 suites passed after 8.442 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/loopback.py",
+      "output": "Native app loopback: synthetic test, cited QA and one incremental analysis. No off-scope canaries or auth header.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/scope.py",
+      "output": "{\"details\": {\"authorizedSessions\": 1, \"sessions\": 2}, \"observed\": {\"citationsInA\": true, \"libraryMutations\": 0, \"sessionBBytes\": 0, \"thoughtBytes\": 0}, \"test\": \"T-K04-2\"}\n{\"details\": {\"fixture\": \"invented quote then explicit abstention\", \"invalidReplyRejected\": true}, \"observed\": {\"abstained\": true, \"fabricatedCosts\": 0, \"toolCalls\": 0}, \"test\": \"T-K04-3\"}\n{\"details\": {\"stableTransactions\": 2}, \"observed\": {\"firstDelta\": \"A\", \"secondDelta\": \"B\", \"volatileInputs\": 0}, \"test\": \"T-U05-1\"}\n{\"details\": {\"candidates\": 2}, \"observed\": {\"fabricatedFields\": 0, \"unspecifiedAccepted\": true}, \"test\": \"T-K02-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K02-1",
+    "R-K02-2",
+    "R-U06-1"
+  ],
+  "tests": [
+    "T-K02-1",
+    "T-K02-2",
+    "T-U06-1"
+  ]
+}
