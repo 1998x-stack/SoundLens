@@ -7,6 +7,7 @@ import AVFoundation
 struct Workspace: View {
     @Bindable var model: Model
     @State private var settings = false
+    @State private var intelligence = false
     @State private var filter = "All"
     @State private var follow = true
     var idle: Bool { model.live.phase == .idle && !model.working }
@@ -58,6 +59,11 @@ struct Workspace: View {
             detail.frame(minWidth: 250)
         }
         .toolbar {
+            Button(model.ai.active ? "AI enabled" : "Intelligence", systemImage: model.ai.active ? "sparkles.rectangle.stack.fill" : "sparkles") {
+                model.ai.resultReset()
+                intelligence = true
+            }.disabled(model.working)
+
             Button("Show recorder", systemImage: "waveform.circle") { model.show() }
             Button("Transcribe file", systemImage: "doc.badge.plus") {
                 if let file = model.choose([.audio]) { model.start(file) }
@@ -77,7 +83,10 @@ struct Workspace: View {
             Menu("Delete", systemImage: "trash") {
                 Button("Delete recording, keep thoughts") { model.forget(false) }
                 Button("Delete including thoughts", role: .destructive) { model.forget(true) }
-            }.disabled(model.selection == nil || !idle || !model.query.isEmpty)
+            }.disabled(model.selection == nil || !idle || !model.query.isEmpty || model.ai.active || model.ai.busy).help("Disable AI before deleting a session")
+        }
+        .sheet(isPresented: $intelligence) {
+            AssistantPane(ai: model.ai, model: model)
         }
         .sheet(isPresented: $settings) {
             VStack(alignment: .leading, spacing: 16) {
@@ -184,10 +193,10 @@ struct SettingsPane: View {
         Divider()
         HStack {
             Button("Back up text library") { model.backup() }
-            Button("Restore…") { model.restore() }
+            Button("Restore…") { model.restore() }.disabled(model.ai.active || model.ai.busy).help("Disable AI before restoring")
             Button("Rebuild index") { model.run { [library = model.library] in try library.rebuildIndex() } }
         }
-        Text("Exports and backups are unencrypted local copies. Keep them in a trusted location.").font(.caption)
+        Text("Exports and backups are unencrypted local copies. Disable AI before deleting or restoring sessions.").font(.caption)
         if !model.recovery.isEmpty {
             Text("Interrupted audio • \(model.recovery.count) sources")
             ForEach(model.recovery.prefix(5)) { source in

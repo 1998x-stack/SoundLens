@@ -97,7 +97,7 @@ import Testing
         }
     }
     #expect(try Provider.deepSeek.checkedURL().scheme == "https")
-    #expect(try Provider(mode: .local, endpoint: "http://[::1]/chat", model: "x").checkedURL().host == "[::1]")
+    #expect(try Provider(mode: .local, endpoint: "http://[::1]/chat", model: "x").checkedURL().absoluteString == "http://[::1]/chat")
 }
 
 @Test func deniedBeforeTransport() async throws {

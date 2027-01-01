@@ -1,0 +1,48 @@
+{
+  "taskID": "P5-APP",
+  "parent": "21ba4abe6cdd6ca336d1ae38642e13ee8f69e509",
+  "testedTree": "850dc5cb3222f76f37c4121a32d29dff5fdfe2a1",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 03:07:01.665.\nTest Suite 'All tests' passed at 2027-01-02 03:07:01.668.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"test\":\"T-S04-2\",\"observed\":{\"aiVersions\":2,\"orphanParents\":0,\"originalChanged\":false,\"modelRecorded\":true}}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":2.0223330000000002,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":3.32925,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":1}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.217625,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.0202079999999998,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":2}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.7542500000000001,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.0805410000000002,\"queries\":200,\"rebuilt\":true,\"Recall@10\":1,\"seed\":42,\"trial\":3}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n{\"observed\":{\"audioFiles\":0,\"captionTimingValid\":true,\"jsonIDsPreserved\":true,\"readableFormats\":5},\"test\":\"T-D03-1\"}\n{\"observed\":{\"integrity\":\"ok\",\"partialRows\":0,\"restoredActiveGrants\":0,\"temporaryFiles\":0},\"test\":\"T-D03-2\"}\n{\"observed\":{\"foreignKeyErrors\":0,\"ftsRebuilt\":true,\"invalidAccepted\":0,\"liveChangesBeforeConfirm\":0},\"test\":\"T-D03-3\"}\n✔ Test run with 36 tests in 5 suites passed after 7.263 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/loopback.py",
+      "output": "Native app loopback: synthetic test, cited QA and one incremental analysis. No off-scope canaries or auth header.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 Tests/IntelligenceTests/provider.py",
+      "output": "{\"details\": {\"keyedRedirect\": true, \"requestCounts\": {\"/auth\": 1, \"/bad\": 1, \"/cancel\": 1, \"/credential\": 1, \"/large\": 1, \"/ok\": 3, \"/redirect\": 1, \"/retry\": 2}}, \"observed\": {\"authHeader\": false, \"forwardedBytes\": 0, \"localSuccess\": true}, \"test\": \"T-K01-4\"}\n{\"observed\": {\"thoughtBytesBefore\": 0, \"thoughtIncludedAfter\": true}, \"test\": \"T-U05-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K01-1",
+    "R-K01-2",
+    "R-K01-3",
+    "R-K02-2",
+    "R-K02-3",
+    "R-K04-2",
+    "R-K04-3",
+    "R-D02-3",
+    "R-U05-1",
+    "R-U05-2",
+    "R-U05-3"
+  ],
+  "tests": [
+    "T-K01-1",
+    "T-K01-2",
+    "T-K01-3",
+    "T-K02-2",
+    "T-K02-3",
+    "T-K04-2",
+    "T-K04-3",
+    "T-D02-3",
+    "T-U05-1",
+    "T-U05-2",
+    "T-U05-3"
+  ]
+}

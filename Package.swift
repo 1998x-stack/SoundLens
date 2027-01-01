@@ -7,9 +7,11 @@ let package = Package(
     dependencies: [.package(url: "https://github.com/groue/GRDB.swift.git", exact: "7.12.1")],
     targets: [
         .target(name: "Audio"),
+        .target(name: "Intelligence"),
+        .testTarget(name: "IntelligenceTests", dependencies: ["Intelligence", "Storage", "SoundLens"], exclude: ["provider.py"]),
         .target(name: "Storage", dependencies: [.product(name: "GRDB", package: "GRDB.swift")]),
         .target(name: "Core", dependencies: ["Audio", "Storage"]),
-        .executableTarget(name: "SoundLens", dependencies: ["Core", "Audio", "Storage"]),
+        .executableTarget(name: "SoundLens", dependencies: ["Core", "Audio", "Storage", "Intelligence"]),
         .executableTarget(name: "Evaluate", dependencies: ["Core", "Audio", "Storage"]),
         .testTarget(name: "AudioTests", dependencies: ["Audio"]),
         .testTarget(name: "StorageTests", dependencies: ["Storage"]),

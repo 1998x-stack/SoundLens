@@ -90,7 +90,7 @@ import UniformTypeIdentifiers
     }
 
     @objc func sleeping() {
-        if let model { Task { await model.control.interrupt("Recording ended because this Mac went to sleep.") } }
+        if let model { model.ai.disable(); Task { await model.control.interrupt("Recording ended because this Mac went to sleep.") } }
     }
 
     func applicationDidChangeScreenParameters(_ notification: Notification) { model?.clamp() }
@@ -115,6 +115,7 @@ import UniformTypeIdentifiers
     let library: Library
     let control: SessionController
     let files: AudioFiles
+    let ai: Assistant
     var sessions = [SessionInfo]()
     var rows = [Entry]()
     var selection: String?
@@ -149,7 +150,9 @@ import UniformTypeIdentifiers
     init(root: URL) throws {
         library = try Library(root: root)
         files = try AudioFiles(root: root)
+        ai = Assistant(library: library)
         control = SessionController(library: library, folder: files.url)
+        ai.refresh = { [weak self] in self?.refresh() }
         let repaired = try library.recover()
         recovery = try files.reconcile(library.sources())
         if !repaired.isEmpty || !recovery.isEmpty { message = "Interrupted session found. Check incomplete recordings in the library." }
@@ -173,6 +176,7 @@ import UniformTypeIdentifiers
                 if live.session != state.session, let id = state.session { selection = id }
                 live = state
                 if changed {
+                    ai.changed(state.session)
                     if state.phase == .idle && !working {
                         do { recovery = try files.reconcile(library.sources()) }
                         catch { message = "Temporary audio cleanup failed. Inspect the library." }
@@ -327,12 +331,12 @@ import UniformTypeIdentifiers
         run { [library] in try library.backup(to: url) }
     }
     func restore() {
-        guard let url = choose([.zip]), ask("Replace the local library?", "Back up first. This replaces local sessions and removes unmatched audio. The backup contains text only.") else { return }
+        guard !ai.active, !ai.busy, let url = choose([.zip]), ask("Replace the local library?", "Back up first. This replaces local sessions and removes unmatched audio. The backup contains text only.") else { return }
         player?.pause()
         run { [library] in try library.restore(from: url) }
     }
     func forget(_ thoughts: Bool) {
-        guard let id = selection, ask(thoughts ? "Delete the entire session?" : "Remove content and keep thoughts?",
+        guard !ai.active, !ai.busy, let id = selection, ask(thoughts ? "Delete the entire session?" : "Remove content and keep thoughts?",
             "This cannot be undone. External copies and provider data are separate.") else { return }
         player?.pause()
         run { [library] in try library.forget(session: id, includingThoughts: thoughts) }
