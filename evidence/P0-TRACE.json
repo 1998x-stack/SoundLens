@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-TRACE",
+  "parent": "072cb7e0a27bac632f834a47de4d5eb42a4a34fe",
+  "testedTree": "8481665a74f6cb3168debf96af3d89919d2c9b94",
+  "runs": [
+    {
+      "command": "python3 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 90,\n    \"PASS\": 2\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest -v tools.test_audit",
+      "output": "test_all_assertions_detect_mutations (tools.test_audit.AuditTests.test_all_assertions_detect_mutations) ... ok\ntest_baseline_and_release (tools.test_audit.AuditTests.test_baseline_and_release) ... ok\ntest_baseline_drift (tools.test_audit.AuditTests.test_baseline_drift) ... ok\ntest_dangling_references_and_dependency_cycles (tools.test_audit.AuditTests.test_dangling_references_and_dependency_cycles) ... ok\ntest_missing_duplicate_or_generic_case (tools.test_audit.AuditTests.test_missing_duplicate_or_generic_case) ... ok\ntest_refuse_unsupported_claims (tools.test_audit.AuditTests.test_refuse_unsupported_claims) ... ok\ntest_stale_evidence_paths_and_case (tools.test_audit.AuditTests.test_stale_evidence_paths_and_case) ... ok\ntest_typed_and_bounded_observations (tools.test_audit.AuditTests.test_typed_and_bounded_observations) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 1.550s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-3",
+    "R-E02-3"
+  ],
+  "tests": [
+    "T-E04-3",
+    "T-E02-3"
+  ]
+}

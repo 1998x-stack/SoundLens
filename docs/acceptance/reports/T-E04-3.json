@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "test": "T-E04-3",
+  "observed": {
+    "corruptEvidenceAccepted": false,
+    "matchingCommits": 1,
+    "reconciled": true
+  },
+  "caseSHA256": "2a6c2988d02154f138904c81b1b486681b45343e4b23e568688b68586823b9d0",
+  "command": "python3 -m unittest -v tools.test_state",
+  "environment": "macOS 27.4 arm64, Python 3.15.3, disposable fixtures",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P0-RECOVERY.json",
+  "artifactSHA256": "a0f695c1d8b99397ad990b5d73a5ab0826d5d2c1c7925ed03d0492fbcdc33af3"
+}

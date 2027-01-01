@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-E02-3",
+  "observed": {
+    "failedGateReleases": 0,
+    "gatesChecked": 12,
+    "missingEvidenceReleases": 0,
+    "unrunGateReleases": 0
+  },
+  "caseSHA256": "e8856d0c27bf9c81ed838b01b75774ec3787e6bc14194be3f037225e688d4203",
+  "command": "python3 -m tools.test_gates",
+  "environment": "macOS 27.4 arm64, Python 3.15.3, disposable fixtures",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P0-GATES.json",
+  "artifactSHA256": "a85a01e9850ac028ca3cf619e8ea8c62de38d20d09ba082b485903613cd6a820"
+}

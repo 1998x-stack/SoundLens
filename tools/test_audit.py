@@ -99,6 +99,7 @@ class AuditTests(unittest.TestCase):
             (self.root / name).write_text(text)
             return {name: hashlib.sha256(text.encode()).hexdigest()}
 
+        fixture("fixture", "fixture")
         report = dict(test=test, observed=case["expected"], status="PASS", command="fixture",
                       artifact="fixture", environment="test", reviewer="test",
                       artifactSHA256=hashlib.sha256(b"fixture").hexdigest(),
@@ -108,7 +109,7 @@ class AuditTests(unittest.TestCase):
                       evidence=fixture("report", json.dumps(report)))
         self.results.write_text(json.dumps({test: result}))
         self.assertEqual(audit(self.root)["acceptance"]["PASS"], 1)
-        for name in ("source", "runner", "report"):
+        for name in ("source", "runner", "report", "fixture"):
             path = self.root / name
             content = path.read_text()
             path.write_text(content + "!")

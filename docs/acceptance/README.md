@@ -68,3 +68,17 @@ phase order, gate inventory and result integrity. Semantic contradictions
 and evidence authenticity require review. New acceptance clauses need a
 deliberate baseline update. Empty links identify unimplemented or unverified
 work.
+
+## Reviewing release evidence
+
+`artifact` in a completed report is the repository-relative path to the
+sanitized raw run. The audit verifies its hash separately from the report.
+Never commit sensitive logs or private inputs. Each matrix entry may also
+list preflight commands and output hashes. A preflight association alone
+does not change an acceptance decision.
+
+Run `python3 tools/gates.py --status` to review the mandatory gate inventory.
+Run `python3 tools/gates.py` for a failing exit on any missing gate or
+incomplete traceability. A passing gate requires command, environment,
+reviewer, artifact path and SHA-256. All twelve gates are mandatory. An
+optional capability can have an approved exclusion within a gate.

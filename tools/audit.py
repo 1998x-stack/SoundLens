@@ -184,6 +184,11 @@ def check_result(root, case, result):
                 check(report.get("caseSHA256") == case["caseSHA256"], f"{test} stale procedure")
                 check(re.fullmatch("[0-9a-f]{64}", report.get("artifactSHA256", "")),
                       f"{test} missing artifact hash")
+                source = Path(report["artifact"])
+                check(not source.is_absolute() and ".." not in source.parts, f"{test} invalid artifact")
+                raw = local_file(root, source)
+                check(hashlib.sha256(raw.read_bytes()).hexdigest() == report["artifactSHA256"],
+                      f"{test} stale artifact")
                 check(report["test"] == test and report["status"] == status, f"{test} report mismatch")
                 if status == "PASS":
                     compare(case, report)
@@ -212,6 +217,15 @@ def audit(root=ROOT, release=False):
         row.update(cases[test], result=result)
         status = result["status"]
         counts[status] = counts.get(status, 0) + 1
+    # Preflight results are scoped observations, separate from acceptance decisions.
+    for path in sorted((root / "evidence").glob("P0-*.json")):
+        probe = parse_json(path.read_text())
+        check(probe["taskID"] == path.stem, "misnamed preflight evidence")
+        for test, req in zip(probe["tests"], probe["requirements"], strict=True):
+            check(records[test]["requirement"] == req, f"mismatched preflight ID {test}")
+            records[test].setdefault("preflight", []).append({
+                "path": str(path.relative_to(root)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "commands": [run["command"] for run in probe["runs"]]})
     if release:
         check(counts.keys() <= {"PASS", "NOT APPLICABLE"}, f"G11 incomplete {counts}")
     return dict(baseline=BASE, adrs=32, recoveredSummaries=recovered, specifications=16,

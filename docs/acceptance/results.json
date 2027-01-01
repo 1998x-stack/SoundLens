@@ -1,1 +1,26 @@
-{}
+{
+  "T-E02-3": {
+    "status": "PASS",
+    "code": {
+      "tools/gates.py": "56d63be68c782750a3897a7bd1244eac97b2eed2043fa31d1b5932f56f136d59"
+    },
+    "runner": {
+      "tools/test_gates.py": "8178f6eab0d5233ee3b6248f0cff5695e3957769a2ded6d6963fddb60e704c08"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E02-3.json": "e0f5afa6225ae574558dd744a55aee5ba3f2906b1463c46117ad891581579d30"
+    }
+  },
+  "T-E04-3": {
+    "status": "PASS",
+    "code": {
+      "tools/state.py": "8e2ab816594bf74dddf997d8ace4109f832f5475eb39d843e1ba7055f6070471"
+    },
+    "runner": {
+      "tools/test_state.py": "223f1460d36a05bc6e768313aa05a42cd09c93a00b0ce923984ae4569bf8b2b6"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E04-3.json": "1cc847f6a97452ba479c7fc387324295eae137b56344c0d1d5f2ecc1a45835d3"
+    }
+  }
+}
