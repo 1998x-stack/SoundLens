@@ -1,0 +1,39 @@
+{
+  "taskID": "P3-UI",
+  "parent": "b25dba513399d0ee808826e73fb55248897e9229",
+  "testedTree": "91e6da7697b3b0c028c34512f7576c074d505c9b",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 03:01:34.445.\nTest Suite 'All tests' passed at 2027-01-02 03:01:34.447.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.1534169999999999,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.5782500000000002,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":1}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.1217919999999999,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.1084999999999998,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":2}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.4230830000000001,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.5422500000000001,\"queries\":200,\"rebuilt\":true,\"Recall@10\":1,\"seed\":42,\"trial\":3}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n{\"observed\":{\"audioFiles\":0,\"captionTimingValid\":true,\"jsonIDsPreserved\":true,\"readableFormats\":5},\"test\":\"T-D03-1\"}\n{\"observed\":{\"integrity\":\"ok\",\"partialRows\":0,\"restoredActiveGrants\":0,\"temporaryFiles\":0},\"test\":\"T-D03-2\"}\n{\"observed\":{\"foreignKeyErrors\":0,\"ftsRebuilt\":true,\"invalidAccepted\":0,\"liveChangesBeforeConfirm\":0},\"test\":\"T-D03-3\"}\n✔ Test run with 27 tests in 4 suites passed after 9.375 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "bash App/exercise.sh",
+      "output": "UI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.061866583 idleCPUSecondsOver2s=0.02983800000000003 processCPUSeconds=0.533606 peakRSSBytes=119406592 thermal=0\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.02791375 idleCPUSecondsOver2s=0.021573999999999982 processCPUSeconds=0.539012 peakRSSBytes=113049600 thermal=0\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.538949958 idleCPUSecondsOver2s=0.02581799999999998 processCPUSeconds=0.47676 peakRSSBytes=120455168 thermal=0\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P01-1",
+    "R-P04-3",
+    "R-U01-1",
+    "R-U02-1",
+    "R-U02-2",
+    "R-U06-1",
+    "R-U04-2",
+    "R-E03-1",
+    "R-E03-3"
+  ],
+  "tests": [
+    "T-P01-1",
+    "T-P04-3",
+    "T-U01-1",
+    "T-U02-1",
+    "T-U02-2",
+    "T-U06-1",
+    "T-U04-2",
+    "T-E03-1",
+    "T-E03-3"
+  ]
+}

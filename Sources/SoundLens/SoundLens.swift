@@ -53,7 +53,20 @@ import UniformTypeIdentifiers
             model.show()
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(sleeping),
                 name: NSWorkspace.willSleepNotification, object: nil)
-            if smoke {
+            if smoke && CommandLine.arguments.contains("--exercise") {
+                let fixture = URL(filePath: CommandLine.arguments.last ?? "")
+                Task {
+                    do {
+                        try await exercise(model, root: root, fixture: fixture)
+                        try files.removeItem(at: root)
+                        exit(0)
+                    } catch {
+                        try? files.removeItem(at: root)
+                        print("UI exercise failed: \(String(describing: type(of: error)))")
+                        exit(4)
+                    }
+                }
+            } else if smoke {
                 DispatchQueue.main.asyncAfter(deadline: .now()+1) {
                     guard model.panel?.isVisible == true, model.panel?.isKeyWindow == false,
                           front == NSWorkspace.shared.frontmostApplication?.processIdentifier,
@@ -117,7 +130,9 @@ import UniformTypeIdentifiers
     var recovery = [SourceInfo]()
     var source = "Microphone"
     var locale = UserDefaults.standard.string(forKey: "language") ?? "en-US" {
-        didSet { UserDefaults.standard.set(locale, forKey: "language") }
+        didSet {
+            if !CommandLine.arguments.contains("--smoke") { UserDefaults.standard.set(locale, forKey: "language") }
+        }
     }
     var retain = false
     let hotkeys = HotKeys()
