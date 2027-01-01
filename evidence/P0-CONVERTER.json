@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-CONVERTER",
+  "parent": "4fedf7461be2091032011e818b78939732c71553",
+  "testedTree": "f56dc1d28b435d87eb196565c6846f423337e11d",
+  "runs": [
+    {
+      "command": "xcrun --sdk macosx26.5 swiftc -target arm64-apple-macosx26.0 -swift-version 6 -warnings-as-errors -parse-as-library Preflight/SDK/Probe.swift -o .state/runs/sdk26/Probe",
+      "output": "",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 Preflight/SDK/run.py",
+      "output": "arm64 macOS 26.0 Swift 6 ad hoc signature verified, App Sandbox only\nNSPanel SwiftUI visible, label read back, focus preserved, hidden\nAX trusted=false VoiceOver=false reduceMotion=false\nControl-Option-Shift-9 registered and unregistered\nNLTokenizer [swift 语音] SQLite 3.54.0 FTS5 BM25 rows=1\nSpeechTranscriber available=true\ninstalled locale count=11\nen-US selected=en_US assets=supported inInstalledLocales=true\nstream Hz=16000.0 buffers=32 partialBeforeEOF=true\nspeech synthetic partial=13 final=2\nzh-CN selected=zh_CN assets=supported inInstalledLocales=true\nstream Hz=16000.0 buffers=39 partialBeforeEOF=true\nspeech synthetic partial=17 final=1\nsynthetic SDK probe finished\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S02-1",
+    "R-E01-1"
+  ],
+  "tests": [
+    "T-S02-1",
+    "T-E01-1"
+  ]
+}

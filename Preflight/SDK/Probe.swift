@@ -5,6 +5,7 @@ import NaturalLanguage
 import Speech
 import SQLite3
 import SwiftUI
+import os
 
 private enum Problem: Error {
     case panel, shortcut, tokenizer, sqlite, speech
@@ -115,7 +116,9 @@ private func transcribe(_ module: SpeechTranscriber, url: URL) async throws {
         guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity)
         else { throw Problem.speech }
         var conversionError: NSError?
-        var readError: Error?
+        // The SDK 26 converter takes a Sendable closure. This file-only
+        // conversion runs on a worker, outside any capture callback.
+        let readError = OSAllocatedUnfairLock(initialState: Optional<Error>.none)
         let status = converter.convert(to: output, error: &conversionError) { requested, state in
             do {
                 let remaining = file.length - file.framePosition
@@ -131,11 +134,11 @@ private func transcribe(_ module: SpeechTranscriber, url: URL) async throws {
                     state.pointee = .haveData
                     return buffer
                 }
-            } catch { readError = error }
+            } catch { readError.withLock { $0 = error } }
             state.pointee = .endOfStream
             return nil
         }
-        if let readError { throw readError }
+        if let failure = readError.withLock({ $0 }) { throw failure }
         if let conversionError { throw conversionError }
         guard status != .error else { throw Problem.speech }
         if output.frameLength > 0 {
