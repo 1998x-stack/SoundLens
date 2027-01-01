@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-TAP",
+  "parent": "d17b78745c2a96b46b84797d2b3c4f29da7a9196",
+  "testedTree": "57653d68302eff2e1e6dfa6fccf99bd924813e03",
+  "runs": [
+    {
+      "command": "python3 Preflight/SDK/check_tap.py Preflight/SDK/global-synced.txt",
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nfixture armed, explicitly selected global tap\ntap setup duration=2.175775459 seconds\nsystem callbacks=197 firstBufferBytes=806912 nonzeroBuffers=197 delivery=signal\nfixture advanced after tap start\nlive probe finished\n",
+      "exitCode": 0
+    },
+    {
+      "command": "shasum -a 256 Preflight/SDK/Live.swift Preflight/SDK/live.sh Preflight/SDK/Info.plist",
+      "output": "28f16ff9b51ba891366df306b527a1b9e5a45d9ff212223673fa0821b3b9a52e  Preflight/SDK/Live.swift\n9aa96f80d00038cff4c41ae99ab0bd1f8cccdaf9bc9f29388a0f6ce588134c24  Preflight/SDK/live.sh\n545deddd6c9deb5b75b1bd0ddd64bfebf162fceb7adbc3cf6afb739a58cbe404  Preflight/SDK/Info.plist\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A01-1",
+    "R-D02-1"
+  ],
+  "tests": [
+    "T-A01-1",
+    "T-D02-1"
+  ]
+}

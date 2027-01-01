@@ -1,0 +1,7 @@
+Info.plist: OK
+mic and system probe built, ad hoc signature verified
+fixture armed, explicitly selected global tap
+tap setup duration=2.175775459 seconds
+system callbacks=197 firstBufferBytes=806912 nonzeroBuffers=197 delivery=signal
+fixture advanced after tap start
+live probe finished
