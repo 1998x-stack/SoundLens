@@ -40,3 +40,34 @@ received 190 buffers, none nonzero, and the fixture expired before teardown.
 The [selected](../../evidence/P0-TONE.json) and
 [global](../../evidence/P0-GLOBAL-PROBE.json) build checks bind the reports.
 Do not infer TCC denial or acoustic fidelity from these counts.
+
+## Follow-up native observations
+
+The [synchronized global trial](../../evidence/P0-TAP.json) ran
+`Preflight/SDK/live.sh --global-tone` after confirmation of a safe environment.
+The microphone remained off. Setup took 2.175775459 seconds. The two-second
+window delivered 197 buffers, 197 nonzero, totaling 806,912 first-buffer
+bytes. The output child reported playback after the trigger. The [report](../../Preflight/SDK/global-synced.txt)
+and source digests are retained. This demonstrates delivery under the
+observed grant. It does not identify the content of a global mix.
+
+The [physical shortcut trial](shortcut-delivery.json) timed out before the
+user was ready, then delivered the matching Control-Option-Shift-9 event
+during a second window. Both runs unregistered the shortcut and removed
+the handler. The [internal event test](../../evidence/P0-KEY.json) is
+separate. Neither verifies customizable preference persistence or VoiceOver.
+
+The [SDK comparison](../../evidence/P0-DEPLOY.json) checks linked arm64
+binaries for SDKs 26.5 and 27.3 with minimum OS 26.0. All execution took
+place on macOS 27.4. The [file converter check](../../evidence/P0-CONVERTER.json)
+also exercised synthetic speech on this host. [IPv4 and IPv6 routes](../../evidence/P0-OFFLINE-CHECK.json)
+were reachable. The offline runner refused to claim offline evidence.
+
+The [native storage checks](../../evidence/P0-TRANSACTIONS.json) produced
+matching observations with both SDKs. The WAL reader counts were 1, 1 and 2
+before the write, inside the old snapshot and on a new read. Faults after
+artifact insertion and before commit left zero partial results. The successful
+retry advanced the cursor once to 20. A response accepted in a positive
+control was rejected after deletion and on the restored copy. The independent
+thought survived. Search tests used synthetic rows only. The [audit](../../evidence/P0-NATIVE-CASES.json)
+now checks each reported observation against a single successful command.

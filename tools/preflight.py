@@ -45,13 +45,16 @@ def main():
     options = parser.parse_args()
     check_evidence()
     run(sys.executable, "tools/audit.py")
-    run(sys.executable, "-m", "unittest", "-v", "tools.test_audit", "tools.test_gates", "tools.test_state")
+    run(sys.executable, "-m", "unittest", "-v", "tools.test_audit", "tools.test_gates",
+        "tools.test_state", "Preflight.SDK.test_tap", "Preflight.SDK.test_offline")
+    run(sys.executable, "Preflight/SDK/check_tap.py", "Preflight/SDK/global-synced.txt")
     run(sys.executable, "Preflight/SQL/test_storage.py")
     if options.million:
         run(sys.executable, "Preflight/SQL/scale.py")
     if options.native:
         run("Preflight/GRDB/run.sh")
         run("Preflight/SDK/live.sh")
+        run("Preflight/SDK/shortcut.sh", "--self-test")
         run(sys.executable, "Preflight/SDK/run.py")
     run(sys.executable, "tools/gates.py", "--status")
     print("Requested regression checks finished. Live, offline and release checks are separate.")

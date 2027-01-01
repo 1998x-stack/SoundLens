@@ -60,3 +60,24 @@ remain untouched. [072cb7e](../../evidence/P0-RECOVERY.json) tests that
 boundary and dirty worktree protection with
 `python3 -m unittest -v tools.test_state`. A competing journal process
 receives a lock error. Wait for the owner to finish and replay status.
+
+### audio.tap.fixture-start-before-io
+
+The global test in 19e9939 could exhaust its audible fixture during setup.
+Starting a child before creating the aggregate did not synchronize actual
+playback with capture. d17b787 arms a muted child and triggers it only after
+AudioDeviceStart succeeds. 4fedf74 records nonzero delivery. The earlier
+zero buffers alone cannot establish their cause. Run
+`python3 -m unittest Preflight.SDK.test_tap` for the report checker. Hardware
+reproduction requires a safe environment and the explicit live procedure.
+
+## swift.sdk.linker-version-mismatch
+
+With the system SDK at 27.3, an explicit Swift frontend -sdk path pointing
+to 26.5 still yielded a binary reporting SDK 27.3. Select the SDK through
+xcrun for the entire build and inspect the Mach-O load command. e56d59d
+adds `Preflight/SDK/compatibility.sh macosx26.5`. The Swift 6.4.4 compiler
+also warned on a mutable captured file-read error under SDK 26.5. Capturing
+a local noncopyable Mutex failed code generation even after type checking.
+c8d9df5 uses a synchronized error slot only on the file conversion worker.
+Keep synchronization out of capture callbacks. Both SDK builds now compile.

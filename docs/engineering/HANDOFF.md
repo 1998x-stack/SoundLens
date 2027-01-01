@@ -46,20 +46,21 @@ checks. Preserve the output in a new task if the environment changes.
    directory. Retry `xcodebuild -version` and
    `swift build --package-path Preflight/GRDB --force-resolved-versions`.
    Review sandbox audio entitlements and distribution prerequisites.
-2. P0-TAP requires verified active playback and a confirmed macOS permission
-   decision. The three global probes did not establish delivery. Stop
-   automatic attempts. Inspect the authorized test bundle and timing,
-   then follow [the global comparison](../../Preflight/SDK/README.md)
-   in a safe environment. The isolated child already demonstrated
-   selected-process signal. Never open the microphone as a fallback.
-3. P0-OFFLINE requires a disconnected Mac with en-US and zh-CN assets.
-   Repeat `python3 Preflight/SDK/run.py` with the host offline and record
+2. P0-OFFLINE requires a disconnected Mac with en-US and zh-CN assets.
+   Repeat `python3 Preflight/SDK/offline.py` with the host offline and record
    host network conditions. App Sandbox alone cannot prove offline
    system service behavior. Do not change networking on a shared host.
-4. Interactive checks still need physical shortcut delivery, VoiceOver
-   navigation, authorization denial and revocation on a test account.
+3. P0-INTERACTIVE still needs VoiceOver navigation and authorization
+   denial and revocation on a test account. Physical shortcut delivery
+   succeeded in the second coordinated window.
    Do not reset TCC on the user's account. Keep macOS 26 runtime,
    full install and distribution evidence distinct from SDK availability.
+
+Global tap delivery is now confirmed by the synchronized trial. No further
+live capture is part of the routine regression command. See
+[the recorded observations](EXPERIMENTS.md). For SDK cross-checks run
+`Preflight/SDK/compatibility.sh macosx26.5` and
+`Preflight/GRDB/run.sh macosx26.5` with the named SDK installed.
 
 P1 starts only after the applicable P0 checks have evidence. The next
 vertical slice is explicit capture with a real waveform, timer, controls

@@ -1,0 +1,15 @@
+{
+  "runs": [
+    {
+      "command": "Preflight/SDK/shortcut.sh --listen",
+      "exitCode": 1,
+      "output": "registered Control-Option-Shift-9\nmatching press received=false\nshortcut and handler removed\n"
+    },
+    {
+      "command": "Preflight/SDK/shortcut.sh --listen",
+      "exitCode": 0,
+      "output": "registered Control-Option-Shift-9\nmatching press received=true\nshortcut and handler removed\n"
+    }
+  ],
+  "note": "The first window timed out. The second window was coordinated with the user. Neither invocation used --self-test."
+}

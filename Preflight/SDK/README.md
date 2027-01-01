@@ -51,3 +51,21 @@ can contribute audio. Use only with fresh confirmation of safe conditions.
 The microphone stays off. The trigger waits for setup, including any initial permission dialog.
 A silent result or expired fixture is inconclusive. The app never retries
 with a different source.
+
+## Independent checks
+
+- `Preflight/SDK/compatibility.sh macosx26.5` and
+  `Preflight/SDK/compatibility.sh macosx` compile both native audio and
+  speech probes without launching them. The checks read the linked
+  architecture, platform, minimum OS and selected SDK from each binary.
+- `Preflight/SDK/shortcut.sh` briefly registers and removes one shortcut.
+  `--self-test` routes a matching and a nonmatching ID within the local
+  application target. It sends no operating system key presses.
+  `--listen` shows a nonactivating prompt for at most 45 seconds.
+  Press Control-Option-Shift-9 once during this window. A timeout fails
+  the check and removes the registration. No general key monitor is used.
+- `python3 Preflight/SDK/offline.py` requires both default routes to report
+  unavailable before launching the synthetic test. It samples both routes
+  during the run and checks them again at completion. Keep the Mac
+  disconnected throughout. Sampling cannot rule out changes between checks
+  and is not a packet trace. The runner never alters network settings.

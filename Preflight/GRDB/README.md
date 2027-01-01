@@ -19,3 +19,12 @@ initialization with “Unknown error parsing property list”. The script explic
 selects the deprecated native build system. Recheck the default with
 `swift build --package-path Preflight/GRDB --force-resolved-versions`
 on a full Xcode installation. A command line probe cannot establish G01.
+
+To build explicitly against the macOS 26.5 SDK run
+`Preflight/GRDB/run.sh macosx26.5`. This uses a separate scratch directory
+under .state/runs. Both variants inspect the linked Mach-O metadata and run
+the database tests on the current host. The native search experiment
+indexes synthetic mixed-language text using NLTokenizer, stores a version
+with the projection and performs bound FTS5 lookups after a reopen. It
+tests width and case normalization, literal operators, score direction,
+stable ties, rollback and deletion. This is a correctness test only.

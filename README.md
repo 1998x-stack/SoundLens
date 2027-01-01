@@ -14,10 +14,13 @@ The first SwiftPM build fetches the pinned GRDB dependency.
 ```sh
 python3 tools/preflight.py
 python3 tools/preflight.py --native --million
+Preflight/SDK/compatibility.sh macosx26.5
+Preflight/GRDB/run.sh macosx26.5
 python3 tools/audit.py --matrix
 python3 tools/gates.py --status
 ```
 
+The two SDK-specific commands require the installed 26.5 SDK.
 The extended run needs 4 GiB free and a stable foreground application.
 It shows a small temporary panel and briefly registers a shortcut. It uses
 synthetic speech and does not launch any live capture. The separate
