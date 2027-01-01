@@ -1,3 +1,36 @@
+# Current development handoff
+
+Branch feat/soundlens-mvp started this delivery at bfbf9f36e91fa48a062af2feaea079b958f65448.
+Use Python 3.12 for all engineering commands below. System Python 3.9 lacks strict zip.
+The native product and integration runs supersede the historical P0 notes.
+Read README.md for the ad hoc build. Run `git status`, `python3.12 tools/state.py status`,
+`python3.12 tools/worker.py status`, `python3.12 tools/gates.py --status`.
+Check for VERIFIED first. Compare the staged tree and evidence hash, commit with
+the journal helper, then push that task. For DONE with push pending or failed,
+check remote ancestry and retry the helper. Preserve unowned edits. The evidence
+trailer binds each commit's file even after branch advancement.
+
+## Resumption order
+
+1. For P6-HOUR check `python3.12 tools/soak.py --running`. Once complete,
+   `python3.12 tools/soak.py` verifies duration, 60 minutes with finals, cleanup and gaps.
+   A failed or blocked sample must never count as an hour. Build the pinned Evaluate
+   product with the native builder and use `python3.12 tools/worker.py queue soak`
+   on a new clean product revision to start a fresh attempt. Jobs are per SHA.
+   This per-user LaunchAgent handles local regression jobs only. It cannot resume
+   an agent conversation or grant OS permissions. Run `python3.12 tools/worker.py remove`
+   only after pending jobs finish if decommissioning it.
+2. Verify the final product with `bash App/clean.sh`, then `bash App/verify.sh`.
+   Recheck the gate inventory and acceptance digests before release decisions.
+3. Use the manual commands below only in an isolated and authorized test environment.
+   Reproduce scoped tap with `python3.12 Preflight/Scoped/run.py --scoped-tone`.
+   Do not reset TCC or alter a shared network. Run the L120 protocol in
+   docs/acceptance/README.md with macOS 26 hardware, separate authorization for
+   participant audio, offline conditions and operator control of permissions.
+4. Collect human labels, natural queries and real provider output only with
+   appropriate authorization and cost approval. Run sustained device and energy
+   tests. Distribution requires an actual Developer ID identity and notarization.
+
 # Resuming SoundLens
 
 Use the repository root and Python 3.11+ for engineering tools. The native
@@ -34,7 +67,7 @@ failure signatures block the task. To stop explicitly use
 `block TASK 'cause' --resume 'intervention and command'` or cancel with
 the same arguments. Never start capture from journal recovery.
 
-## Remaining P0 checks
+## Historical P0 handoff before bfbf9f3
 
 Start with `python3 tools/state.py status` and inspect local blockers.
 `python3 tools/preflight.py --native --million` repeats the non-capture

@@ -132,3 +132,11 @@ now copies the licensed clip into its temporary test folder. The first trial
 still took 38.914 s to partial, with a sample inside AVAudioFile initialization.
 Two more took 2.153 and 2.032 s. Cold latency remains unresolved. A 100 s
 watchdog allows startup diagnostics. The 2 s target remains unchanged.
+
+## pressure.unactivated-dispatch-source
+
+Constructing Resources in a unit test without starting the monitor caused
+a signal 5 on teardown. P6-RESOURCE (9eb03ec) creates and activates the
+source together in start(). The resourceHysteresis test now runs without a
+system monitor and rejects stale recovery events. Actual device pressure
+still needs controlled hardware testing.

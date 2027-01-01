@@ -317,5 +317,203 @@
     "evidence": {
       "docs/acceptance/reports/T-S04-2.json": "5c8cea028d52527cc1d6302d5ed3f91f970e7d059aca561756addbb946cfa645"
     }
+  },
+  "T-A03-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "Tests/StorageTests/FaultTests.swift": "b73e045739ded0ccbfe06f7763897355e71dd3ddd9061ac1ce08719cab195a7e",
+      "App/fault.py": "39a5d5a4bd04fc6c4e6f8b02226db421e468c50ba7b55c84cb0139f8b73041c6"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-A03-1.json": "df70bab96d147f5fd8e12692822ac6d4259f864fb4f32e9e8a8d55ce58cf6f58"
+    }
+  },
+  "T-E01-1": {
+    "status": "PASS",
+    "code": {
+      "Package.swift": "3739de9c04bd42bdde195f1b1d5d1ae80067f2dbf5292dcef818fc24b6e5a718",
+      "Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "tools/app.sh": "1c2dc329e209d4d7a9fd96ecd1b00361128fb044cedc851a33747d2ed6b4550c",
+      "App/Info.plist": "70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462"
+    },
+    "runner": {
+      "App/clean.sh": "5360067260d632293479daf0e38e81458a454aa40d26ac7a58dada0d4415c09e",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40",
+      "tools/smoke.sh": "dde72781721b48d2fd3345945e86f9ab4f56d2d60e326e0541a9a5890948c49f"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E01-1.json": "81efbbf0420ee7384b9de3bb5baff03f9d7c9a318efe8f95cd7ab27ab86f857f"
+    }
+  },
+  "T-E01-3": {
+    "status": "PASS",
+    "code": {
+      "Package.swift": "3739de9c04bd42bdde195f1b1d5d1ae80067f2dbf5292dcef818fc24b6e5a718",
+      "Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "tools/app.sh": "1c2dc329e209d4d7a9fd96ecd1b00361128fb044cedc851a33747d2ed6b4550c",
+      "App/Info.plist": "70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462"
+    },
+    "runner": {
+      "App/clean.sh": "5360067260d632293479daf0e38e81458a454aa40d26ac7a58dada0d4415c09e",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40",
+      "tools/smoke.sh": "dde72781721b48d2fd3345945e86f9ab4f56d2d60e326e0541a9a5890948c49f"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E01-3.json": "5b84887f0b0a8bb635c880492ef3f5f74e270f88a07c55ef62f949369064ee64"
+    }
+  },
+  "T-P01-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Knowledge.swift": "2e139904c866a70465632a3b6987400de32c99f30ff87cb26c4a5e05446f4f28",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/StorageTests/ProvenanceTests.swift": "c4f0a0f6ac3a85db18697dea79e3eac85c39ab62db07772cfe406f7d09bc2d57"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-P01-2.json": "40cbc2a652eb47661ea07a577ffc071ea63191ad0f883e691f8c5e05ded378ff"
+    }
+  },
+  "T-S02-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Knowledge.swift": "2e139904c866a70465632a3b6987400de32c99f30ff87cb26c4a5e05446f4f28",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/StorageTests/ProvenanceTests.swift": "c4f0a0f6ac3a85db18697dea79e3eac85c39ab62db07772cfe406f7d09bc2d57"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-S02-2.json": "e6cb06e0fcd4117bc0501ee384e6f14efc20f09ee1a54560ef4fd79fa755b846"
+    }
+  },
+  "T-K02-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Knowledge.swift": "2e139904c866a70465632a3b6987400de32c99f30ff87cb26c4a5e05446f4f28",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/StorageTests/ProvenanceTests.swift": "c4f0a0f6ac3a85db18697dea79e3eac85c39ab62db07772cfe406f7d09bc2d57"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K02-1.json": "6a25fb054613aa4daabae0c592953a7ddcf86ef09a39675d4e0247c5d057e893"
+    }
+  },
+  "T-K02-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Knowledge.swift": "2e139904c866a70465632a3b6987400de32c99f30ff87cb26c4a5e05446f4f28",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/StorageTests/ProvenanceTests.swift": "c4f0a0f6ac3a85db18697dea79e3eac85c39ab62db07772cfe406f7d09bc2d57"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K02-2.json": "67390a80ae174badd2f8892b7a918e20267e95c520d0c9961d182274fe6397fe"
+    }
+  },
+  "T-K04-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Assistant.swift": "7ab949e36f140e92317766e3c6c7c74d49168a69cadf9d5e101ce73c86466c43",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/Grounded.swift": "e83c3f5a5b182e6031e71c28065a9a05c9d585914d149d3a70a8351f2e9e5090",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/ScopeTests.swift": "fee8beb9b473bf72bb9d16019387e9116359d45c9528bbda092db6f30b818d32",
+      "App/scope.py": "65554f4da78ea0f12aa2d2936900601b3a074f54a16c23c0adc52a565dbb7c06"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K04-2.json": "3c47f442af055ede1c438894ef79f4654272b546639c0aa2fbac4ee10e875b5d"
+    }
+  },
+  "T-K04-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Assistant.swift": "7ab949e36f140e92317766e3c6c7c74d49168a69cadf9d5e101ce73c86466c43",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/Grounded.swift": "e83c3f5a5b182e6031e71c28065a9a05c9d585914d149d3a70a8351f2e9e5090",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/ScopeTests.swift": "fee8beb9b473bf72bb9d16019387e9116359d45c9528bbda092db6f30b818d32",
+      "App/scope.py": "65554f4da78ea0f12aa2d2936900601b3a074f54a16c23c0adc52a565dbb7c06"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K04-3.json": "8cc2c24cbf8d02b8abd9de3e0a6c6faefc298e1e146c586d2835c8075807bd82"
+    }
+  },
+  "T-U05-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Assistant.swift": "7ab949e36f140e92317766e3c6c7c74d49168a69cadf9d5e101ce73c86466c43",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/Grounded.swift": "e83c3f5a5b182e6031e71c28065a9a05c9d585914d149d3a70a8351f2e9e5090",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/ScopeTests.swift": "fee8beb9b473bf72bb9d16019387e9116359d45c9528bbda092db6f30b818d32",
+      "App/scope.py": "65554f4da78ea0f12aa2d2936900601b3a074f54a16c23c0adc52a565dbb7c06"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U05-1.json": "27406088e95cfe4dfbcae0b63fda09bb9074bd645781e054b4ddd36fb7702087"
+    }
+  },
+  "T-K02-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Assistant.swift": "7ab949e36f140e92317766e3c6c7c74d49168a69cadf9d5e101ce73c86466c43",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/Grounded.swift": "e83c3f5a5b182e6031e71c28065a9a05c9d585914d149d3a70a8351f2e9e5090",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/ScopeTests.swift": "fee8beb9b473bf72bb9d16019387e9116359d45c9528bbda092db6f30b818d32",
+      "App/scope.py": "65554f4da78ea0f12aa2d2936900601b3a074f54a16c23c0adc52a565dbb7c06"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K02-3.json": "3bf2543ae4f397adb69e276b39bf87a2f17e3752e2243792b5d179fcd9ae74ba"
+    }
+  },
+  "T-K01-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Assistant.swift": "7ab949e36f140e92317766e3c6c7c74d49168a69cadf9d5e101ce73c86466c43",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/Grounded.swift": "e83c3f5a5b182e6031e71c28065a9a05c9d585914d149d3a70a8351f2e9e5090",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/ScopeTests.swift": "fee8beb9b473bf72bb9d16019387e9116359d45c9528bbda092db6f30b818d32",
+      "App/scope.py": "65554f4da78ea0f12aa2d2936900601b3a074f54a16c23c0adc52a565dbb7c06"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K01-2.json": "7a22b166ee43e29959e824463d1f5640f1a0a2ad7873e8c235e64b8b957ce303"
+    }
   }
 }

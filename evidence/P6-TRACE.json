@@ -1,0 +1,52 @@
+{
+  "taskID": "P6-TRACE",
+  "parent": "311dcb858493c648a67aa14d0a3702b276e03a21",
+  "testedTree": "ea8074aea43150dd97fcf526de1cd37f8468afea",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 60,\n    \"PASS\": 32\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_audit tools.test_gates",
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.000s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/gates.py --status",
+      "output": "G01 BLOCKED — Clean debug and optimized copies passed P6-BUILD. Rebuild after final knowledge UI changes.\nG02 BLOCKED — File-to-UI trials passed. Scoped tap startup timed out. L120 requires authorized microphone, system capture and operator input.\nG03 BLOCKED — Both host routes reachable. Run disconnected L120 without a key through export and restore.\nG04 BLOCKED — 22 licensed clips and four groups are insufficient for representative annotated held-out audio and word timing.\nG05 BLOCKED — Loopback fixtures passed. Need an approved inference endpoint and adjudicated source-support labels.\nG06 BLOCKED — Three 200-query synthetic trials passed. Natural relevance judgments and cold/warm comparison pending.\nG07 BLOCKED — Keychain and redirect checks passed. Deny and revoke in a separate authorized test account.\nG08 BLOCKED — SIGKILL, SQLITE_FULL and legacy restore checks passed. Live crash, interrupted archive replacement and hardware faults pending.\nG09 FAIL — P3-UI first partial exceeded the proposed two seconds. Real capture latency, power and thermal traces pending.\nG10 NOT RUN — Wall-clock 24 h and applicable 72 h endurance are unverified. Accelerated file input is a separate workload.\nG11 FAIL — Scoped case results still incomplete. Run python3.12 tools/audit.py --release.\nG12 BLOCKED — Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A03-1",
+    "R-E01-1",
+    "R-E01-3",
+    "R-P01-2",
+    "R-S02-2",
+    "R-K02-1",
+    "R-K02-2",
+    "R-K04-2",
+    "R-K04-3",
+    "R-U05-1",
+    "R-K02-3",
+    "R-K01-2",
+    "R-E02-3"
+  ],
+  "tests": [
+    "T-A03-1",
+    "T-E01-1",
+    "T-E01-3",
+    "T-P01-2",
+    "T-S02-2",
+    "T-K02-1",
+    "T-K02-2",
+    "T-K04-2",
+    "T-K04-3",
+    "T-U05-1",
+    "T-K02-3",
+    "T-K01-2",
+    "T-E02-3"
+  ]
+}

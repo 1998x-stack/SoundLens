@@ -124,3 +124,21 @@ It made exactly three requests. A separate disposable Keychain credential
 survived a process restart, was refused forwarding and removed.
 The models table at https://api-docs.deepseek.com/quick_start/pricing
 listed deepseek-flash on 2027-01-02 local time. No paid model was invoked.
+
+## P6 engineering trials
+
+- P6-BUILD (92604e4) checked clean debug and optimized installs with Swift 6,
+  Xcode 27.3 and the exact GRDB lock. No macOS 26 runtime was involved.
+- P6-FAULT (933749f) killed the writer after staging a second chunk but
+  before SQL commit. Two new processes saw one and then zero repairs, a single
+  gap and no uncommitted search hit. SQLITE_FULL occurred at 93 pages.
+- P6-SOURCES (59afc31) rejected a stale final and a mismatched revision.
+  P6-EDIT (1436e0d) also exercises the workspace adapter and local note history.
+- P6-AIQA (cc9f529) resolved one session without thought canary transmission,
+  rejected a fabricated price and owner, and checked stable deltas. The
+  dated provider table lists deepseek-flash. Seven synthetic local requests.
+- P6-LONG (cc08f7a) uses a 3.505 s English development clip padded with
+  silence to 5 s and repeated 720 times. It produced 719 final units across
+  all 60 input minutes. Wall time 37.60 s, peak process RSS 21,790,720 bytes.
+  This is an accelerated throughput observation. Final count is not a
+  per-utterance accuracy check. Run `bash App/long.sh 3600 fast`.

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-K02-2",
+  "caseSHA256": "e2ab121e3c61de8504fd597e50f38378d6c3a82a077be2816b9e79d5de31cd64",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Reopened store and scoped provenance fixtures. Crossing and late events were tested at the repository boundary.",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter ProvenanceTests",
+  "artifact": "evidence/P6-SOURCES.json",
+  "artifactSHA256": "46980066a14662a39eb9af802d405ad3937118202e0552fc09a674914d5d75cf",
+  "observed": {
+    "accepted": 1,
+    "mismatchesAccepted": 0,
+    "resolved": 1
+  }
+}

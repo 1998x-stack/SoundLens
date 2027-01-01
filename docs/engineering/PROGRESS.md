@@ -1,4 +1,20 @@
-# SoundLens engineering progress
+# SoundLens development build
+
+The app builds and launches on arm64 macOS 27.4 targeting macOS 26.0.
+File-to-panel transcription, search and cleanup have run on licensed audio.
+Real microphone and system recording in this app are still unverified.
+See [coverage](COVERAGE.md) and [gate inventory](../acceptance/gates.json).
+At P6-TRACE, 32 of 92 cases have scoped results. No tag or distribution release.
+
+| Slice | Capability | Evidence |
+|---|---|---|
+| P1–P2 | Native no-key pipeline, recovery and archive replay | P1-NATIVE, P2-REPLAY |
+| P3 | Floating panel, segments, shortcuts, local playback | P3-UI, P3-CONTROLS |
+| P4 | Export, backup, deletion and search | P4-PORTABLE |
+| P5 | Consent, Keychain, cited derivatives, job recovery | P1-GATEWAY, P5-JOBS, P5-APP |
+| P6 | Resource controls, kill recovery, long input, scope checks, offline note edits | P6-RESOURCE, P6-FAULT, P6-LONG, P6-AIQA, P6-SOURCES, P6-EDIT |
+
+## Historical P0 engineering progress
 
 P0 started from a2a55a2 on feat/soundlens-mvp. Its only delta from the
 specified baseline 3ff8cdb is the interview export. No prior implementation,

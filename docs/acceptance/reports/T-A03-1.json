@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-A03-1",
+  "caseSHA256": "abfab9be5360e52778cecb75928d76d4d504eb59afa1f3be5cab4ffc76288935",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "The sealed chunk is available exactly once after restart. The interrupted tail remains staged with a gap. No automatic recording or duplicate transcription.",
+  "command": "python3.12 App/fault.py",
+  "artifact": "evidence/P6-FAULT.json",
+  "artifactSHA256": "2ba7dda26f0c06583b321d83e39f036e2d0bea0c5fdc6f48ef6528a037cda97b",
+  "observed": {
+    "automaticCapture": false,
+    "sealedRecoveredOnce": true,
+    "unexplainedLoss": 0
+  }
+}

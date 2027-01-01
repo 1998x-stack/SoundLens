@@ -1,8 +1,8 @@
 # MVP requirement and release evidence
 
-At `ffb5049`, **20 of 92 cases have scoped PASS records**. The remaining 72 are NOT RUN in the [result index](../acceptance/results.json). All 12 release gates still need review. Regenerate the authoritative case list with `python3.12 tools/audit.py --matrix` and check release decisions with `python3.12 tools/gates.py`.
+**32 of 92 cases have scoped PASS records**. The remaining 60 are NOT RUN in the [result index](../acceptance/results.json). See the gate inventory for independent release decisions. Regenerate the authoritative case list with `python3.12 tools/audit.py --matrix` and check release decisions with `python3.12 tools/gates.py`.
 
-The case results are frozen at the revision above. P6-RESOURCE and P6-FAULT are subsequent engineering checks listed for follow-up. They do not change this snapshot.
+P6-LONG covers an accelerated hour of licensed repeated file input. G10 still requires real elapsed time on representative workloads.
 
 Read each row with its [fixture and assertions](../acceptance/cases.tsv). A run beside NOT RUN covers related behavior only. PASS covers the named fixture. In particular, P0-TRANSACTIONS uses the preflight store, P0-CORPUS checks evaluation tooling and P5-APP uses a local fixture server. None establishes release readiness. A dash indicates no applicable run or implementation. L120 is the [two-hour live procedure](../acceptance/README.md).
 
@@ -29,7 +29,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | Requirement | Case | Result | Implementation | Test or procedure | Run | Verified scope or remaining gap |
 |---|---|---|---|---|---|---|
 | R-P01-1 | T-P01-1 | NOT RUN | AudioEpoch, Recorder | Exercise | P3-UI | Disconnected 60 s live lecture and egress trace. |
-| R-P01-2 | T-P01-2 | NOT RUN | Library, Export | StorageTests.exportRoundTrip | P4-PORTABLE | Reopen and resolve both timed citations. |
+| R-P01-2 | T-P01-2 | PASS | Library, Export | ProvenanceTests | P6-SOURCES | Both source references survived export with the same IDs and times. |
 | R-P01-3 | T-P01-3 | NOT RUN | Index | WorkflowTests | P5-APP | Two-session offline lookup and zero network calls. |
 | R-P02-1 | T-P02-1 | NOT RUN | SessionController, Workspace | Exercise | P3-UI | Ten-minute bilingual bookmark and source navigation. |
 | R-P02-2 | T-P02-2 | NOT RUN | AudioEpoch | Evaluate | P1-NATIVE | Three authorized live scenarios. |
@@ -60,7 +60,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-U04-1 | T-U04-1 | NOT RUN | HotKeys, Workspace | Preflight/SDK/shortcut.sh | P0-KEY | Occupied binding, relaunch and actual custom delivery. |
 | R-U04-2 | T-U04-2 | NOT RUN | HotKeys, Intent | SessionTests.randomizedRepeatedKeys, Exercise | P3-CONTROLS, P3-UI | Physical repeat and second press during live recording. |
 | R-U04-3 | T-U04-3 | NOT RUN | SoundLens, SessionController | SessionTests.stopDuringStart | P3-UI | Cancel and confirm stop during active thought. |
-| R-U05-1 | T-U05-1 | NOT RUN | Assistant, Analysis | WorkflowTests | P5-APP | Observe partial B excluded until committed after A. |
+| R-U05-1 | T-U05-1 | PASS | Assistant, Analysis | ScopeTests, App/scope.py | P6-AIQA | Only committed A and then committed B reached loopback. |
 | R-U05-2 | T-U05-2 | NOT RUN | Assistant, SessionController | WorkflowTests | P5-APP | Exercise segment, thought, manual and stop triggers. |
 | R-U05-3 | T-U05-3 | PASS | PrivacyGateway | GatewayTests, provider.py | P5-APP | Loopback thought canary sent only with separate grant. |
 | R-U06-1 | T-U06-1 | NOT RUN | Workspace, Index | Exercise | P3-UI | Offline selection across two segments and a thought. |
@@ -77,7 +77,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-A02-1 | T-A02-1 | NOT RUN | Capture, Chunks, Streaming | AudioTests.interleavedStereo | P3-CONTROLS | Compare end-to-end digital input and writer PCM digests. |
 | R-A02-2 | T-A02-2 | NOT RUN | AudioEpoch, Chunks | AudioTests.durableChunks | P3-CONTROLS | No VAD gate. Check soft speech through both consumers. |
 | R-A02-3 | T-A02-3 | NOT RUN | Capture | Manual microphone check | — | No enhancement enabled. Verify live microphone without reference. |
-| R-A03-1 | T-A03-1 | NOT RUN | Chunks, AudioFiles, Library | FaultTests, App/fault.py | P6-FAULT | Review sealed and staged chunks across two restarts after SIGKILL. |
+| R-A03-1 | T-A03-1 | PASS | Chunks, AudioFiles, Library | FaultTests, App/fault.py | P6-FAULT | Two reopens, one repair, one explicit gap. No automatic recording. |
 | R-A03-2 | T-A03-2 | NOT RUN | SessionController, AudioFiles | SessionTests.retainedReplay, Exercise | P2-REPLAY, P3-UI | Inject reader delay and speaker failure before cleanup. |
 | R-A03-3 | T-A03-3 | NOT RUN | AudioFiles | SessionTests.expiryAndRecovery | P2-REPLAY | Clock tested on a directory. Exercise failed ASR chunk and visible expiry. |
 | R-A04-1 | T-A04-1 | NOT RUN | SessionController, AudioEpoch | SessionTests.stopDuringStart | P3-UI | Suspend microphone acquisition during thought switch. |
@@ -91,7 +91,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-S01-1 | T-S01-1 | NOT RUN | AudioEpoch, Streaming | AudioTests.nativeStreaming, Evaluate | P1-NATIVE | Repeat with host disconnected and inspect network activity. |
 | R-S01-2 | T-S01-2 | NOT RUN | — | Paired corpus procedure | — | No approved auxiliary model, runtime or paired evidence. |
 | R-S02-1 | T-S02-1 | NOT RUN | AudioEpoch, SessionController | Evaluate, SessionTests.finalAndPartial | P1-NATIVE, P3-UI | Replay one real Apple final twice in the same run. |
-| R-S02-2 | T-S02-2 | NOT RUN | Library, Migrations | StorageTests.segmentAndSourceBoundary | P4-PORTABLE | Late external final and cross-epoch candidate at 5 s. |
+| R-S02-2 | T-S02-2 | PASS | Library, Migrations | ProvenanceTests | P6-SOURCES | Store refused stale and crossing writes. |
 | R-S03-1 | T-S03-1 | NOT RUN | AudioEpoch | Evaluate | P1-NATIVE | Speaker processing absent. Paired failure injection pending. |
 | R-S03-2 | T-S03-2 | NOT RUN | Library, Export | StorageTests.exportRoundTrip | P4-PORTABLE | Verify explicit null speaker and source after JSON round trip. |
 | R-S04-1 | T-S04-1 | PASS | Library, Migrations | StorageTests.immutableFinalAndReplay | P4-PORTABLE | Fixed final survived duplicate and overwrite attempts. |
@@ -105,18 +105,18 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | Requirement | Case | Result | Implementation | Test or procedure | Run | Verified scope or remaining gap |
 |---|---|---|---|---|---|---|
 | R-K01-1 | T-K01-1 | NOT RUN | Analysis | AnalysisTests.rollbackReopenAndRetry | P5-JOBS | Cursor moved from 3 to 5 via two jobs. Single-result-set fixture pending. |
-| R-K01-2 | T-K01-2 | NOT RUN | Provider, AssistantPane | WorkflowTests | P5-APP | Preset and local persistence checked separately. Bind dated listing and relaunch. |
+| R-K01-2 | T-K01-2 | PASS | Provider, AssistantPane | ScopeTests, App/scope.py | P6-AIQA | Dated official listing and persisted changes, no automatic requests. |
 | R-K01-3 | T-K01-3 | NOT RUN | Assistant, PrivacyGateway | GatewayTests, WorkflowTests | P5-APP | Verify visible credential failure with populated library. |
 | R-K01-4 | T-K01-4 | PASS | Provider, PrivacyGateway | GatewayTests, provider.py | P5-APP | Empty key succeeded and redirect forwarded zero bytes. |
-| R-K02-1 | T-K02-1 | NOT RUN | Analysis, Index | AnalysisTests.rawAndRevisions | P5-JOBS | Revise one of two independent knowledge items in place. |
-| R-K02-2 | T-K02-2 | NOT RUN | Analysis, Migrations | AnalysisTests.leaseExpiryAndParentGuard | P5-JOBS | Explicit mismatched citation and valid source resolution. |
-| R-K02-3 | T-K02-3 | NOT RUN | Grounded | GroundedTests.preserveAmountsAndActions | P5-APP | Verbatim extraction rejects invented owner. Record action-specific observations. |
+| R-K02-1 | T-K02-1 | PASS | Knowledge, Index, Library | ProvenanceTests | P6-SOURCES | One local revision changed one note, preserved history and rebuilt latest search. |
+| R-K02-2 | T-K02-2 | PASS | Knowledge, Index, Library | ProvenanceTests | P6-SOURCES | A mismatched unit and revision rolled back. |
+| R-K02-3 | T-K02-3 | PASS | Grounded | ScopeTests, App/scope.py | P6-AIQA | Invented owner and day rejected, unassigned quotation accepted. |
 | R-K03-1 | T-K03-1 | PASS | Index | GRDB probe, StorageTests.searchAndNormalization | P0-TRANSACTIONS | Preflight mixed-language hit with tokenizer version. |
 | R-K03-2 | T-K03-2 | PASS | Index | GRDB probe, Retrieval | P0-TRANSACTIONS | Preflight score direction and deterministic ties. |
 | R-K03-3 | T-K03-3 | PASS | Index | GRDB probe, StorageTests.searchAndNormalization | P0-TRANSACTIONS | Preflight width, quoted operator and short literal handling. |
 | R-K04-1 | T-K04-1 | NOT RUN | Index, Workspace | WorkflowTests | P5-APP | Offline two-session search and follow earlier AI citation. |
-| R-K04-2 | T-K04-2 | NOT RUN | Assistant, PrivacyGateway | WorkflowTests, App/loopback.py | P5-APP | Loopback isolated A. Record per-scope byte and mutation counts. |
-| R-K04-3 | T-K04-3 | NOT RUN | Grounded, Assistant | GroundedTests.citationScope | P5-APP | Verify abstention in complete malicious retrieval scenario. |
+| R-K04-2 | T-K04-2 | PASS | Assistant, PrivacyGateway | ScopeTests, App/scope.py | P6-AIQA | Two sessions, one authorized. No canary bytes or writer mutations. |
+| R-K04-3 | T-K04-3 | PASS | Grounded, Assistant | ScopeTests, App/scope.py | P6-AIQA | Unsupported quote rejected and empty answer accepted. |
 
 ## Data and privacy
 
@@ -137,9 +137,9 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 
 | Requirement | Case | Result | Implementation | Test or procedure | Run | Verified scope or remaining gap |
 |---|---|---|---|---|---|---|
-| R-E01-1 | T-E01-1 | NOT RUN | Package.swift, tools/app.sh | App/verify.sh | P5-APP | Clean checkout and machine-readable compiler and binary assertions. |
+| R-E01-1 | T-E01-1 | PASS | Package.swift, tools/app.sh | App/clean.sh | P6-BUILD | Both clean builds target arm64 macOS 26.0. |
 | R-E01-2 | T-E01-2 | NOT RUN | SessionController | SessionTests.stopDuringStart | P3-UI | Run suspended-acquire race under sanitizer. |
-| R-E01-3 | T-E01-3 | NOT RUN | Package.swift, Package.resolved | tools/app.sh | P5-APP | Record dependency graph and license inspection. |
+| R-E01-3 | T-E01-3 | PASS | Package.swift, Package.resolved | App/clean.sh | P6-BUILD | One pinned MIT dependency with license bundled. |
 | R-E02-1 | T-E02-1 | PASS | Benchmarks/corpus.py | Benchmarks/check.py | P0-CORPUS | Rejected invalid license, permission, digest and group overlap. |
 | R-E02-2 | T-E02-2 | PASS | Benchmarks/score.py | Benchmarks/check.py | P0-CORPUS | Reference fault fixture, four groups, 10,000 seeded resamples. |
 | R-E02-3 | T-E02-3 | PASS | tools/gates.py | tools/test_gates.py | P0-GATES | Every missing, failed or unrun gate blocked the fixture release. |
@@ -153,11 +153,11 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 
 ## Release review
 
-Consult the [gate inventory](../acceptance/gates.json) for current decisions. These are the closest checks and the evidence still needed at the revision above.
+Consult the [gate inventory](../acceptance/gates.json) for current decisions. These are the closest checks and the evidence still needed for the current branch.
 
 | Gate | Implementation and check | Related run | Evidence still needed |
 |---|---|---|---|
-| G01 | Package.swift, tools/app.sh, App/verify.sh | P5-APP | Clean locked build and repeatability. |
+| G01 | Package.swift, tools/app.sh, App/verify.sh | P6-BUILD | Recheck on every product change. |
 | G02 | SessionController, Recorder, Exercise | P3-UI | Authorized live L120 with physical shortcuts and microphone restoration. |
 | G03 | AudioEpoch, Workspace, Preflight/SDK/offline.py | P1-NATIVE | Disconnected no-key run from capture through restore. |
 | G04 | AudioEpoch, Evaluate, Benchmarks/score.py | P1-NATIVE | Representative held-out groups, annotated timing and accuracy review. |

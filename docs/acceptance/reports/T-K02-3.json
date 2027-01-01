@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "test": "T-K02-3",
+  "caseSHA256": "813e029ddb9415bf6d0449baf46af35256a5c0290fc0fd5c745fa68663b98fbb",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Actual native assistant, synthetic provider replies on loopback, two preference launches and a dated public model listing. No paid provider or human factual evaluation.",
+  "command": "python3.12 App/scope.py --listing",
+  "artifact": "evidence/P6-AIQA.json",
+  "artifactSHA256": "78f86a073742f9fd4ada7579e9995dd062e98028e0c0ade8c24c890054209ff1",
+  "observed": {
+    "fabricatedFields": 0,
+    "unspecifiedAccepted": true
+  }
+}
