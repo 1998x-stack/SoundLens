@@ -1,0 +1,28 @@
+{
+  "taskID": "P5-JOBS",
+  "parent": "df77eb4144a58dddba50c50172872587ef1a703a",
+  "testedTree": "47f6cf83276dd78927335e6e1e5f02d97427d7c2",
+  "runs": [
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter AnalysisTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.73s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite AnalysisTests started.\n◇ Test rawAndRevisions() started.\n{\"test\":\"T-S04-2\",\"observed\":{\"aiVersions\":2,\"orphanParents\":0,\"originalChanged\":false,\"modelRecorded\":true}}\n✔ Test rawAndRevisions() passed after 0.032 seconds.\n◇ Test rollbackReopenAndRetry() started.\n✔ Test rollbackReopenAndRetry() passed after 0.019 seconds.\n◇ Test revocationAndIsolation() started.\n✔ Test revocationAndIsolation() passed after 0.016 seconds.\n◇ Test leaseExpiryAndParentGuard() started.\n✔ Test leaseExpiryAndParentGuard() passed after 0.016 seconds.\n✔ Suite AnalysisTests passed after 0.084 seconds.\n✔ Test run with 4 tests in 1 suite passed after 0.085 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-3",
+    "R-D02-4",
+    "R-K01-1",
+    "R-K02-1",
+    "R-K02-2",
+    "R-S04-2"
+  ],
+  "tests": [
+    "T-D01-3",
+    "T-D02-4",
+    "T-K01-1",
+    "T-K02-1",
+    "T-K02-2",
+    "T-S04-2"
+  ]
+}
