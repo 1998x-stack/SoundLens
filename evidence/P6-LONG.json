@@ -1,0 +1,24 @@
+{
+  "taskID": "P6-LONG",
+  "parent": "cc9f529fc82587aece6eba4b7bd533659bdf0cef",
+  "testedTree": "09ef9d10123f312d38dcc950f117358b848c12a4",
+  "runs": [
+    {
+      "command": "bash App/long.sh 3600 fast",
+      "output": "sourceSeconds=3600 realtime=false elapsedSeconds=37.60121275 RTF=0.010444781319444445 peakRSSBytes=21790720\nfinals=719 minutesWithFinalStart=60 gaps=0 remainingAudioFolders=0 state=saved durationNS=3600000000000\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-1",
+    "R-E03-2",
+    "R-S02-1",
+    "R-A03-2"
+  ],
+  "tests": [
+    "T-P06-1",
+    "T-E03-2",
+    "T-S02-1",
+    "T-A03-2"
+  ]
+}

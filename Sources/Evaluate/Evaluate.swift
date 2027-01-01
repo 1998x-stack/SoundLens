@@ -20,6 +20,11 @@ struct Result: Encodable {
     static func main() async throws {
         umask(0o077)
         let args = CommandLine.arguments
+        if args.count == 4 && args[1] == "--long", let seconds = Int(args[2]), ["realtime","fast"].contains(args[3]) {
+            setbuf(stdout,nil)
+            try await longRun(seconds: seconds, realtime: args[3] == "realtime")
+            return
+        }
         guard args.count == 4, ["development","held-out","all"].contains(args[3]) else { throw Failure.fixture }
         let manifest = URL(filePath: args[1])
         let output = URL(filePath: args[2])
