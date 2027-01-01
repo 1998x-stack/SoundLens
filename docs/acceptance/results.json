@@ -257,11 +257,11 @@
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad"
     },
     "runner": {
-      "Tests/IntelligenceTests/GatewayTests.swift": "288ee83a79fd23a1f459f156bff64fa010afb633f52b8b13d9e1d8e1acde2420",
+      "Tests/IntelligenceTests/GatewayTests.swift": "f958a7aa8697aa4766410b9407e87631f339e24afd7689f348b41bf9ee907724",
       "Tests/IntelligenceTests/provider.py": "28f6962ac2b95eb15231b9cded33f6a00ed9b4afc3de2c2f4651c146f5986931"
     },
     "evidence": {
-      "docs/acceptance/reports/T-K01-4.json": "8bdbad36f6f84b781c5484befa31f417eeb14237cc267a5280be4a3822a58afb"
+      "docs/acceptance/reports/T-K01-4.json": "6e818ffa946ee0f17ac2f8ac5b31efcb42105900e979496027d3d4199f125e3d"
     }
   },
   "T-U05-3": {
@@ -271,11 +271,11 @@
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad"
     },
     "runner": {
-      "Tests/IntelligenceTests/GatewayTests.swift": "288ee83a79fd23a1f459f156bff64fa010afb633f52b8b13d9e1d8e1acde2420",
+      "Tests/IntelligenceTests/GatewayTests.swift": "f958a7aa8697aa4766410b9407e87631f339e24afd7689f348b41bf9ee907724",
       "Tests/IntelligenceTests/provider.py": "28f6962ac2b95eb15231b9cded33f6a00ed9b4afc3de2c2f4651c146f5986931"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U05-3.json": "eda892e55a85e72de66f8009d34b8615ede5b2a29b2256234badbbb676f8df2c"
+      "docs/acceptance/reports/T-U05-3.json": "960cc9c7e90655255b0e9e7a5f78fa79e89c0653d4f45d47b05ddb3ea80106ee"
     }
   },
   "T-E02-1": {
@@ -301,6 +301,21 @@
     },
     "evidence": {
       "docs/acceptance/reports/T-E02-2.json": "82d69795edc6398e83fe8e140c4f69c471427eecdcfdb3749d0cbf307279586c"
+    }
+  },
+  "T-S04-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Analysis.swift": "e22c97ad3f0a077df41a3a8fb6563c0a0de3dd2463f909bc62e217611b85cff1",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/StorageTests/AnalysisTests.swift": "20efa0dd382864fe39059512fde95d099906e3f54f2800b0e13ac156631fae2f"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-S04-2.json": "5c8cea028d52527cc1d6302d5ed3f91f970e7d059aca561756addbb946cfa645"
     }
   }
 }

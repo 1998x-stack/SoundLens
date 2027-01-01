@@ -10,7 +10,7 @@
   "command": "python3.12 Tests/IntelligenceTests/provider.py",
   "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, Python 3.12, isolated loopback HTTP servers",
   "reviewer": "Codex integration review",
-  "artifact": "evidence/P1-GATEWAY.json",
-  "artifactSHA256": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd",
+  "artifact": "evidence/P5-APP.json",
+  "artifactSHA256": "f2c48473a42dda40182e6d4690daf8dd46ba04a7e0cc75950dfefcc436b52a9d",
   "scope": "Synthetic loopback completion and cross-origin redirect tests. The receiver counted requests and authorization headers."
 }

@@ -1,0 +1,27 @@
+{
+  "taskID": "P5-EVIDENCE",
+  "parent": "600cd5395fb6ed562e4f6b2a2e0c29c039b575c4",
+  "testedTree": "422d0c2f4bfdf38f4108bbee3ebefde44bbbdadb",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 72,\n    \"PASS\": 20\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_audit",
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 1.305s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K01-4",
+    "R-U05-3",
+    "R-S04-2"
+  ],
+  "tests": [
+    "T-K01-4",
+    "T-U05-3",
+    "T-S04-2"
+  ]
+}

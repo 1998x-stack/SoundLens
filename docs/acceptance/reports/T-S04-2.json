@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-S04-2",
+  "caseSHA256": "332a8e47117de4fe96a2bd93c4bf0b734c77ed9cf23a83b010af7b6a5dfc1aaf",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Two local fixture derivatives and their parents. Provider faithfulness is separate.",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter AnalysisTests",
+  "artifact": "evidence/P5-JOBS.json",
+  "artifactSHA256": "513a393bfe3ebcbcb5e5ba933408ab7d0cb5fccd4fcd73349b05735e46dc8ae9",
+  "observed": {
+    "aiVersions": 2,
+    "orphanParents": 0,
+    "originalChanged": false,
+    "modelRecorded": true
+  }
+}

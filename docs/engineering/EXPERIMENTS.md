@@ -109,3 +109,18 @@ first workspace build lacked the Core import. Fixed before the 19-test run.
 P3-CONTROLS checks the selected-process launcher without asking for capture.
 The live timeout is recorded in GOTCHAS. Shortcut stress uses a seeded stream
 of 20,000 press and release events, separate from physical shortcut delivery.
+
+P4-PORTABLE b25dba5 measures synthetic lexical pairs with 200 queries over
+1,000 rows per trial. See evidence/P4-PORTABLE.json. This cannot estimate
+human relevance. P3-UI fd85e0d recorded partials at 2.062, 2.028 and 2.539
+seconds through UI projection on one development clip. See GOTCHAS for
+the separate cold outlier. RSS is ru_maxrss of each app process.
+
+P5-JOBS 21ba4ab injects rollback and reopens the WAL before retry. Two
+commits for distinct sources do not prove a batched cursor case.
+P5-APP 600cd53 exercises the app model against a disposable HTTP service.
+App/loopback.py enables the workflow skipped during generic Swift tests.
+It made exactly three requests. A separate disposable Keychain credential
+survived a process restart, was refused forwarding and removed.
+The models table at https://api-docs.deepseek.com/quick_start/pricing
+listed deepseek-flash on 2027-01-02 local time. No paid model was invoked.

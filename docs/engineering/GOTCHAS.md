@@ -109,3 +109,26 @@ can be inferred. To reproduce with an authorized interactive tester use
 `python3.12 Preflight/Scoped/run.py --scoped-tone` in a safe environment.
 The manual runner now allows 100 s, keeps output local and never requests
 microphone or global capture. Routine verification only builds and runs idle.
+
+## restore.stale-url-metadata
+
+After a path was replaced with a symlink, Foundation's URL still held its
+prior resource values. P4-PORTABLE b25dba5 uses O_NOFOLLOW and O_NONBLOCK
+and checks the actual descriptor with fstat. Run rejectUnsafeArchiveAndMigrate.
+Invalid archives must leave live content intact.
+
+## provider.ipv6-loopback
+
+Swift 6.4.4 URL.host returned ::1 and URLComponents.host returned [::1].
+Testing one accessor's formatting as the other's failed strictEndpoints.
+P5-APP 600cd53 checks the full URL and retains exact host validation.
+The standalone Swift test also needed a Sendable async callback.
+Run App/verify.sh and Tests/IntelligenceTests/provider.py.
+
+## ui.fixture-open
+
+Opening a repository path from the app blocked in FileHandle. App/exercise.sh
+now copies the licensed clip into its temporary test folder. The first trial
+still took 38.914 s to partial, with a sample inside AVAudioFile initialization.
+Two more took 2.153 and 2.032 s. Cold latency remains unresolved. A 100 s
+watchdog allows startup diagnostics. The 2 s target remains unchanged.
