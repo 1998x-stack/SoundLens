@@ -1,0 +1,22 @@
+{
+  "taskID": "P6-BUILD",
+  "parent": "9cb3ec2b7e11b2fbbdf12f6f139442fe903db5c3",
+  "testedTree": "b008826d96c9864cea3fdb5506317a2b20e8a9d5",
+  "runs": [
+    {
+      "command": "bash App/clean.sh",
+      "output": "Xcode 27.3\nBuild version 27C47\nswift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\nProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036g\nClean debug\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nGRDB MIT ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nClean release\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nGRDB MIT ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\n{\"test\":\"T-E01-1\",\"observed\":{\"architecture\":\"arm64\",\"minimumOS\":\"26.0\",\"swiftMode\":6,\"concurrencyErrors\":0}}\n{\"test\":\"T-E01-3\",\"observed\":{\"cycles\":0,\"unpinned\":0,\"unreviewedLicenses\":0,\"pythonRuntimeRequired\":false}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E01-1",
+    "R-E01-3",
+    "R-E04-1"
+  ],
+  "tests": [
+    "T-E01-1",
+    "T-E01-3",
+    "T-E04-1"
+  ]
+}
