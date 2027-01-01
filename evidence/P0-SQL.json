@@ -1,0 +1,35 @@
+{
+  "taskID": "P0-SQL",
+  "parent": "96879213751ab66b77102be32dc002065fe3fbc6",
+  "testedTree": "bf0a5395287238001f976bd369931cb1e0e53aee",
+  "runs": [
+    {
+      "command": "python3 Preflight/SQL/test_storage.py",
+      "output": "Python 3.15.3 SQLite 3.55.0 migration SHA256\nb75704b2a0fea488ced2e32ee420b6e3e1bf4c35dc43162cda826e1ee29341d0\n054f1fb802fb2e894063f521afd60ca4ed85c50c3e18dcd3d4f7ee1b6edeadb1\na6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662\ntest_atomic_job_and_cursor (__main__.Storage.test_atomic_job_and_cursor) ... ok\ntest_consent_scope_and_revocation (__main__.Storage.test_consent_scope_and_revocation) ... ok\ntest_final_and_revision_provenance (__main__.Storage.test_final_and_revision_provenance) ... ok\ntest_fts_update_delete_rebuild_and_rollback (__main__.Storage.test_fts_update_delete_rebuild_and_rollback) ... ok\ntest_full_disk_sqlite_page_budget (__main__.Storage.test_full_disk_sqlite_page_budget) ... ok\ntest_full_migrations_and_legacy_regression (__main__.Storage.test_full_migrations_and_legacy_regression) ... ok\ntest_legacy_snapshot_reauthorization_and_missing_ledger (__main__.Storage.test_legacy_snapshot_reauthorization_and_missing_ledger) ... ok\ntest_missing_or_advanced_cursor_discards_entire_result (__main__.Storage.test_missing_or_advanced_cursor_discards_entire_result) ... ok\ntest_mixed_source_forget_and_projection_cleanup (__main__.Storage.test_mixed_source_forget_and_projection_cleanup) ... ok\ntest_new_revision_rejects_inflight_result (__main__.Storage.test_new_revision_rejects_inflight_result) ... ok\ntest_orphan_staged_corrupt_missing_and_unsafe_chunk (__main__.Storage.test_orphan_staged_corrupt_missing_and_unsafe_chunk) ... ok\ntest_primary_keys_and_replace_cascades (__main__.Storage.test_primary_keys_and_replace_cascades) ... ok\ntest_process_exit_before_commit (__main__.Storage.test_process_exit_before_commit) ... ok\ntest_session_isolation_and_boundaries (__main__.Storage.test_session_isolation_and_boundaries) ... ok\ntest_thought_deletion_invalidates_mixed_outputs (__main__.Storage.test_thought_deletion_invalidates_mixed_outputs) ... ok\ntest_unrelated_revocation_preserves_authorized_mixed_job (__main__.Storage.test_unrelated_revocation_preserves_authorized_mixed_job) ... ok\ntest_wal_snapshot_and_ledger_restore (__main__.Storage.test_wal_snapshot_and_ledger_restore) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.431s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 92\n  }\n}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-1",
+    "R-D01-2",
+    "R-D01-3",
+    "R-D02-4",
+    "R-D03-2",
+    "R-D03-3",
+    "R-S04-1"
+  ],
+  "tests": [
+    "T-D01-1",
+    "T-D01-2",
+    "T-D01-3",
+    "T-D02-4",
+    "T-D03-2",
+    "T-D03-3",
+    "T-S04-1"
+  ]
+}
