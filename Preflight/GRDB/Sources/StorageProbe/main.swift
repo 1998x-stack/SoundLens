@@ -102,20 +102,43 @@ func run() throws {
         "DELETE FROM sessions WHERE id='s1'"
     ] { try reject(sql, in: pool) }
     print("PASS immutable text, session and time bounds, parent, input and independent thought guards")
-    do {
-        try pool.write { db in
-            try db.execute(sql: commit)
-            throw ProbeError.injected
-        }
-    } catch ProbeError.injected {}
     let cursor = "SELECT cursor FROM ai_cursors WHERE segment_id='g1'"
     let match = "SELECT count(*) FROM search_fts WHERE search_fts MATCH 'epsilon'"
-    try pool.read { db in
-        try check(scalar(db, cursor) == 0, "cursor advanced on rollback")
-        try check(scalar(db, match) == 0, "leaked result")
+    let artifactCount = "SELECT count(*) FROM ai_artifacts"
+    try pool.write { db in
+        // Test-only instrumentation rolls back in the same transaction as the cursor.
+        try db.execute(sql: """
+            CREATE TABLE advances(value INTEGER NOT NULL);
+            CREATE TRIGGER trace_cursor AFTER UPDATE ON ai_cursors
+            BEGIN INSERT INTO advances VALUES(NEW.cursor); END;
+            """)
     }
+    let inputs = try pool.read { try scalar($0, "SELECT count(*) FROM ai_job_inputs") }
+    try check(inputs == 2, "expected two job inputs")
+    // Fail directly after the artifact and again after the full result, before COMMIT.
+    guard let firstStatement = commit.firstIndex(of: ";") else { throw ProbeError.unexpected("empty fixture") }
+    let artifact = String(commit[...firstStatement])
+    var partial = 0
+    for prefix in [artifact, commit] {
+        do {
+            try pool.write { db in
+                try db.execute(sql: prefix)
+                try check(scalar(db, artifactCount) == 1, "no artifact at injection point")
+                throw ProbeError.injected
+            }
+        } catch ProbeError.injected {}
+        let residue = try pool.read { db in
+            try scalar(db, cursor) + scalar(db, match) + scalar(db, artifactCount)
+                + scalar(db, "SELECT count(*) FROM knowledge_items")
+        }
+        if residue != 0 { partial += 1 }
+    }
+    try check(partial == 0, "partial transaction survived rollback")
     try pool.write { try $0.execute(sql: commit) }
     try reject(commit, in: pool)
+    let sets = try pool.read { try scalar($0, artifactCount) }
+    let advances = try pool.read { try Int.fetchAll($0, sql: "SELECT value FROM advances") }
+    try check(sets == 1 && advances == [20], "duplicate artifact or cursor")
     try pool.read { db in
         try check(scalar(db, cursor) == 20, "cursor stalled")
         try check(scalar(db, match) == 1, "lost or duplicate artifact")
@@ -128,9 +151,45 @@ func run() throws {
     try pool.write { db in
         try db.execute(sql: "INSERT INTO bookmarks VALUES ('fresh','s1',42,'fixture')")
     }
-    try reader.read { db in try check(scalar(db, count) == before, "non-repeatable read") }
-    try pool.read { db in try check(scalar(db, count) == before+1, "reader missed commit") }
+    let during = try reader.read { try scalar($0, count) }
+    let after = try pool.read { try scalar($0, count) }
+    let consistent = during == before && after == before + 1
+    try check(consistent, "snapshot lost isolation or reader missed commit")
+    let fkRejected: Bool
+    do {
+        try pool.write { db in
+            try db.execute(sql: "INSERT INTO bookmarks VALUES ('bad','absent',0,'invalid')")
+        }
+        fkRejected = false
+    } catch let error as DatabaseError where error.extendedResultCode == .SQLITE_CONSTRAINT_FOREIGNKEY {
+        fkRejected = true
+    }
+    try check(fkRejected, "orphan bookmark")
+    let history = try pool.read { try migrator.appliedMigrations($0) }
+    let journal = try pool.read { try String.fetchOne($0, sql: "PRAGMA journal_mode") }
+    try report("T-D01-1", ["journal": journal ?? "", "consistentRead": consistent,
+                           "fkRejected": fkRejected, "duplicateMigrations": history.count - Set(history).count],
+               details: ["readerCounts": [before, during, after], "migrations": history])
     print("PASS WAL snapshot isolation across a committed write")
+    // A second, in-flight job cites the same unit. Its response arrives after deletion.
+    try pool.write { db in
+        try db.execute(sql: """
+            INSERT INTO ai_jobs(id,segment_id,idempotency_key,snapshot_json,consent_generation,state)
+            VALUES('j2','g1','second','{}',1,'running');
+            INSERT INTO ai_job_inputs VALUES('late','j2','u1','r1',NULL,'c1');
+            """)
+    }
+    let late = """
+        INSERT INTO ai_artifacts VALUES('f2','j2','summary',1,'late','https://example.invalid','fixture','v1')
+        """
+    // Positive control for the same response before forgetting its source.
+    do {
+        try pool.write { db in
+            try db.execute(sql: late)
+            try check(scalar(db, artifactCount) == 2, "invalid late-result control")
+            throw ProbeError.injected
+        }
+    } catch ProbeError.injected {}
     let copy = try open("private-test-copy.sqlite")
     // Private test copy only. Verify backup semantics, never publish this unsanitized file.
     try pool.backup(to: copy)
@@ -144,15 +203,23 @@ func run() throws {
     try ledger.close()
     let independent = try DatabaseQueue(path: ledgerPath)
     let deleted = try independent.read { db in try String.fetchAll(db, sql: "SELECT id FROM forgotten") }
+    func applyLedger(_ db: Database) throws {
+        for key in deleted {
+            try db.execute(sql: "INSERT INTO deletion_records VALUES (?,1,15)", arguments: [key])
+            try db.execute(sql: "DELETE FROM transcript_units WHERE id=?", arguments: [key])
+        }
+    }
+    try pool.write { try applyLedger($0) }
+    try reject(late, in: pool)
+    try pool.read { db in
+        try check(scalar(db, match) == 0 && scalar(db, artifactCount) == 0, "late live result")
+    }
     try copy.write { db in
         try db.execute(sql: "INSERT INTO search_fts(search_fts) VALUES ('rebuild')")
         try check(scalar(db, match) == 1, "backup lost FTS")
         try db.execute(sql: "UPDATE consent_grants SET revoked_at=granted_at WHERE revoked_at IS NULL")
         try db.execute(sql: "UPDATE ai_jobs SET snapshot_json='{}'")
-        for key in deleted {
-            try db.execute(sql: "INSERT INTO deletion_records VALUES (?,1,15)", arguments: [key])
-            try db.execute(sql: "DELETE FROM transcript_units WHERE id=?", arguments: [key])
-        }
+        try applyLedger(db)
         try check(scalar(db, "SELECT count(*) FROM consent_grants WHERE revoked_at IS NULL") == 0,
                   "grant restored active")
         for table in ["ai_jobs", "ai_artifacts", "knowledge_items", "source_references",
@@ -164,7 +231,18 @@ func run() throws {
     }
     try reject("INSERT INTO transcript_units VALUES ('u1','s1','g1','a1','e1',10,20,'alpha')", in: copy)
     try verify(copy, migrator)
-    try pool.read { db in try check(scalar(db, match) == 1, "original modified") }
+    try reject(late, in: copy)
+    try copy.read { db in
+        let deletedRows = try scalar(db, "SELECT count(*) FROM transcript_units WHERE id='u1'")
+        let derived = try scalar(db, "SELECT count(*) FROM search_fts WHERE search_fts MATCH 'epsilon OR zeta'")
+        let stale = try scalar(db, artifactCount)
+        let thoughts = try scalar(db, "SELECT count(*) FROM personal_thoughts WHERE id='t1'")
+        try check([deletedRows, derived, stale, thoughts] == [0,0,0,1], "restored forgotten data")
+        try report("T-D02-4", ["deletedRows": deletedRows, "derivedHits": derived, "staleCommits": stale,
+                               "thoughts": thoughts],
+                   details: ["generation": try scalar(db, "SELECT generation FROM deletion_records WHERE entity_id='u1'"),
+                             "ledgerRows": deleted.count])
+    }
     print("PASS independent file backup, integrity, FTS rebuild, external ledger and derivative deletion")
 
     let revoked = try open("revoked.sqlite")
@@ -179,6 +257,11 @@ func run() throws {
         try check(String.fetchOne(db, sql: "SELECT state FROM ai_jobs WHERE id='j1'") == "cancelled",
                   "pending request survived revocation")
     }
+    let stale = try revoked.read { try scalar($0, artifactCount) }
+    try check(stale == 0, "revoked artifact committed")
+    try report("T-D01-3", ["partialCommits": partial, "artifactSets": sets, "cursorAdvances": advances.count,
+                           "staleCommits": stale],
+               details: ["inputs": inputs, "cursorHistory": advances, "injectionPoints": ["artifact", "precommit"]])
     print("PASS revocation and stale result rejection")
     try checkSearch(path: folder.appendingPathComponent("search.sqlite").path, migrator: migrator)
 }
