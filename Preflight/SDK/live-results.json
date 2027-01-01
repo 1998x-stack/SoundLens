@@ -1,0 +1,16 @@
+{
+  "runs": [
+    {
+      "command": "Preflight/SDK/live.sh --live-counts",
+      "exitCode": 1,
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nSoundLens SDK probe: mic then system, 2s each, counts only\nmic initialTCC=0\nmic authorized\nmic callbacks=20 firstBufferBytes=384000 nonzeroBuffers=20 delivery=signal\nmic finished, system test beginning\nsystem callbacks=0 firstBufferBytes=0 nonzeroBuffers=0 delivery=inconclusive\nlive probe finished\n"
+    },
+    {
+      "command": "Preflight/SDK/live.sh --system-count",
+      "exitCode": 1,
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nSoundLens SDK probe: system-only, spoken count, 2s\nsystem callbacks=3 firstBufferBytes=12288 nonzeroBuffers=0 delivery=inconclusive\nlive probe finished\n"
+    }
+  ],
+  "systemAudio": "BLOCKED",
+  "note": "Authorized sequential counts only. Initial run preceded the system-only option. Neither run established nonzero system audio delivery."
+}

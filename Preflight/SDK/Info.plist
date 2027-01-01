@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleExecutable</key><string>SoundLensProbe</string>
+    <key>CFBundleIdentifier</key><string>org.soundlens.preflight.live</string>
+    <key>CFBundleName</key><string>SoundLens Probe</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>26.0</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>测试麦克风两秒，仅在本机统计缓冲区数量，不保存或上传音频。</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>测试系统声音两秒，仅在本机统计缓冲区数量，不保存或上传音频。</string>
+</dict></plist>

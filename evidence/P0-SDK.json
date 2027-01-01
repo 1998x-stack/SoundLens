@@ -1,0 +1,67 @@
+{
+  "taskID": "P0-SDK",
+  "parent": "97e1f5157a3af34042b3abc7368fb45e932378f3",
+  "testedTree": "b149f38571648993a96766b462e435fc222d361a",
+  "runs": [
+    {
+      "command": "sw_vers",
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036l\n",
+      "exitCode": 0
+    },
+    {
+      "command": "uname -m",
+      "output": "arm64\n",
+      "exitCode": 0
+    },
+    {
+      "command": "xcode-select -p",
+      "output": "/Library/Developer/CommandLineTools\n",
+      "exitCode": 0
+    },
+    {
+      "command": "xcrun swiftc --version",
+      "output": "swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n",
+      "exitCode": 0
+    },
+    {
+      "command": "xcrun --show-sdk-version",
+      "output": "27.3\n",
+      "exitCode": 0
+    },
+    {
+      "command": "Preflight/SDK/live.sh",
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 Preflight/SDK/run.py",
+      "output": "arm64 macOS 26.0 Swift 6 ad hoc signature verified, App Sandbox only\nNSPanel SwiftUI visible, label read back, focus preserved, hidden\nAX trusted=false VoiceOver=false reduceMotion=false\nControl-Option-Shift-9 registered and unregistered\nNLTokenizer [swift 语音] SQLite 3.54.0 FTS5 BM25 rows=1\nSpeechTranscriber available=true\ninstalled locale count=11\nen-US selected=en_US assets=supported inInstalledLocales=true\nspeech synthetic partial=13 final=2\nzh-CN selected=zh_CN assets=supported inInstalledLocales=true\nspeech synthetic partial=17 final=1\nsynthetic SDK probe finished\n",
+      "exitCode": 0
+    },
+    {
+      "command": "shasum -a 256 Preflight/SDK/live-results.json",
+      "output": "18a5fc2bd2c1e422a8d9f5f244fac66c5001aab74c0418c348453167945f39c7  Preflight/SDK/live-results.json\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A01-1",
+    "R-S01-1",
+    "R-S02-1",
+    "R-U02-1",
+    "R-U04-1",
+    "R-K03-1",
+    "R-D02-1",
+    "R-E01-1"
+  ],
+  "tests": [
+    "T-A01-1",
+    "T-S01-1",
+    "T-S02-1",
+    "T-U02-1",
+    "T-U04-1",
+    "T-K03-1",
+    "T-D02-1",
+    "T-E01-1"
+  ]
+}
