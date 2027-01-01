@@ -1,0 +1,24 @@
+{
+  "taskID": "P0-GRDB",
+  "parent": "9e36ec67610650752b05c0add176cb345bea0e63",
+  "testedTree": "d34f1a940aadec77e08c8b4a8f3e3f098e2f3b80",
+  "runs": [
+    {
+      "command": "Preflight/GRDB/run.sh",
+      "output": "swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n27.3\n[0/1] Planning build\nBuilding for debugging...\n[0/3] Write swift-version--1AB21518FC5DEDBE.txt\nBuild of product 'StorageProbe' complete! (1.83s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n platform MACOS\n    minos 26.0\n      sdk 27.3\nSQLite 3.54.0\nPASS GRDB DatabasePool WAL, FK, forward migration, failure rollback and replay\nPASS immutable text, session and time bounds, parent, input and independent thought guards\nPASS atomic cursor, idempotent job and FTS rollback\nPASS WAL snapshot isolation across a committed write\nPASS independent file backup, integrity, FTS rebuild, external ledger and derivative deletion\nPASS revocation and stale result rejection\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-1",
+    "R-D01-2",
+    "R-D03-2",
+    "R-E01-3"
+  ],
+  "tests": [
+    "T-D01-1",
+    "T-D01-2",
+    "T-D03-2",
+    "T-E01-3"
+  ]
+}
