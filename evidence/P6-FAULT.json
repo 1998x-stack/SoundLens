@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-FAULT",
+  "parent": "9eb03ec64e3f95cff7b36a0421eadb14825071e3",
+  "testedTree": "eb3d726bb7778e4f2a666164eaaa65c41a553bdd",
+  "runs": [
+    {
+      "command": "python3.12 App/fault.py",
+      "output": "{\"details\": [{\"gaps\": 1, \"recording\": false, \"repaired\": 1, \"sealed\": 1, \"staged\": true, \"uncommittedHits\": 0}, {\"gaps\": 1, \"recording\": false, \"repaired\": 0, \"sealed\": 1, \"staged\": true, \"uncommittedHits\": 0}], \"observed\": {\"automaticCapture\": false, \"sealedRecoveredOnce\": true, \"unexplainedLoss\": 0}, \"test\": \"T-A03-1\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter FaultTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.22s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite FaultTests started.\n◇ Test fullWriterRollsBack() started.\nGRDB SQLITE_FULL at page cap=93, old hit intact, rollback and retry verified\n✔ Test fullWriterRollsBack() passed after 0.063 seconds.\n✔ Suite FaultTests passed after 0.063 seconds.\n✔ Test run with 1 test in 1 suite passed after 0.063 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A03-1",
+    "R-D01-1",
+    "R-D03-2",
+    "R-E03-2"
+  ],
+  "tests": [
+    "T-A03-1",
+    "T-D01-1",
+    "T-D03-2",
+    "T-E03-2"
+  ]
+}
