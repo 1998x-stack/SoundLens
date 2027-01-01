@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-S04-1",
+  "observed": {
+    "digestUnchanged": true,
+    "overwrites": 0,
+    "rawRows": 1
+  },
+  "caseSHA256": "c7a158f70e5249de5f14938855e520676a58d295707e824d5ba94feb08f144c1",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P4-PORTABLE.json",
+  "artifactSHA256": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+  "scope": "Fixed Apple-final text fixture at the storage boundary. Repeated delivery, attempted overwrite, reopen and SHA-256 comparison."
+}

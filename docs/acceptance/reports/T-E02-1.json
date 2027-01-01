@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-E02-1",
+  "observed": {
+    "acceptedHashMismatches": 0,
+    "missingPermissionRejected": true,
+    "overlapRejected": true
+  },
+  "caseSHA256": "3920e302b13d31aabd4faccad3e035377168f9f90e27453b1cf68ae98b810b86",
+  "command": "python3.12 Benchmarks/check.py",
+  "environment": "macOS 27.4 arm64, Python 3.12, pinned LibriSpeech and FLEURS sample",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P0-CORPUS.json",
+  "artifactSHA256": "02a69b844fb9fe66a5cdcdb5adb5b05f317c8cc9881486b3c06a057d0112f8cb",
+  "scope": "Frozen 24-clip public speech manifest. Separate mutations tested permission, license, content hash and speaker and session leakage."
+}

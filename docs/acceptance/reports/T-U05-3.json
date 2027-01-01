@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "test": "T-U05-3",
+  "observed": {
+    "thoughtBytesBefore": 0,
+    "thoughtIncludedAfter": true
+  },
+  "caseSHA256": "db7b2e16abf37b4d1dc75eb34d31ab15ab03208a80f87eac5f4871fb2947b19c",
+  "command": "python3.12 Tests/IntelligenceTests/provider.py",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, Python 3.12, isolated loopback HTTP servers",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P1-GATEWAY.json",
+  "artifactSHA256": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd",
+  "scope": "Synthetic text sent to a local test endpoint. The receiver checked the unique thought canary before and after separate authorization."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-D03-2",
+  "observed": {
+    "integrity": "ok",
+    "partialRows": 0,
+    "restoredActiveGrants": 0,
+    "temporaryFiles": 0
+  },
+  "caseSHA256": "b5dd076222061d68d70bbafbc4380fe034f8ae60a350492e47de6fb2f9593589",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P4-PORTABLE.json",
+  "artifactSHA256": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+  "scope": "Concurrent WAL transaction, active grant, job snapshot and temporary chunk metadata. The restored text archive excluded the pending row, chunk reference and active grant."
+}

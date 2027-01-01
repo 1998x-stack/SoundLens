@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-D03-1",
+  "observed": {
+    "audioFiles": 0,
+    "captionTimingValid": true,
+    "jsonIDsPreserved": true,
+    "readableFormats": 5
+  },
+  "caseSHA256": "088f58a1c245e28a751621a19b5f0a0626753d000ae92b0e5348871bab38d049",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P4-PORTABLE.json",
+  "artifactSHA256": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+  "scope": "Synthetic raw and revised text, bookmark and thought. Five formats were reopened and checked for text, IDs or caption cues as applicable."
+}

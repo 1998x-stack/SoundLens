@@ -156,5 +156,151 @@
     "evidence": {
       "docs/acceptance/reports/T-K03-3.json": "69953ff1a485250df19e70389cf52e072af8eb975c4962eb2e46ec7e6dd805cf"
     }
+  },
+  "T-D03-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e"
+    },
+    "runner": {
+      "Tests/StorageTests/StorageTests.swift": "5631ece72542bcee7d7a7b7d6c0572a0767ccc6d357defa049022407a0ff6533"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D03-1.json": "95c1b5ed71c195fa565b74633347bcd6551bfc5422cf8857e1b53de655e33ae7"
+    }
+  },
+  "T-D03-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
+      "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
+    },
+    "runner": {
+      "Tests/StorageTests/StorageTests.swift": "5631ece72542bcee7d7a7b7d6c0572a0767ccc6d357defa049022407a0ff6533"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D03-2.json": "a4da59a5a3b9867708a75a2657c0b36358f5c3c76c839bc6c44c5e33b6ad65fe"
+    }
+  },
+  "T-D03-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
+      "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9",
+      "Sources/Storage/Export.swift": "71c6b43c8e932ecede05872a6dfc593e77f28515e3415365b90f6ec696c4e02e"
+    },
+    "runner": {
+      "Tests/StorageTests/StorageTests.swift": "5631ece72542bcee7d7a7b7d6c0572a0767ccc6d357defa049022407a0ff6533"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D03-3.json": "688d0200284fda8747c1d2863e140b7a31e0afe935dee89f30ff0f2eb050627c"
+    }
+  },
+  "T-P05-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9",
+      "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd"
+    },
+    "runner": {
+      "Tests/StorageTests/StorageTests.swift": "5631ece72542bcee7d7a7b7d6c0572a0767ccc6d357defa049022407a0ff6533"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-P05-1.json": "1552da9880100b4515b3e0d70928f03d933c32b9c64ebd5c3c779988ffaad6c4"
+    }
+  },
+  "T-S04-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae"
+    },
+    "runner": {
+      "Tests/StorageTests/StorageTests.swift": "5631ece72542bcee7d7a7b7d6c0572a0767ccc6d357defa049022407a0ff6533"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-S04-1.json": "019dca8ef5c449188f2e915976002bd039355589aa337ca94ad61ad858c999da"
+    }
+  },
+  "T-U03-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Core/SessionController.swift": "a51376320aff659a22e46bf74bcccf46b5eeabec180474bcdc68a1dcbfe66b6d"
+    },
+    "runner": {
+      "Tests/CoreTests/SessionTests.swift": "146c3fef57462534b9e2465303debe8ed99cd50c9e43b97f8ca00efa025f26c1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U03-1.json": "c90231ea61b70c21eb7c11c62f57aa3a700fe2f31c43b601b96139b0295a9233"
+    }
+  },
+  "T-K01-4": {
+    "status": "PASS",
+    "code": {
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/GatewayTests.swift": "288ee83a79fd23a1f459f156bff64fa010afb633f52b8b13d9e1d8e1acde2420",
+      "Tests/IntelligenceTests/provider.py": "28f6962ac2b95eb15231b9cded33f6a00ed9b4afc3de2c2f4651c146f5986931"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K01-4.json": "8bdbad36f6f84b781c5484befa31f417eeb14237cc267a5280be4a3822a58afb"
+    }
+  },
+  "T-U05-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
+      "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/GatewayTests.swift": "288ee83a79fd23a1f459f156bff64fa010afb633f52b8b13d9e1d8e1acde2420",
+      "Tests/IntelligenceTests/provider.py": "28f6962ac2b95eb15231b9cded33f6a00ed9b4afc3de2c2f4651c146f5986931"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U05-3.json": "eda892e55a85e72de66f8009d34b8615ede5b2a29b2256234badbbb676f8df2c"
+    }
+  },
+  "T-E02-1": {
+    "status": "PASS",
+    "code": {
+      "Benchmarks/corpus.py": "a032684c852a3e5edca5cf4e37f3d22bd5d3cc4d68f1e077d65b6a8ef77233d1"
+    },
+    "runner": {
+      "Benchmarks/check.py": "bd934f0a0014eb159ed3416b9b8c739fa3e921cedf411a4baeb38c176ac0c56a"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E02-1.json": "f69384b28b75b4525726dc0d85133f058d278c9b24bfa9dcfd74eecbc24bf75f"
+    }
+  },
+  "T-E02-2": {
+    "status": "PASS",
+    "code": {
+      "Benchmarks/corpus.py": "a032684c852a3e5edca5cf4e37f3d22bd5d3cc4d68f1e077d65b6a8ef77233d1",
+      "Benchmarks/score.py": "065efe0e26b5f7a7a06f3880b0e4e9e302b77c8aec9b84ba8010ea0520045fa2"
+    },
+    "runner": {
+      "Benchmarks/check.py": "bd934f0a0014eb159ed3416b9b8c739fa3e921cedf411a4baeb38c176ac0c56a"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E02-2.json": "82d69795edc6398e83fe8e140c4f69c471427eecdcfdb3749d0cbf307279586c"
+    }
   }
 }

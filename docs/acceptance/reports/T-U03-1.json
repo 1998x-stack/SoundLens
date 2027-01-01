@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-U03-1",
+  "observed": {
+    "visibleText": "ABC",
+    "finalUnits": 2,
+    "volatileRanges": 0
+  },
+  "caseSHA256": "174c55e05d9a8e866b97fd6e946e2d0358b166e2f5f6b673660946c58dda8fab",
+  "command": "bash App/verify.sh",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P3-UI.json",
+  "artifactSHA256": "a9a3a0d483d91fe2bbb6a1145dfcdb75ff56844f9f1b7945a91ca518915dbc06",
+  "scope": "Caption range replacement and durable final deduplication. Visible text was assembled from stored units and the volatile suffix."
+}

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-D03-3",
+  "observed": {
+    "foreignKeyErrors": 0,
+    "ftsRebuilt": true,
+    "invalidAccepted": 0,
+    "liveChangesBeforeConfirm": 0
+  },
+  "caseSHA256": "17366b8704b482768701ba03ab867f95a40a78778b4a3434ced787adc3279151",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P4-PORTABLE.json",
+  "artifactSHA256": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+  "scope": "Rejected malformed or oversized archives, symlinks and unexpected schema. The canonical JSON export stayed identical after rejection. A valid legacy archive migrated with its index rebuilt. This checks the store API only."
+}

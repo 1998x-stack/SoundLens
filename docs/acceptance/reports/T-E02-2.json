@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-E02-2",
+  "observed": {
+    "failuresDropped": 0,
+    "intervalReported": true,
+    "resamples": 10000,
+    "seed": 42,
+    "unmatchedInputs": 0
+  },
+  "caseSHA256": "a4cd459b6fc6fd149583b0a8182310c52855bbe0505324896351352b05985150",
+  "command": "python3.12 Benchmarks/check.py",
+  "environment": "macOS 27.4 arm64, Python 3.12, pinned LibriSpeech and FLEURS sample",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P0-CORPUS.json",
+  "artifactSHA256": "02a69b844fb9fe66a5cdcdb5adb5b05f317c8cc9881486b3c06a057d0112f8cb",
+  "scope": "Evaluator fault injection only. The two inputs were the held-out references and a copy with one forced failure across 22 clips and four session groups. The interval describes the scoring fixture and makes no recognition quality claim."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-K01-4",
+  "observed": {
+    "authHeader": false,
+    "forwardedBytes": 0,
+    "localSuccess": true
+  },
+  "caseSHA256": "7d5c0a4a2202354c1f1231624f3151be21379072aa2a6a6db42b708d638cbdf3",
+  "command": "python3.12 Tests/IntelligenceTests/provider.py",
+  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, Python 3.12, isolated loopback HTTP servers",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P1-GATEWAY.json",
+  "artifactSHA256": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd",
+  "scope": "Synthetic loopback completion and cross-origin redirect tests. The receiver counted requests and authorization headers."
+}
