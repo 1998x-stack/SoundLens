@@ -98,3 +98,14 @@ deprecated. Recheck default SwiftBuild before it is removed. The SwiftPM
 executable is already ad hoc signed. Packaging must replace that signature
 on the staged copy after installing resources. Regression P1-NATIVE runs
 `bash App/verify.sh`, including signature verification and Launch Services.
+
+## tap.scoped-acquisition-timeout
+
+P3-CONTROLS. The P1 AudioEpoch selected-process check launched the muted child
+but timed out at 14 s before triggering playback. An earlier bundle under
+the hidden state directory failed to launch (-10810). Use the system temporary
+directory and verify idle launch separately. No TCC grant, denial or signal
+can be inferred. To reproduce with an authorized interactive tester use
+`python3.12 Preflight/Scoped/run.py --scoped-tone` in a safe environment.
+The manual runner now allows 100 s, keeps output local and never requests
+microphone or global capture. Routine verification only builds and runs idle.

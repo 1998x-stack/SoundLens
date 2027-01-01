@@ -104,3 +104,17 @@ struct SessionTests {
         }
     }
 }
+
+@Test func randomizedRepeatedKeys() {
+    var held: Set<UInt32> = []
+    var latch = KeyLatch()
+    var seed: UInt64 = 42
+    for _ in 0..<20000 {
+        seed = seed &* 6364136223846793005 &+ 1
+        let id = UInt32((seed >> 32) % 6) + 1
+        let down = seed >> 60 > 3
+        let accepted = latch.handle(id, down: down)
+        #expect(accepted == (down && !held.contains(id)))
+        if down { held.insert(id) } else { held.remove(id) }
+    }
+}

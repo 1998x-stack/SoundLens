@@ -1,0 +1,43 @@
+{
+  "taskID": "P3-CONTROLS",
+  "parent": "6c38f4fcc5ccbb9d9ec40ecef7f83e700ab991af",
+  "testedTree": "7b11d53e05be670eb61f2a7d99dce54ac1112b20",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 00:07:51.635.\nTest Suite 'All tests' passed at 2027-01-02 00:07:51.637.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n✔ Test run with 23 tests in 4 suites passed after 7.145 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 Preflight/Scoped/run.py",
+      "output": "build ok, ad hoc signature verified\nidle launch ok\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P04-2",
+    "R-P04-3",
+    "R-P05-1",
+    "R-P05-2",
+    "R-U04-1",
+    "R-U04-2",
+    "R-U04-3",
+    "R-A01-1",
+    "R-A01-2",
+    "R-A01-3",
+    "R-E03-1"
+  ],
+  "tests": [
+    "T-P04-2",
+    "T-P04-3",
+    "T-P05-1",
+    "T-P05-2",
+    "T-U04-1",
+    "T-U04-2",
+    "T-U04-3",
+    "T-A01-1",
+    "T-A01-2",
+    "T-A01-3",
+    "T-E03-1"
+  ]
+}

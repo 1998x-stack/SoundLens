@@ -62,6 +62,13 @@ struct Workspace: View {
             Button("Transcribe file", systemImage: "doc.badge.plus") {
                 if let file = model.choose([.audio]) { model.start(file) }
             }.disabled(!idle)
+            Button("Play and transcribe lecture", systemImage: "play.square") {
+                if let file = model.choose([.audio]), model.ask("Play and transcribe this file?", "Play this file aloud and capture SoundLens audio only. Allow SoundLens to pause playback during your thoughts and resume it afterward.") {
+                    model.player?.pause()
+                    model.show()
+                    Task { await model.control.start(.process(getpid()), locale: model.locale, retain: model.retain, playLecture: file) }
+                }
+            }.disabled(!idle)
             Menu("Export", systemImage: "square.and.arrow.up") {
                 ForEach(ExportFormat.allCases, id: \.rawValue) { format in
                     Button(format.rawValue.uppercased()) { model.export(format) }
@@ -194,6 +201,24 @@ struct SettingsPane: View {
                     }
                 }
             }
+        }
+        Divider()
+        DisclosureGroup("Global shortcuts") {
+            Toggle("Enable shortcuts", isOn: $model.shortcutsOn)
+                .onChange(of: model.shortcutsOn) { model.installKeys() }
+            Toggle("Also require Shift", isOn: $model.shifted)
+            Grid(alignment: .leading) {
+                ForEach(HotKeys.names.indices, id: \.self) { index in
+                    GridRow {
+                        Text(HotKeys.names[index])
+                        Text(model.shifted ? "⌃⌥⇧" : "⌃⌥")
+                        Picker(HotKeys.names[index], selection: $model.bindings[index]) {
+                            ForEach(HotKeys.keys, id: \.self) { Text($0) }
+                        }.labelsHidden().frame(width: 94)
+                    }
+                }
+            }
+            Button("Apply shortcuts") { model.installKeys() }.disabled(!model.shortcutsOn)
         }
         Text(model.message).font(.caption)
     }

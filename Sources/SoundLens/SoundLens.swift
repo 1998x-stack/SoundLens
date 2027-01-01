@@ -48,6 +48,7 @@ import UniformTypeIdentifiers
             guard lock >= 0, flock(lock, LOCK_EX | LOCK_NB) == 0 else { NSApp.terminate(nil); return }
             let model = try Model(root: root)
             self.model = model
+            if !smoke { model.installKeys() }
             let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
             model.show()
             NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(sleeping),
@@ -80,6 +81,7 @@ import UniformTypeIdentifiers
     }
 
     func applicationDidChangeScreenParameters(_ notification: Notification) { model?.clamp() }
+    func applicationWillTerminate(_ notification: Notification) { model?.hotkeys.unregister() }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         model?.show()
         return true
@@ -118,6 +120,13 @@ import UniformTypeIdentifiers
         didSet { UserDefaults.standard.set(locale, forKey: "language") }
     }
     var retain = false
+    let hotkeys = HotKeys()
+    var shortcutsOn = !UserDefaults.standard.bool(forKey: "disableShortcuts") {
+        didSet { UserDefaults.standard.set(!shortcutsOn, forKey: "disableShortcuts") }
+    }
+    var bindings = UserDefaults.standard.stringArray(forKey: "bindings") ?? ["R","N","T","P","S","B"]
+    var shifted = UserDefaults.standard.bool(forKey: "shifted")
+    var confirming = false
     var player: AVQueuePlayer?
     private var revision = 0
     private var loading: Task<Void,Never>?
@@ -260,6 +269,9 @@ import UniformTypeIdentifiers
         return alert.runModal() == .alertFirstButtonReturn
     }
     func confirmStop() {
+        guard !confirming else { return }
+        confirming = true
+        defer { confirming = false }
         if ask("Stop recording?", "Finish transcription and save this session to the local library.") {
             Task { await control.stop() }
         }

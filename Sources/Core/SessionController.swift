@@ -48,6 +48,9 @@ public actor SessionController {
     private var failed = false
     private var stopping = false
     private var busy = false
+    private let lecture = LecturePlayer()
+    private var token: LecturePlayer.PauseToken?
+    private var armed = false
     private var number = 0
     private var epoch: AudioEpoch?
     private var sourceID: String?
@@ -71,7 +74,7 @@ public actor SessionController {
     private func change() { view.revision &+= 1; publish() }
     private func report(_ message: String) { view.notice = message; publish() }
 
-    public func start(_ input: AudioEpoch.Source, locale: String, retain: Bool, realtime: Bool = true) async {
+    public func start(_ input: AudioEpoch.Source, locale: String, retain: Bool, realtime: Bool = true, playLecture: URL? = nil) async {
         guard view.phase == .idle, !busy else { return }
         busy = true
         stopping = false
@@ -88,6 +91,10 @@ public actor SessionController {
         publish()
         do {
             try checkDisk()
+            if let playLecture {
+                guard case .process(let pid) = input, pid == getpid() else { throw LecturePlayer.Failure.notReady }
+                try lecture.prepare(playLecture)
+            }
             let id = UUID().uuidString
             try library.begin(session: id, segment: UUID().uuidString, retain: retain)
             view.session = id
@@ -132,7 +139,7 @@ public actor SessionController {
         switch mode {
         case .microphone: mic = true; view.source = thought ? "Thought" : "Microphone"
         case .file: mic = false; view.source = "File"
-        default: mic = false; view.source = "System audio"
+        default: mic = false; view.source = lecture.isPrepared ? "Lecture" : "System audio"
         }
         try library.openSource(session: session, source: id, epoch: number, kind: mic ? "mic" : "external",
                                at: offset, thought: thought)
@@ -146,6 +153,15 @@ public actor SessionController {
         epoch = active
         try await active.start()
         guard !stopping, sourceID == id else { return }
+        if !thought && lecture.isPrepared {
+            if !armed {
+                try lecture.arm()
+                armed = true
+            } else {
+                guard try lecture.resume(token) else { throw LecturePlayer.Failure.notReady }
+                token = nil
+            }
+        }
         try library.state(session: session, value: "recording")
         view.phase = .recording
         change()
@@ -162,6 +178,11 @@ public actor SessionController {
 
     private func tick(id: String, duration: Int64, disk: Bool) async {
         guard sourceID == id, view.phase == .recording else { return }
+        if lecture.ended { await stop(); return }
+        if lecture.failed { await interrupt("Lecture playback failed."); return }
+        if view.source == "System audio", duration > 5_000_000_000, !view.levels.contains(where: { $0 > 0 }) {
+            view.notice = "No signal. Check playback and System Audio Recording access."
+        } else if view.notice.hasPrefix("No signal.") { view.notice = "" }
         view.elapsed = max(view.elapsed, offset + duration)
         publish()
         if disk {
@@ -207,6 +228,7 @@ public actor SessionController {
         timer?.cancel()
         timer = nil
         guard let active = epoch, let id = sourceID else { return }
+        if lecture.isPrepared && !view.thought { token = lecture.suspend() }
         let start = ContinuousClock.now
         do {
             view.elapsed = max(view.elapsed, offset + (try await active.stop()), spanEnd)
@@ -247,6 +269,9 @@ public actor SessionController {
                     try library.finish(session: id, at: view.elapsed, incomplete: failed)
                 } catch { report("Session incomplete. Reopen SoundLens to reconcile the library.") }
             }
+            lecture.stop()
+            token = nil
+            armed = false
             view.phase = .idle
             stopping = false
             eof = false
@@ -303,13 +328,13 @@ public actor SessionController {
             await settle()
             return
         }
-        if !stopping {
+        if !stopping && !eof {
             view.phase = .switching
             publish()
             await drain()
             do {
                 try await acquire(entering ? .microphone : input, thought: entering)
-                if entering { report("Previous source suspended. Live media continues during your thought.") }
+                if entering { report(lecture.isPrepared ? "Lecture paused for your thought." : "Previous source suspended. Live media continues during your thought.") }
                 else if !failed { report("") }
             } catch { fail(error) }
         }

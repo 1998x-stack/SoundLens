@@ -102,3 +102,10 @@ text and first-unit BM25 hits. 30 finals. Wall start through first partial
 including setup P95 4.052 s. No UI latency inference. This exploratory run
 preceded the final stop guard. Re-score with the frozen input digest and
 repeat on the committed app before drawing performance conclusions.
+
+P2-REPLAY (6c38f4f) adds a retained CAF to second-session Apple ASR replay,
+then reopens the library and verifies that only opt-in audio remains. The
+first workspace build lacked the Core import. Fixed before the 19-test run.
+P3-CONTROLS checks the selected-process launcher without asking for capture.
+The live timeout is recorded in GOTCHAS. Shortcut stress uses a seeded stream
+of 20,000 press and release events, separate from physical shortcut delivery.
