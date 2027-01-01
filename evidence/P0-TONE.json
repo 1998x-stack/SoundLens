@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-TONE",
+  "parent": "35fd81e850450e99023b45f407a7c765823d38a3",
+  "testedTree": "72944a8293b212f6c028bbdff33ac1960e128159",
+  "runs": [
+    {
+      "command": "Preflight/SDK/live.sh",
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\n",
+      "exitCode": 0
+    },
+    {
+      "command": "shasum -a 256 Preflight/SDK/isolated-results.json",
+      "output": "b9203e5f64bb79279b64bd23c88680e647274d27f365b4eb4e10331c9ab381b1  Preflight/SDK/isolated-results.json\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A01-1",
+    "R-D02-1"
+  ],
+  "tests": [
+    "T-A01-1",
+    "T-D02-1"
+  ]
+}

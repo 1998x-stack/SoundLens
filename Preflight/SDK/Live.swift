@@ -73,8 +73,14 @@ private func check(_ operation: String, _ code: OSStatus) -> Bool {
     return code == noErr
 }
 
-private func probeSystem(withCount: Bool) async {
-    let description = CATapDescription(stereoGlobalTapButExcludeProcesses: [])
+private func probeSystem(withCount: Bool, selected: AudioObjectID? = nil) async {
+    let description: CATapDescription
+    if let selected {
+        guard selected != kAudioObjectUnknown else { print("system FAIL unknown source"); return }
+        description = CATapDescription(stereoMixdownOfProcesses: [selected])
+    } else {
+        description = CATapDescription(stereoGlobalTapButExcludeProcesses: [])
+    }
     description.name = "SoundLens SDK probe"
     description.isPrivate = true
     description.muteBehavior = .unmuted
@@ -120,15 +126,81 @@ private func probeSystem(withCount: Bool) async {
     }
 }
 
+// Standalone output-only child. Its stdout is a readiness pipe.
+private func startLoop(_ player: AVAudioPlayerNode, _ buffer: AVAudioPCMBuffer) {
+    // An asynchronous completion would wait for a looping buffer to finish.
+    player.scheduleBuffer(buffer, at: nil, options: .loops, completionHandler: nil)
+    player.play()
+}
+
+private func playFixture() async throws {
+    let engine = AVAudioEngine()
+    let player = AVAudioPlayerNode()
+    guard let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1),
+          let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4800),
+          let channel = buffer.floatChannelData?[0] else { throw CocoaError(.fileReadUnknown) }
+    buffer.frameLength = buffer.frameCapacity
+    for i in 0..<Int(buffer.frameLength) {
+        channel[i] = 0.005 * sin(2 * Float.pi * 440 * Float(i) / 48000)
+    }
+    engine.attach(player)
+    engine.connect(player, to: engine.mainMixerNode, format: format)
+    try engine.start()
+    defer { player.stop(); engine.stop() }
+    startLoop(player, buffer)
+    try await Task.sleep(for: .milliseconds(350))
+    guard let time = player.lastRenderTime, let position = player.playerTime(forNodeTime: time),
+          position.sampleTime > 0 else { throw CocoaError(.fileReadUnknown) }
+    print("ready")
+    try await Task.sleep(for: .seconds(3))
+    // Keep the process alive during aggregate teardown without prolonging the tone.
+    player.volume = 0
+    try await Task.sleep(for: .seconds(7))
+}
+
+private func isolatedTap() async throws {
+    let child = Process()
+    let pipe = Pipe()
+    child.executableURL = Bundle.main.executableURL
+    child.arguments = ["--output-fixture"]
+    child.standardOutput = pipe
+    try child.run()
+    defer { if child.isRunning { child.terminate() }; child.waitUntilExit() }
+    guard pipe.fileHandleForReading.availableData == Data("ready\n".utf8) else {
+        print("system FAIL fixture not rendering")
+        return
+    }
+    print("fixture rendering, scoping tap to output child only")
+    var pid = child.processIdentifier
+    var address = AudioObjectPropertyAddress(
+        mSelector: kAudioHardwarePropertyTranslatePIDToProcessObject,
+        mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
+    var object = AudioObjectID(kAudioObjectUnknown)
+    var size = UInt32(MemoryLayout<AudioObjectID>.size)
+    let code = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
+        &address, UInt32(MemoryLayout<pid_t>.size), &pid, &size, &object)
+    guard check("translatePID", code) else { return }
+    await probeSystem(withCount: false, selected: object)
+    if !child.isRunning { print("system FAIL expired fixture") }
+}
+
 @main
 enum Live {
     @MainActor static func main() async {
         let arguments = Array(CommandLine.arguments.dropFirst())
-        guard arguments == ["--live-counts"] || arguments == ["--system-count"] else { return }
         setbuf(stdout, nil)
+        if arguments == ["--output-fixture"] {
+            alarm(12)
+            do { try await playFixture() } catch { exit(1) }
+            return
+        }
+        guard arguments == ["--live-counts"] || arguments == ["--system-count"]
+                || arguments == ["--isolated-tone"] else { return }
         alarm(120)
         _ = NSApplication.shared
-        if arguments == ["--live-counts"] {
+        if arguments == ["--isolated-tone"] {
+            do { try await isolatedTap() } catch { print("system FAIL fixture launch") }
+        } else if arguments == ["--live-counts"] {
             print("SoundLens SDK probe: mic then system, 2s each, counts only")
             await probeMic()
             print("mic finished, system test beginning")

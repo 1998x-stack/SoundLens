@@ -1,0 +1,15 @@
+{
+  "runs": [
+    {
+      "command": "Preflight/SDK/live.sh --isolated-tone",
+      "exitCode": 1,
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nfixture rendering, scoping tap to output child only\nsystem callbacks=198 firstBufferBytes=811008 nonzeroBuffers=170 delivery=signal\nsystem FAIL expired fixture\nlive probe finished\n"
+    },
+    {
+      "command": "Preflight/SDK/live.sh --isolated-tone",
+      "exitCode": 0,
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nfixture rendering, scoping tap to output child only\nsystem callbacks=196 firstBufferBytes=802816 nonzeroBuffers=108 delivery=signal\nlive probe finished\n"
+    }
+  ],
+  "note": "The first child exited before the cleanup check. The second stayed alive, muted after three seconds, through teardown. These results cover only a selected process."
+}

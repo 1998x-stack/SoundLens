@@ -20,3 +20,15 @@ Use an isolated room and authorized audio only. The probe uses a temporary unsan
 Only aggregate counts leave the callbacks. No devices, samples, transcripts or audio files are logged or sent. The first buffer in each delivered list is checked for any nonzero byte. This distinguishes missing or zero-filled input from nonzero delivery. It cannot identify the source of those bytes, verify speech quality or prove that a silent result means denial. Zero or missing signal, explicit denial, setup errors and cleanup errors produce a nonzero command exit. The outer alarm also bounds waits for permission.
 
 A successful live test applies only to this ad hoc probe. The product still requires a separate sandbox entitlement review, TCC denial and revocation tests, and authorized distribution validation.
+
+### Isolated external process
+
+With permission, run `Preflight/SDK/live.sh --isolated-tone`. The probe
+starts a separate output-only process at low amplitude, waits for its
+player clock to advance and resolves that child's PID to a Core Audio
+process object. Only the child is selected. An unknown process stops the
+test. There is no microphone or global fallback. The child silences its
+440 Hz test signal after three seconds of readiness and remains available
+during device teardown. Capture is requested for two seconds. System volume
+is unchanged. The test checks buffer delivery, not spectral fidelity.
+The earlier global probes remain separate observations.
