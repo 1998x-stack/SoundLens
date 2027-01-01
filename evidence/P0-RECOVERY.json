@@ -1,0 +1,20 @@
+{
+  "taskID": "P0-RECOVERY",
+  "parent": "63f37829a7f5045d2178f9f2b64432e0197d8076",
+  "testedTree": "d6a3575453779d3d2a14191f151f29165d4f828c",
+  "runs": [
+    {
+      "command": "python3 -m unittest -v tools.test_state",
+      "output": "test_commit_crash_replay_and_remote (tools.test_state.Recovery.test_commit_crash_replay_and_remote) ... To .state/remote\n * [new branch]      f9c7ebab3c582865a52c2719361dd1b8045402ea -> feat/soundlens-mvp\nok\ntest_dependency_cancel_and_failure_bound (tools.test_state.Recovery.test_dependency_cancel_and_failure_bound) ... ok\ntest_interrupted_evidence_write (tools.test_state.Recovery.test_interrupted_evidence_write) ... ok\ntest_interrupted_validation_and_ownership (tools.test_state.Recovery.test_interrupted_validation_and_ownership) ... ok\ntest_lock (tools.test_state.Recovery.test_lock) ... ok\ntest_missing_command_and_invalid_plan (tools.test_state.Recovery.test_missing_command_and_invalid_plan) ... ok\ntest_process_exit_during_checkpoint (tools.test_state.Recovery.test_process_exit_during_checkpoint) ... ok\ntest_reject_truncation_or_tampering (tools.test_state.Recovery.test_reject_truncation_or_tampering) ... ok\ntest_restart_preserves_unstaged_changes (tools.test_state.Recovery.test_restart_preserves_unstaged_changes) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 3.876s\n\nOK\n{\"artifact\": {\"commit\": \"f9c7ebab3c582865a52c2719361dd1b8045402ea\", \"sequence\": 9, \"trailer\": \"1b86e1cca9cf9d7b60a305fa56583a7c21d8f1d52bd3e89f0dbc2c949ca1e7a7\"}, \"observed\": {\"corruptEvidenceAccepted\": false, \"matchingCommits\": 1, \"reconciled\": true}, \"test\": \"T-E04-3\"}\n[Errno 2] No such file or directory: './nonexistent'",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-2",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E04-2",
+    "T-E04-3"
+  ]
+}

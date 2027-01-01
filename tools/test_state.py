@@ -35,15 +35,23 @@ class Recovery(TestCase):
         (ROOT/"checkpoint.json").unlink()
         restored = Journal()
         restored.reconcile()
+        restored = Journal()
+        restored.reconcile()
         self.assertEqual(restored.tasks["TEST"]["commit"], git("rev-parse", "HEAD"))
         self.assertEqual(git("rev-list", "--count", "HEAD"), "2")
         git("init", "-q", "--bare", ".state/remote")
         git("remote", "add", "origin", ".state/remote")
         restored.push("TEST")
         self.assertEqual(Journal().tasks["TEST"]["push"], "PASS")
+        sha = restored.tasks["TEST"]["commit"]
+        report = dict(commit=sha, trailer=git("show", "-s", "--format=%(trailers:key=Evidence-SHA256,valueonly)", sha),
+                      sequence=restored.seq)
         Path("evidence/TEST.json").write_text("changed")
         with self.assertRaisesRegex(ValueError, "changed or missing"):
             Journal().reconcile()
+        observed = dict(matchingCommits=len(git("log", "--format=%H", "--grep=^Task-ID: TEST$").splitlines()),
+                        reconciled=sha == git("rev-parse", "HEAD"), corruptEvidenceAccepted=False)
+        print(json.dumps(dict(test="T-E04-3", observed=observed, artifact=report), sort_keys=True))
 
     def test_reject_truncation_or_tampering(self):
         data = self.j.path.read_bytes()
@@ -83,3 +91,55 @@ class Recovery(TestCase):
             fcntl.flock(a, fcntl.LOCK_EX)
             with self.assertRaises(BlockingIOError):
                 fcntl.flock(b, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_interrupted_evidence_write(self):
+        from unittest.mock import patch
+        original_record = self.j.record
+        def interrupt(key, state, **fields):
+            if state == "VERIFIED":
+                raise InterruptedError
+            return original_record(key, state, **fields)
+        with patch.object(self.j, "record", interrupt):
+            with self.assertRaises(InterruptedError):
+                self.j.validation("TEST", ["grep -q ok probe"])
+        recovered = Journal()
+        recovered.reconcile()
+        recovered.start("TEST")
+        recovered.validation("TEST", ["grep -q ok probe"])
+        recovered.commit("TEST", "verified after interruption")
+        self.assertEqual(git("rev-list", "--count", "HEAD"), "2")
+
+    def test_restart_preserves_unstaged_changes(self):
+        self.j.validation("TEST", ["grep -q ok probe"])
+        Path("probe").write_text("user edit")
+        restarted = Journal()
+        restarted.reconcile()
+        self.assertEqual(restarted.tasks["TEST"]["state"], "REPAIR")
+        with self.assertRaises(ValueError):
+            restarted.commit("TEST", "stale")
+        self.assertEqual(Path("probe").read_text(), "user edit")
+
+    def test_missing_command_and_invalid_plan(self):
+        with self.assertRaisesRegex(ValueError, "unknown dependency"):
+            self.j.plan("OTHER", ["E04-3"], ["other"], ["UNKNOWN"], "probe")
+        with self.assertRaisesRegex(ValueError, "validation failed"):
+            self.j.validation("TEST", ["./nonexistent"])
+        self.assertEqual(Journal().tasks["TEST"]["state"], "REPAIR")
+
+    def test_process_exit_during_checkpoint(self):
+        import subprocess
+        import sys
+        script = """
+import os, sys
+sys.path.insert(0,sys.argv[1])
+from tools.state import Journal
+j = Journal()
+j.save = lambda: os._exit(23)
+j.record('TEST','VALIDATING',commands=['true'])
+"""
+        result = subprocess.run([sys.executable, "-c", script, str(Path(__file__).resolve().parents[1])])
+        self.assertEqual(result.returncode, 23)
+        restarted = Journal()
+        self.assertEqual(restarted.tasks["TEST"]["state"], "VALIDATING")
+        restarted.reconcile()
+        self.assertEqual(restarted.tasks["TEST"]["state"], "REPAIR")

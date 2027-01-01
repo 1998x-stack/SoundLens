@@ -61,6 +61,12 @@ def owns(task, name):
                for p in task["expected"])
 
 
+def unreviewed(task):
+    unstaged = git("diff", "--name-only", "--no-renames", "-z", raw=True)
+    extra = git("ls-files", "--others", "--exclude-standard", "-z", raw=True)
+    return [n for n in os.fsdecode(unstaged+extra).split("\0") if n and owns(task, n)]
+
+
 def check_transition(old, new, tasks):
     state = new["state"]
     if not old:
@@ -135,7 +141,8 @@ class Journal:
                                                       HEAD=git("rev-parse", "HEAD"))))
 
     def plan(self, key, ids, expected, deps, resume):
-        require(key not in self.tasks, "duplicate task")
+        require(key not in self.tasks and key not in getattr(self, "history", {}), "duplicate task")
+        require(all(d in self.tasks for d in deps), "unknown dependency")
         require(re.fullmatch(r"[A-Z0-9-]+", key) and ids and expected and resume,
                 "missing task definition")
         require(all(re.fullmatch(r"[A-Z]\d{2}-\d+", i) for i in ids), "invalid IDs")
@@ -158,17 +165,25 @@ class Journal:
             if sep and key:
                 require(key not in history, f"duplicate commit for {key}")
                 history[key] = sha
+        self.history = history
         dirty = git("status", "--porcelain", "-uall")
         for key, task in list(self.tasks.items()):
             state = task["state"]
             if state == "VALIDATING":
-                self.record(key, "REPAIR", failure="interrupted validation")
+                name = f"evidence/{key}.json"
+                cached = ROOT/name
+                known = dict(task["evidence"])
+                # Only recognize our own interrupted write. Leave other files untouched.
+                if cached.is_file() and Path(name).is_file() and cached.read_bytes() == Path(name).read_bytes():
+                    known[name] = digest(cached.read_bytes())
+                self.record(key, "REPAIR", failure="interrupted validation", evidence=known,
+                            resume=f"Inspect scope, start {key}, rerun {task['commands']}")
             if state not in ("VERIFIED", "COMMITTED", "DONE"):
                 require(key not in history, f"{key} commit without verification")
                 continue
             sha = history.get(key)
             if not sha and state == "VERIFIED":
-                if (git("write-tree") != task["tree"] or git("rev-parse","HEAD") != task["parent"]
+                if (unreviewed(task) or git("write-tree") != task["tree"] or git("rev-parse","HEAD") != task["parent"]
                         or any(not Path(n).is_file() or digest(Path(n).read_bytes()) != h
                                for n,h in task["evidence"].items())):
                     self.record(key, "REPAIR", failure="verified tree or evidence changed",
@@ -195,7 +210,7 @@ class Journal:
         require(commands, "specify reproducible commands")
         staged = git("diff", "--cached", "--name-only", "--no-renames", "-z").split("\0")[:-1]
         require(staged and all(owns(task, n) for n in staged), "empty or foreign stage")
-        require(not git("diff", "--name-only", "--", *staged), "unstaged edits in test scope")
+        require(not unreviewed(task), "unstaged edits in test scope")
         parent = git("rev-parse", "HEAD")
         snapshot = git("write-tree")
         name = f"evidence/{key}.json"
@@ -206,7 +221,10 @@ class Journal:
         self.record(key, "VALIDATING", commands=commands)
         results = []
         for command in commands:
-            proc = subprocess.run(shlex.split(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            try:
+                proc = subprocess.run(shlex.split(command), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            except OSError as exc:
+                proc = subprocess.CompletedProcess(command, 127, stdout=str(exc).encode())
             output = proc.stdout.decode(errors="replace")
             print(output, end="")
             if proc.returncode:
@@ -219,13 +237,13 @@ class Journal:
                             resume=f"Inspect local run {task['attempt']}, repair and rerun {commands}")
                 raise ValueError("validation failed")
             results.append(dict(command=command, output=output, exitCode=0))
-        require(git("write-tree") == snapshot and not git("diff", "--name-only", "--", *staged)
+        require(git("write-tree") == snapshot and not unreviewed(task)
                 and git("rev-parse", "HEAD") == parent, "inputs changed during validation")
         evidence = json.dumps(dict(taskID=key, parent=parent, testedTree=snapshot, runs=results,
                                    requirements=task["requirements"], tests=task["tests"]),
                               indent=2, ensure_ascii=False).encode() + b"\n"
-        atomic(Path(name), evidence)
         atomic(ROOT/name, evidence)
+        atomic(Path(name), evidence)
         git("add", "--", name)
         self.record(key, "VERIFIED", parent=parent, tree=git("write-tree"),
                     evidence={name:digest(evidence)}, blocker="", resume=f"Review staged diff then commit {key}")
@@ -233,7 +251,7 @@ class Journal:
     def commit(self, key, subject):
         task = self.tasks[key]
         require(task["state"] == "VERIFIED" and task["tree"] == git("write-tree")
-                and task["parent"] == git("rev-parse", "HEAD"), "review and validate current tree")
+                and not unreviewed(task) and task["parent"] == git("rev-parse", "HEAD"), "review and validate current tree")
         require(subject and "\n" not in subject, "one-line subject required")
         git("diff", "--cached", "--check")
         git("commit", "-m", subject, "-m", " ".join(task["requirements"]),
@@ -247,9 +265,12 @@ class Journal:
         def remote():
             return git("ls-remote", "--heads", "origin", ref).split("\t")[0]
         sha = task["commit"]
-        tip = remote()
         self.record(key, "DONE", push="RUNNING")
         try:
+            tip = remote()
+            if tip and not subprocess.run(["git", "merge-base", "--is-ancestor", sha, tip]).returncode:
+                self.record(key, "DONE", push="PASS")
+                return
             if sha != tip:
                 if tip:
                     git("merge-base", "--is-ancestor", tip, sha)
@@ -298,13 +319,16 @@ def main():
             j.push(key)
         else:
             print(dirty)
+            for name in sorted(j.history.keys() - j.tasks.keys()):
+                print(name, "existing Git trailer without local task, review", j.history[name])
             for name, t in j.tasks.items():
                 print(name, t["state"], t["commit"][:12], t["push"], t["blocker"])
             ready = [name for name,t in j.tasks.items() if t["state"] in
                      {"PENDING","READY","RUNNING","REPAIR","VERIFIED"} and all(
                      j.tasks.get(d,{}).get("state") == "DONE" for d in t["dependencies"])]
             if ready:
-                print("Resume", ready[0], j.tasks[ready[0]]["resume"])
+                first = min(ready, key=lambda n: (j.tasks[n]["state"] != "VERIFIED", n.split("-")[0], ready.index(n)))
+                print("Resume", first, j.tasks[first]["resume"])
 
 
 if __name__ == "__main__":
