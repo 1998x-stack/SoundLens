@@ -1,0 +1,24 @@
+{
+  "taskID": "P7-CANDIDATE",
+  "parent": "9c4135829310d49ac1346333192d27363a375a76",
+  "testedTree": "2300878389275e5e2014a2270d6cd3e8b747e62a",
+  "runs": [
+    {
+      "command": "bash App/candidate.sh",
+      "output": "Xcode 27.3\nBuild version 27C47\nswift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\nProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036g\nClean debug\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nGRDB MIT ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nClean release\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nGRDB MIT ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\n{\"test\":\"T-E01-1\",\"observed\":{\"architecture\":\"arm64\",\"minimumOS\":\"26.0\",\"swiftMode\":6,\"concurrencyErrors\":0}}\n{\"test\":\"T-E01-3\",\"observed\":{\"cycles\":0,\"unpinned\":0,\"unreviewedLicenses\":0,\"pythonRuntimeRequired\":false}}\nBundle allowlist OK. Files 6\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.593194542 idleCPUSecondsOver2s=0.020320000000000005 processCPUSeconds=0.507267 peakRSSBytes=121110528 thermal=0\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.164604 idleCPUSecondsOver2s=0.025208000000000008 processCPUSeconds=0.634377 peakRSSBytes=108937216 thermal=0\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.0958674999999998 idleCPUSecondsOver2s=0.022308999999999968 processCPUSeconds=0.474754 peakRSSBytes=120668160 thermal=0\nOptimized application installed in temporary directories and exercised using licensed speech.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E01-1",
+    "R-E01-3",
+    "R-E04-1",
+    "R-E02-3"
+  ],
+  "tests": [
+    "T-E01-1",
+    "T-E01-3",
+    "T-E04-1",
+    "T-E02-3"
+  ]
+}
