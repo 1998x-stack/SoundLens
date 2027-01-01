@@ -1,5 +1,6 @@
 """Bounded user LaunchAgent for local regression jobs. No capture, Git writes or model calls."""
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,8 @@ WORK = ROOT / 'worker'
 COMMANDS = {
     'portable': [sys.executable, 'tools/preflight.py'],
     'scale': [sys.executable, 'Preflight/SQL/scale.py'],
-    'native': ['/usr/bin/xcrun', 'swift', 'test', '--force-resolved-versions'],
+    'soak': ['.build/work/debug/Evaluate', '--long', '3600', 'realtime'],
+    'native': ['/usr/bin/xcrun', 'swift', 'test', '--build-system', 'native', '--scratch-path', '.build/work', '--force-resolved-versions'],
 }
 
 def queue(job):
@@ -25,7 +27,11 @@ def queue(job):
     sha = git('rev-parse', 'HEAD')
     path = WORK / f'{sha}-{job}.json'
     require(not path.exists(), 'already scheduled for this commit')
-    atomic(path, encode(dict(head=sha, job=job, attempts=0, state='queued')))
+    item = dict(head=sha, job=job, attempts=0, state='queued')
+    if job == 'soak':
+        require(not git('status','--porcelain','--','Sources','Package.*'), 'dirty product')
+        item['binary'] = hashlib.sha256(Path(COMMANDS[job][0]).read_bytes()).hexdigest()
+    atomic(path, encode(item))
 
 def supervise():
     with (WORK / 'lock').open('a') as lock:
@@ -34,7 +40,14 @@ def supervise():
             item = json.loads(path.read_text())
             if item['state'] not in ['queued', 'running']:
                 continue
-            if (git('branch', '--show-current') != BRANCH or git('rev-parse','HEAD') != item['head']
+            if item['job'] == 'soak':
+                binary = Path(COMMANDS['soak'][0])
+                if (not binary.is_file() or hashlib.sha256(binary.read_bytes()).hexdigest() != item['binary']
+                        or git('branch','--show-current') != BRANCH):
+                    item.update(state='blocked', reason='pinned executable or branch changed')
+                    atomic(path, encode(item))
+                    continue
+            elif (git('branch', '--show-current') != BRANCH or git('rev-parse','HEAD') != item['head']
                     or git('status','--porcelain','--','Preflight','docs','tools/preflight.py','tools/audit.py')
                     or (item['job']=='native' and git('status','--porcelain','--','Sources','Tests','Package.*'))):
                 continue
@@ -46,11 +59,12 @@ def supervise():
             atomic(path, encode(item))
             log = path.with_suffix(f".{item['attempts']}.log")
             with log.open('ab') as stream:
-                proc = subprocess.Popen(COMMANDS[item['job']], stdout=stream, stderr=stream)
+                proc = subprocess.Popen(COMMANDS[item['job']], stdout=stream, stderr=stream,
+                                        pass_fds=(lock.fileno(),))
                 item.update(worker=proc.pid, started=time.time())
                 atomic(path, encode(item))
                 try:
-                    status = proc.wait(timeout=1800)
+                    status = proc.wait(timeout=4500 if item['job'] == 'soak' else 1800)
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait()
@@ -81,4 +95,4 @@ if __name__ == '__main__':
         for path in sorted(WORK.glob('*.json')):
             print(path.read_text())
     else:
-        sys.exit('install | queue {portable,scale,native} | run | status | remove')
+        sys.exit('install | queue {portable,scale,native,soak} | run | status | remove')

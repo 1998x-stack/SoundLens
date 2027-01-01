@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-SOAK",
+  "parent": "1436e0d9e2f8a581c8f4285d9546f8ed9be808eb",
+  "testedTree": "9916201209e9373efc22f7c7ca5529da15d62516",
+  "runs": [
+    {
+      "command": "python3.12 tools/soak.py --running",
+      "output": "input commit 1436e0d9e2f8a581c8f4285d9546f8ed9be808eb binary SHA-256 da38bb5d6ed34f3d16a3f937ecad2328b088a5813304eef4dda7e2f8b29d4fb3 attempt 1\nsupervisor 34945 alive\nworker 34948 alive\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_state",
+      "output": "To .state/remote\n * [new branch]      0d7c2e15b8cf510b3b197ff9b130d8e51a306c3d -> feat/soundlens-mvp\n.........\n----------------------------------------------------------------------\nRan 9 tests in 2.119s\n\nOK\n{\"artifact\": {\"commit\": \"0d7c2e15b8cf510b3b197ff9b130d8e51a306c3d\", \"sequence\": 9, \"trailer\": \"cd34127ea52a00315a90b6bb57ad958e0d94b06f08c13672d1ee3073c488e827\"}, \"observed\": {\"corruptEvidenceAccepted\": false, \"matchingCommits\": 1, \"reconciled\": true}, \"test\": \"T-E04-3\"}\n[Errno 2] No such file or directory: './nonexistent'",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-1",
+    "R-E03-1",
+    "R-E03-2",
+    "R-E04-2"
+  ],
+  "tests": [
+    "T-P06-1",
+    "T-E03-1",
+    "T-E03-2",
+    "T-E04-2"
+  ]
+}
