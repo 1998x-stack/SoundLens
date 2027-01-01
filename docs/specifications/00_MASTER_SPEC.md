@@ -17,3 +17,6 @@ Baseline: b935df48012c42cfd1196dde71cca15de9599633. All 32 accepted ADRs remain 
 - [14_CODEX_EXECUTION_PROMPT](14_CODEX_EXECUTION_PROMPT.md)
 - [15_CROSS_ADR_AUDIT](15_CROSS_ADR_AUDIT.md)
 SoundLens is a native, local-first, real-time audio understanding and personal knowledge system. No AI is a complete product mode. Raw Apple text remains independently durable; derived revisions never silently replace it. Default text-only retention, optional HF and speaker awareness, explicit authorization, no mandatory cloud or vector DB. See traceability and audit for precedence. Open decisions: exact SDK compatibility, model ID/runtime, thresholds, schema and hardware budgets. Record blockers rather than fabricate results.
+
+## V1.1 contract hierarchy
+ADR > accepted amendment > specification > implementation. Requirement IDs and tests in 13 are normative traceability identifiers; new schema/interface details are proposed engineering contracts subject to feasibility. Every change records affected IDs, evidence and migration impact. NOT RUN is not PASS. No runtime release claim.
