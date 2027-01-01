@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-K03-2",
+  "observed": {
+    "ascendingScores": true,
+    "rankedIDs": [
+      "A",
+      "B"
+    ],
+    "repeatStable": true
+  },
+  "caseSHA256": "bb478133a5308ebe0275a83fc237b1471f9c89d0c3024c4de12dedf92abcb6fc",
+  "command": "Preflight/GRDB/run.sh",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4, macOS SDK 27.3, GRDB 7.12.1, SQLite 3.54.0, disposable preflight library",
+  "reviewer": "Codex integration review",
+  "artifact": "evidence/P0-TRANSACTIONS.json",
+  "artifactSHA256": "f55de8c44daeab10e4c4ae61056f9e6a6b3dc3cb7e9e77775a02c7f30bd2084f"
+}

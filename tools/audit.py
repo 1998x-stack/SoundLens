@@ -152,6 +152,21 @@ def compare(case, report):
         check(match, f"{test} mismatch {field}")
 
 
+def check_run(report, artifact):
+    """Compare the reviewed measurements with their exact successful command."""
+    test = report["test"]
+    runs = [r for r in artifact["runs"] if r["command"] == report["command"]]
+    check(len(runs) == 1 and runs[0]["exitCode"] == 0, f"{test} no unique successful run")
+    observed = []
+    for line in runs[0]["output"].splitlines():
+        if line.startswith("{"):
+            record = parse_json(line)
+            if isinstance(record, dict) and record.get("test") == test:
+                observed.append(record["observed"])
+    check(json.dumps(observed, sort_keys=True) == json.dumps([report["observed"]], sort_keys=True),
+          f"{test} observations disagree with run")
+
+
 def check_result(root, case, result):
     test = case["test"]
     status = result["status"]
@@ -191,6 +206,7 @@ def check_result(root, case, result):
                       f"{test} stale artifact")
                 check(report["test"] == test and report["status"] == status, f"{test} report mismatch")
                 if status == "PASS":
+                    check_run(report, parse_json(raw.read_text()))
                     compare(case, report)
 
 

@@ -1,0 +1,35 @@
+{
+  "taskID": "P0-NATIVE-CASES",
+  "parent": "0be43d1817cef5e42611bf55d8b47751bc23b70e",
+  "testedTree": "82bc91f71f8b5544d80f01fb73fe7ecd3187d132",
+  "runs": [
+    {
+      "command": "python3 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 83,\n    \"PASS\": 9\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest -v tools.test_audit",
+      "output": "test_all_assertions_detect_mutations (tools.test_audit.AuditTests.test_all_assertions_detect_mutations) ... ok\ntest_baseline_and_release (tools.test_audit.AuditTests.test_baseline_and_release) ... ok\ntest_baseline_drift (tools.test_audit.AuditTests.test_baseline_drift) ... ok\ntest_dangling_references_and_dependency_cycles (tools.test_audit.AuditTests.test_dangling_references_and_dependency_cycles) ... ok\ntest_missing_duplicate_or_generic_case (tools.test_audit.AuditTests.test_missing_duplicate_or_generic_case) ... ok\ntest_refuse_unsupported_claims (tools.test_audit.AuditTests.test_refuse_unsupported_claims) ... ok\ntest_report_must_match_actual_run (tools.test_audit.AuditTests.test_report_must_match_actual_run) ... ok\ntest_stale_evidence_paths_and_case (tools.test_audit.AuditTests.test_stale_evidence_paths_and_case) ... ok\ntest_typed_and_bounded_observations (tools.test_audit.AuditTests.test_typed_and_bounded_observations) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 1.472s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-1",
+    "R-D01-2",
+    "R-D01-3",
+    "R-D02-4",
+    "R-K03-1",
+    "R-K03-2",
+    "R-K03-3"
+  ],
+  "tests": [
+    "T-D01-1",
+    "T-D01-2",
+    "T-D01-3",
+    "T-D02-4",
+    "T-K03-1",
+    "T-K03-2",
+    "T-K03-3"
+  ]
+}

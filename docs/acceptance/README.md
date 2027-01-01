@@ -82,3 +82,12 @@ Run `python3 tools/gates.py` for a failing exit on any missing gate or
 incomplete traceability. A passing gate requires command, environment,
 reviewer, artifact path and SHA-256. All twelve gates are mandatory. An
 optional capability can have an approved exclusion within a gate.
+
+For a PASS, the artifact must contain a single successful run of the
+reported command. Emit one JSON line with the test ID and observations
+per case. The checker compares the raw observations to the reviewed
+report, including JSON types. T-D01-1 through T-D01-3, T-D02-4 and the
+three T-K03 cases exercise the Swift preflight store with synthetic rows.
+The evidence covers the specified storage assertions only. Re-run them
+against the integrated store before product acceptance. Neither a complete
+application nor a labeled retrieval benchmark was used.

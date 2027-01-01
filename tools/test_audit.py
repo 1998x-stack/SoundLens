@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import unittest
 
-from tools.audit import CATALOG, ROOT, TRACE, audit, compare
+from tools.audit import CATALOG, ROOT, TRACE, audit, check_run, compare
 
 
 class AuditTests(unittest.TestCase):
@@ -91,6 +91,17 @@ class AuditTests(unittest.TestCase):
                     observed = {k: v for k, v in fields.items() if k != missing}
                     compare(case, dict(test=test, observed=observed))
 
+    def test_report_must_match_actual_run(self):
+        report = dict(test="T-D01-1", command="run", observed={"fkRejected": True})
+        row = json.dumps(report)
+        run = dict(output=row, command="run", exitCode=0)
+        check_run(report, dict(runs=[run]))
+        for bad in [[], [run, run], [dict(run, exitCode=1)], [dict(run, command="other")],
+                    [dict(run, output=row.replace("true", "1"))], [dict(run, output="")],
+                    [dict(run, output=row+"\n"+row)]]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                check_run(report, dict(runs=bad))
+
     def test_stale_evidence_paths_and_case(self):
         test = "T-P01-1"
         case = audit(self.root)["matrix"][test]
@@ -99,10 +110,12 @@ class AuditTests(unittest.TestCase):
             (self.root / name).write_text(text)
             return {name: hashlib.sha256(text.encode()).hexdigest()}
 
-        fixture("fixture", "fixture")
+        output = json.dumps(dict(test=test, observed=case["expected"]))
+        artifact = fixture("fixture", json.dumps(dict(runs=[
+            dict(output=output, command="fixture", exitCode=0)])))
         report = dict(test=test, observed=case["expected"], status="PASS", command="fixture",
                       artifact="fixture", environment="test", reviewer="test",
-                      artifactSHA256=hashlib.sha256(b"fixture").hexdigest(),
+                      artifactSHA256=artifact["fixture"],
                       caseSHA256=case["caseSHA256"])
         result = dict(status="PASS", code=fixture("source", "source"),
                       runner=fixture("runner", "runner"),

@@ -1,4 +1,84 @@
 {
+  "T-D01-1": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b",
+      "Preflight/SQL/fixture.sql": "df1dd30b18ff7f7f6ff4ea4ddb0404888058277aaf0c0ced79ee7e83ca53f14e",
+      "Preflight/SQL/commit.sql": "b7501cc7876b0cbbdeff1b92910db999b4448afb917e2adf69776952eb72f806"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D01-1.json": "945a3be78142d94603497615afb5771222a3289593669b6a53a43cb6f4cb7994"
+    }
+  },
+  "T-D01-2": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b",
+      "Preflight/SQL/fixture.sql": "df1dd30b18ff7f7f6ff4ea4ddb0404888058277aaf0c0ced79ee7e83ca53f14e",
+      "Preflight/SQL/commit.sql": "b7501cc7876b0cbbdeff1b92910db999b4448afb917e2adf69776952eb72f806"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D01-2.json": "d8cd0fd600ee39d957e4041397f06ffe6e06c89ede5967848f114ea1455b3a9c"
+    }
+  },
+  "T-D01-3": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b",
+      "Preflight/SQL/fixture.sql": "df1dd30b18ff7f7f6ff4ea4ddb0404888058277aaf0c0ced79ee7e83ca53f14e",
+      "Preflight/SQL/commit.sql": "b7501cc7876b0cbbdeff1b92910db999b4448afb917e2adf69776952eb72f806"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D01-3.json": "a4195b8e2373f8b560caf47e46b587ef015791882e9d13c8d6666bc466589ad6"
+    }
+  },
+  "T-D02-4": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b",
+      "Preflight/SQL/fixture.sql": "df1dd30b18ff7f7f6ff4ea4ddb0404888058277aaf0c0ced79ee7e83ca53f14e",
+      "Preflight/SQL/commit.sql": "b7501cc7876b0cbbdeff1b92910db999b4448afb917e2adf69776952eb72f806"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-D02-4.json": "3171c8da0a1a4d4f0e986caeba67ad715dae0dae496c839e982426e3a26c812f"
+    }
+  },
   "T-E02-3": {
     "status": "PASS",
     "code": {
@@ -21,6 +101,60 @@
     },
     "evidence": {
       "docs/acceptance/reports/T-E04-3.json": "1cc847f6a97452ba479c7fc387324295eae137b56344c0d1d5f2ecc1a45835d3"
+    }
+  },
+  "T-K03-1": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K03-1.json": "f7b126855c61ad318a46190898704eab6e3344f25821cc0fcc0b8d13debf81cb"
+    }
+  },
+  "T-K03-2": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K03-2.json": "0a59b68d5b879d8d1d01cfd248a29361d0337e01b016f3ad2a496162f4cde9f1"
+    }
+  },
+  "T-K03-3": {
+    "status": "PASS",
+    "code": {
+      "docs/specifications/06_DATA_ARCHITECTURE.md": "bdb10eb248a8cbfbd289e4425720bf3984119595b29e03fcaf17e8f000fc3386",
+      "Preflight/SQL/003_guards.sql": "a6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662",
+      "Preflight/GRDB/Package.swift": "39e9a05ac25b35f3cbc0a0ddb1b123dc222009fd98135e33984180f7495cdc31",
+      "Preflight/GRDB/Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Preflight/GRDB/Sources/StorageProbe/main.swift": "db347e7b13632814acd267e17d4934ef95e5c387172a02737b41e12864a58e27",
+      "Preflight/GRDB/Sources/StorageProbe/Search.swift": "37df297b1b31d0d66ea7dc64b7988fb62bdc4e560eb060df0f4ce4c2cbc8a70b"
+    },
+    "runner": {
+      "Preflight/GRDB/run.sh": "67f186ccd9e1914d9a5f5cd7b4a8ba21b9716f0f8b44dc1c9734775b57473e9b",
+      "Preflight/SDK/compatibility.sh": "36efe7c7eaa225bc472d3b822e2d4ccb0faf4f92ae5276d29f52e6d3bd2edc40"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-K03-3.json": "69953ff1a485250df19e70389cf52e072af8eb975c4962eb2e46ec7e6dd805cf"
     }
   }
 }
