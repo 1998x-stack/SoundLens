@@ -1,0 +1,25 @@
+{
+  "taskID": "P0-TAP-SYNC",
+  "parent": "e531149efdb79cb12f737f02e0e1b8363e4a0282",
+  "testedTree": "f83444c7c8348200dc0054742a111518d32f0fe6",
+  "runs": [
+    {
+      "command": "Preflight/SDK/live.sh",
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest -v Preflight.SDK.test_tap",
+      "output": "test_explicit_global_signal (Preflight.SDK.test_tap.TapReport.test_explicit_global_signal) ... ok\ntest_reject_missing_silent_or_contaminated_reports (Preflight.SDK.test_tap.TapReport.test_reject_missing_silent_or_contaminated_reports) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A01-1",
+    "R-D02-1"
+  ],
+  "tests": [
+    "T-A01-1",
+    "T-D02-1"
+  ]
+}

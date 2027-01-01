@@ -73,7 +73,9 @@ private func check(_ operation: String, _ code: OSStatus) -> Bool {
     return code == noErr
 }
 
-private func probeSystem(withCount: Bool, selected: AudioObjectID? = nil) async {
+private func probeSystem(withCount: Bool, selected: AudioObjectID? = nil,
+                         trigger: FileHandle? = nil) async {
+    let setupStart = ContinuousClock.now
     let description: CATapDescription
     if let selected {
         guard selected != kAudioObjectUnknown else { print("system FAIL unknown source"); return }
@@ -112,7 +114,15 @@ private func probeSystem(withCount: Bool, selected: AudioObjectID? = nil) async 
         _ = check("stopIO", AudioDeviceStop(device, ioProc))
         counters.report("system")
     }
-    if withCount {
+    if let trigger {
+        // Do not spend the playback window on permission dialogs and aggregate setup.
+        let started = ContinuousClock.now
+        do {
+            try trigger.write(contentsOf: Data([1]))
+            print("tap setup duration=\(setupStart.duration(to: started))")
+            try await Task.sleep(until: started + .seconds(2), clock: .continuous)
+        } catch { print("system FAIL tone trigger") }
+    } else if withCount {
         // Explicit system-only retry. Never run speech output during a mic test.
         let count = Process()
         count.executableURL = URL(fileURLWithPath: "/usr/bin/say")
@@ -147,15 +157,23 @@ private func playFixture() async throws {
     engine.connect(player, to: engine.mainMixerNode, format: format)
     try engine.start()
     defer { player.stop(); engine.stop() }
+    player.volume = 0
     startLoop(player, buffer)
     try await Task.sleep(for: .milliseconds(350))
     guard let time = player.lastRenderTime, let position = player.playerTime(forNodeTime: time),
           position.sampleTime > 0 else { throw CocoaError(.fileReadUnknown) }
     print("ready")
-    try await Task.sleep(for: .seconds(3))
-    // Keep the process alive during aggregate teardown without prolonging the tone.
+    guard try FileHandle.standardInput.read(upToCount: 1) == Data([1]) else { return }
+    player.volume = 1
+    try await Task.sleep(for: .milliseconds(350))
+    guard let currentTime = player.lastRenderTime,
+          let current = player.playerTime(forNodeTime: currentTime),
+          current.sampleTime > position.sampleTime else { throw CocoaError(.fileReadUnknown) }
+    print("playing")
+    try await Task.sleep(for: .milliseconds(1650))
     player.volume = 0
-    try await Task.sleep(for: .seconds(7))
+    // Parent closes the pipe when the tap finishes, including on setup failure.
+    _ = try FileHandle.standardInput.read(upToCount: 1)
 }
 
 private func toneTap(global: Bool) async throws {
@@ -163,17 +181,32 @@ private func toneTap(global: Bool) async throws {
     let pipe = Pipe()
     child.executableURL = Bundle.main.executableURL
     child.arguments = ["--output-fixture"]
+    let command = Pipe()
+    child.standardInput = command
     child.standardOutput = pipe
     try child.run()
-    defer { if child.isRunning { child.terminate() }; child.waitUntilExit() }
+    let trigger = command.fileHandleForWriting
+    defer {
+        try? trigger.close()
+        child.waitUntilExit()
+        if child.terminationStatus != 0 { print("system FAIL fixture exit") }
+    }
     guard pipe.fileHandleForReading.availableData == Data("ready\n".utf8) else {
         print("system FAIL fixture not rendering")
         return
     }
+    func confirmPlayback() {
+        if pipe.fileHandleForReading.availableData == Data("playing\n".utf8) {
+            print("fixture advanced after tap start")
+        } else {
+            print("system FAIL playback unconfirmed")
+        }
+    }
     if global {
-        print("fixture rendering, explicitly selected global tap")
-        await probeSystem(withCount: false)
-        if !child.isRunning { print("system FAIL expired fixture") }
+        print("fixture armed, explicitly selected global tap")
+        await probeSystem(withCount: false, trigger: trigger)
+        try? trigger.close()
+        confirmPlayback()
         return
     }
     print("fixture rendering, scoping tap to output child only")
@@ -186,8 +219,9 @@ private func toneTap(global: Bool) async throws {
     let code = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject),
         &address, UInt32(MemoryLayout<pid_t>.size), &pid, &size, &object)
     guard check("translatePID", code) else { return }
-    await probeSystem(withCount: false, selected: object)
-    if !child.isRunning { print("system FAIL expired fixture") }
+    await probeSystem(withCount: false, selected: object, trigger: trigger)
+    try? trigger.close()
+    confirmPlayback()
 }
 
 @main
@@ -196,7 +230,7 @@ enum Live {
         let arguments = Array(CommandLine.arguments.dropFirst())
         setbuf(stdout, nil)
         if arguments == ["--output-fixture"] {
-            alarm(12)
+            alarm(125)
             do { try await playFixture() } catch { exit(1) }
             return
         }

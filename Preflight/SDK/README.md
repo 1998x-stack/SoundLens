@@ -27,9 +27,10 @@ With permission, run `Preflight/SDK/live.sh --isolated-tone`. The probe
 starts a separate output-only process at low amplitude, waits for its
 player clock to advance and resolves that child's PID to a Core Audio
 process object. Only the child is selected. An unknown process stops the
-test. There is no microphone or global fallback. The child silences its
-440 Hz test signal after three seconds of readiness and remains available
-during device teardown. Capture is requested for two seconds. System volume
+test. There is no microphone or global fallback. The player starts muted. After AudioDeviceStart returns successfully, the
+parent sends a one-byte trigger over a pipe. The child unmutes the 440 Hz
+signal for two seconds, confirms that the player clock advanced and stays
+alive until the parent closes the pipe. Capture is requested for two seconds. System volume
 is unchanged. The test checks buffer delivery, not spectral fidelity.
 The earlier global probes remain separate observations.
 
@@ -47,6 +48,6 @@ measure end-to-end live recognition latency or held-out accuracy.
 `Preflight/SDK/live.sh --global-tone` explicitly requests a **global**
 system audio tap while the same output fixture is active. Other applications
 can contribute audio. Use only with fresh confirmation of safe conditions.
-The microphone stays off. A delayed permission dialog may outlast playback.
+The microphone stays off. The trigger waits for setup, including any initial permission dialog.
 A silent result or expired fixture is inconclusive. The app never retries
 with a different source.
