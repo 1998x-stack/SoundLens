@@ -1,0 +1,14 @@
+{
+  "G01": {"status":"BLOCKED","reason":"No full Xcode. SwiftPM native build of a probe covers only the storage dependency."},
+  "G02": {"status":"BLOCKED","reason":"System tap has not delivered a nonzero buffer. No core application yet."},
+  "G03": {"status":"NOT RUN","reason":"Requires disconnected capture through workspace export."},
+  "G04": {"status":"NOT RUN","reason":"Requires a frozen authorized held-out corpus and the native pipeline."},
+  "G05": {"status":"NOT RUN","reason":"No enabled provider, authorized evaluation or labeled fidelity results."},
+  "G06": {"status":"NOT RUN","reason":"Requires labeled retrieval queries and latency trials."},
+  "G07": {"status":"NOT RUN","reason":"Requires the actual permission, credential, transfer and deletion paths."},
+  "G08": {"status":"NOT RUN","reason":"Database preflight covers only a subset of product crash recovery and restore."},
+  "G09": {"status":"NOT RUN","reason":"Requires the integrated application and hardware profiling."},
+  "G10": {"status":"NOT RUN","reason":"Requires the integrated application and tiered endurance tests."},
+  "G11": {"status":"FAIL","reason":"The audited baseline still has incomplete acceptance evidence."},
+  "G12": {"status":"NOT RUN","reason":"Requires a release candidate, distribution credentials and clean installation."}
+}

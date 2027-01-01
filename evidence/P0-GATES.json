@@ -1,0 +1,30 @@
+{
+  "taskID": "P0-GATES",
+  "parent": "401ea5651a986a10a9220e6ffa64498a48652361",
+  "testedTree": "c747f5f15d9b6260217621f6e15d116da1e88150",
+  "runs": [
+    {
+      "command": "python3 -m tools.test_gates",
+      "output": "{\"observed\": {\"failedGateReleases\": 0, \"gatesChecked\": 12, \"missingEvidenceReleases\": 0, \"unrunGateReleases\": 0}, \"test\": \"T-E02-3\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest -v tools.test_gates",
+      "output": "test_bad_inventory (tools.test_gates.GateTests.test_bad_inventory) ... ok\ntest_each_gate_blocks (tools.test_gates.GateTests.test_each_gate_blocks) ... ok\ntest_inventory_cli (tools.test_gates.GateTests.test_inventory_cli) ... ok\ntest_tampered_artifact (tools.test_gates.GateTests.test_tampered_artifact) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.090s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 tools/gates.py --status",
+      "output": "G01 BLOCKED — No full Xcode. SwiftPM native build of a probe covers only the storage dependency.\nG02 BLOCKED — System tap has not delivered a nonzero buffer. No core application yet.\nG03 NOT RUN — Requires disconnected capture through workspace export.\nG04 NOT RUN — Requires a frozen authorized held-out corpus and the native pipeline.\nG05 NOT RUN — No enabled provider, authorized evaluation or labeled fidelity results.\nG06 NOT RUN — Requires labeled retrieval queries and latency trials.\nG07 NOT RUN — Requires the actual permission, credential, transfer and deletion paths.\nG08 NOT RUN — Database preflight covers only a subset of product crash recovery and restore.\nG09 NOT RUN — Requires the integrated application and hardware profiling.\nG10 NOT RUN — Requires the integrated application and tiered endurance tests.\nG11 FAIL — The audited baseline still has incomplete acceptance evidence.\nG12 NOT RUN — Requires a release candidate, distribution credentials and clean installation.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E02-3",
+    "R-E04-1"
+  ],
+  "tests": [
+    "T-E02-3",
+    "T-E04-1"
+  ]
+}
