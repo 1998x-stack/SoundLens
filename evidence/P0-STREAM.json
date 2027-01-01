@@ -1,0 +1,20 @@
+{
+  "taskID": "P0-STREAM",
+  "parent": "cf41bd265d51ccfa57c76c48fe725be4aab51ef6",
+  "testedTree": "2fdd7f65079057f2281a80f4b14242437942076f",
+  "runs": [
+    {
+      "command": "python3 Preflight/SDK/run.py",
+      "output": "arm64 macOS 26.0 Swift 6 ad hoc signature verified, App Sandbox only\nNSPanel SwiftUI visible, label read back, focus preserved, hidden\nAX trusted=false VoiceOver=false reduceMotion=false\nControl-Option-Shift-9 registered and unregistered\nNLTokenizer [swift 语音] SQLite 3.54.0 FTS5 BM25 rows=1\nSpeechTranscriber available=true\ninstalled locale count=11\nen-US selected=en_US assets=supported inInstalledLocales=true\nstream Hz=16000.0 buffers=32 partialBeforeEOF=true\nspeech synthetic partial=13 final=2\nzh-CN selected=zh_CN assets=supported inInstalledLocales=true\nstream Hz=16000.0 buffers=39 partialBeforeEOF=true\nspeech synthetic partial=17 final=1\nsynthetic SDK probe finished\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S02-1",
+    "R-S01-1"
+  ],
+  "tests": [
+    "T-S02-1",
+    "T-S01-1"
+  ]
+}

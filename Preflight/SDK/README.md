@@ -32,3 +32,12 @@ test. There is no microphone or global fallback. The child silences its
 during device teardown. Capture is requested for two seconds. System volume
 is unchanged. The test checks buffer delivery, not spectral fidelity.
 The earlier global probes remain separate observations.
+
+### Streaming check
+
+The synthetic probe negotiates a format with SpeechAnalyzer, converts each
+fixture and paces input using its frame duration. The AsyncStream holds at
+most eight 100 ms buffers. Dropped or terminated input fails the run. Each
+locale must produce a nonempty partial before end of input and at least
+one final. This exercises the streaming API on synthetic speech. It cannot
+measure end-to-end live recognition latency or held-out accuracy.

@@ -1,4 +1,5 @@
 import AppKit
+import AVFoundation
 import Carbon.HIToolbox
 import NaturalLanguage
 import Speech
@@ -86,20 +87,77 @@ private func transcribe(_ module: SpeechTranscriber, url: URL) async throws {
     let analyzer = SpeechAnalyzer(modules: [module])
     let results = Task {
         var partial = 0, final = 0
+        var firstPartial: ContinuousClock.Instant?
         for try await result in module.results {
             guard result.range.isValid, result.range.start.seconds >= 0 else { throw Problem.speech }
             if result.text.characters.isEmpty { continue }
-            if result.isFinal { final += 1 } else { partial += 1 }
+            if result.isFinal {
+                final += 1
+            } else {
+                partial += 1
+                if firstPartial == nil { firstPartial = .now }
+            }
         }
-        return (partial, final)
+        return (partial, final, firstPartial)
     }
     defer { results.cancel() }
     let file = try AVAudioFile(forReading: url)
-    try await analyzer.start(inputAudioFile: file)
+    guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module]),
+          let converter = AVAudioConverter(from: file.processingFormat, to: format)
+    else { throw Problem.speech }
+    let (stream, sink) = AsyncStream<AnalyzerInput>.makeStream(bufferingPolicy: .bufferingOldest(8))
+    defer { sink.finish() }
+    try await analyzer.start(inputSequence: stream)
+    var packets = 0
+    let capacity = AVAudioFrameCount(format.sampleRate / 10)
+    while true {
+        try Task.checkCancellation()
+        guard let output = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: capacity)
+        else { throw Problem.speech }
+        var conversionError: NSError?
+        var readError: Error?
+        let status = converter.convert(to: output, error: &conversionError) { requested, state in
+            do {
+                let remaining = file.length - file.framePosition
+                guard remaining > 0 else {
+                    state.pointee = .endOfStream
+                    return nil
+                }
+                let count = min(requested, AVAudioFrameCount(clamping: remaining))
+                guard let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: count)
+                else { throw Problem.speech }
+                try file.read(into: buffer)
+                if buffer.frameLength > 0 {
+                    state.pointee = .haveData
+                    return buffer
+                }
+            } catch { readError = error }
+            state.pointee = .endOfStream
+            return nil
+        }
+        if let readError { throw readError }
+        if let conversionError { throw conversionError }
+        guard status != .error else { throw Problem.speech }
+        if output.frameLength > 0 {
+            let duration = Double(output.frameLength) / format.sampleRate
+            guard case .enqueued = sink.yield(AnalyzerInput(buffer: output)) else {
+                throw Problem.speech
+            }
+            packets += 1
+            try await Task.sleep(for: .seconds(duration))
+        } else if status != .endOfStream {
+            throw Problem.speech
+        }
+        if status == .endOfStream { break }
+    }
+    let finished = ContinuousClock.now
+    sink.finish()
     try await analyzer.finalizeAndFinishThroughEndOfInput()
-    let (partial, final) = try await results.value
+    let (partial, final, firstPartial) = try await results.value
+    let progressive = firstPartial.map { $0 < finished } ?? false
+    print("stream Hz=\(format.sampleRate) buffers=\(packets) partialBeforeEOF=\(progressive)")
     print("speech synthetic partial=\(partial) final=\(final)")
-    guard partial > 0, final > 0 else { throw Problem.speech }
+    guard packets > 1, progressive, partial > 0, final > 0 else { throw Problem.speech }
 }
 
 private func speech() async throws {
