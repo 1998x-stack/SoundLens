@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-RESOURCE",
+  "parent": "ffb50495d9563a7bf8380ae04deb4310f4353b33",
+  "testedTree": "8f3635b4beb2baca8c2de62b03eb6aabf84e3f1d",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 03:10:47.224.\nTest Suite 'All tests' passed at 2027-01-02 03:10:47.226.\n➜ Test localWorkflow() skipped.\nring capacity=8 received=8 rejected=4\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"test\":\"T-S04-2\",\"observed\":{\"aiVersions\":2,\"orphanParents\":0,\"originalChanged\":false,\"modelRecorded\":true}}\nOwned lecture, prior pause, replacement and unsupported resume decisions [true, false, false, false]\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":2.1572079999999998,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":3.9472079999999998,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":1}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.1964589999999999,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.005417,\"queries\":200,\"rebuilt\":false,\"Recall@10\":1,\"seed\":42,\"trial\":2}\n{\"benchmark\":\"synthetic lexical pairs\",\"documents\":1000,\"medianMS\":1.3854580000000001,\"MRR\":1,\"nDCG@10\":1,\"P@5\":1,\"p95MS\":2.0323329999999999,\"queries\":200,\"rebuilt\":true,\"Recall@10\":1,\"seed\":42,\"trial\":3}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n{\"observed\":{\"audioFiles\":0,\"captionTimingValid\":true,\"jsonIDsPreserved\":true,\"readableFormats\":5},\"test\":\"T-D03-1\"}\n{\"observed\":{\"integrity\":\"ok\",\"partialRows\":0,\"restoredActiveGrants\":0,\"temporaryFiles\":0},\"test\":\"T-D03-2\"}\n{\"observed\":{\"foreignKeyErrors\":0,\"ftsRebuilt\":true,\"invalidAccepted\":0,\"liveChangesBeforeConfirm\":0},\"test\":\"T-D03-3\"}\nSpeechTranscriber realtime=true beforeEOF=12 finals=2 durationNS=3184807256 lastNS=3180000000\nSpeechTranscriber realtime=false beforeEOF=0 finals=2 durationNS=3184807256 lastNS=3180000000\n✔ Test run with 38 tests in 6 suites passed after 8.129 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/loopback.py",
+      "output": "Native app loopback: synthetic test, cited QA and one incremental analysis. No off-scope canaries or auth header.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-1",
+    "R-E03-3",
+    "R-E03-2",
+    "R-D02-2"
+  ],
+  "tests": [
+    "T-E03-1",
+    "T-E03-3",
+    "T-E03-2",
+    "T-D02-2"
+  ]
+}

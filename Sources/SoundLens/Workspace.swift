@@ -69,7 +69,7 @@ struct Workspace: View {
                 if let file = model.choose([.audio]) { model.start(file) }
             }.disabled(!idle)
             Button("Play and transcribe lecture", systemImage: "play.square") {
-                if let file = model.choose([.audio]), model.ask("Play and transcribe this file?", "Play this file aloud and capture SoundLens audio only. Allow SoundLens to pause playback during your thoughts and resume it afterward.") {
+                if model.resources.state != .critical, let file = model.choose([.audio]), model.ask("Play and transcribe this file?", "Play this file aloud and capture SoundLens audio only. Allow SoundLens to pause playback during your thoughts and resume it afterward.") {
                     model.player?.pause()
                     model.show()
                     Task { await model.control.start(.process(getpid()), locale: model.locale, retain: model.retain, playLecture: file) }
@@ -95,7 +95,7 @@ struct Workspace: View {
                     Spacer()
                     Button("Done") { settings = false }.keyboardShortcut(.defaultAction)
                 }
-                SettingsPane(model: model).disabled(!idle)
+                ScrollView { VStack(alignment: .leading, spacing: 14) { SettingsPane(model: model).disabled(!idle) } }.frame(height: 420)
             }.padding(24).frame(width: 520)
         }
     }
@@ -212,6 +212,15 @@ struct SettingsPane: View {
             }
         }
         Divider()
+        HStack {
+            Text("Resources · " + model.resources.state.rawValue.capitalized)
+            Spacer()
+            Button("Export local diagnostics…") {
+                guard let url = model.destination("SoundLens-diagnostics.json") else { return }
+                do { try model.resources.diagnostics().write(to: url, options: .atomic) }
+                catch { model.message = "Could not export diagnostics." }
+            }
+        }
         DisclosureGroup("Global shortcuts") {
             Toggle("Enable shortcuts", isOn: $model.shortcutsOn)
                 .onChange(of: model.shortcutsOn) { model.installKeys() }

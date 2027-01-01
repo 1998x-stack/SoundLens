@@ -116,6 +116,7 @@ import UniformTypeIdentifiers
     let control: SessionController
     let files: AudioFiles
     let ai: Assistant
+    let resources = Resources()
     var sessions = [SessionInfo]()
     var rows = [Entry]()
     var selection: String?
@@ -153,6 +154,17 @@ import UniformTypeIdentifiers
         ai = Assistant(library: library)
         control = SessionController(library: library, folder: files.url)
         ai.refresh = { [weak self] in self?.refresh() }
+        resources.update = { [weak self] state in
+            guard let self else { return }
+            ai.pressure = state != .normal
+            if state == .critical {
+                ai.disable()
+                Task { await self.control.interrupt("Recording interrupted under critical system pressure.") }
+            } else if state == .normal {
+                ai.changed(ai.automatic)
+            }
+        }
+        resources.start()
         let repaired = try library.recover()
         recovery = try files.reconcile(library.sources())
         if !repaired.isEmpty || !recovery.isEmpty { message = "Interrupted session found. Check incomplete recordings in the library." }
@@ -269,6 +281,7 @@ import UniformTypeIdentifiers
 
     func start(_ file: URL? = nil) {
         guard !working, live.phase == .idle else { return }
+        guard resources.state != .critical else { message = "Critical system pressure. Try again later."; return }
         message = ""
         player?.pause()
         let input: AudioEpoch.Source = file.map { .file($0) } ?? (source == "Microphone" ? .microphone : .system)

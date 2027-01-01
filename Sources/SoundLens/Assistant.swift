@@ -80,10 +80,10 @@ import SwiftUI
         (error as? GatewayError)?.errorDescription ?? "Analysis stopped. Check authorization and the local library."
     }
 
-    func resultReset() { result = nil }
+    func resultReset() { if !busy { result = nil } }
 
     func test() {
-        guard enabled != nil, !busy else { return }
+        guard enabled != nil, !busy, !pressure else { return }
         let expected = revision
         busy = true
         task = Task {
@@ -118,7 +118,8 @@ import SwiftUI
                 var ids = try id.map { [$0] } ?? library.pendingAnalysis(session: session,
                     provider: provider.endpoint, model: provider.model, thoughts: allow)
                 while let next = ids.first {
-                    guard expected == revision, !pressure else { throw CancellationError() }
+                    guard expected == revision else { throw CancellationError() }
+                    if pressure { pending = true; busy = false; return }
                     ids.removeFirst()
                     if let job = try library.beginAnalysis(session: session, id: next, provider: provider.endpoint,
                             model: provider.model, thoughts: allow, manual: id != nil) {

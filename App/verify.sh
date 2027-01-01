@@ -8,4 +8,4 @@ bash tools/app.sh >.state/runs/package.log 2>&1
 grep -E 'platform MACOS|minos|sdk |^Ad hoc' .state/runs/package.log
 bash tools/smoke.sh
 swift test --force-resolved-versions --build-system native --scratch-path .build/work >.state/runs/swift.log 2>&1
-grep -E '^(\{|✔ Test run|Test Suite .All tests.|.* tests passed|native audio)' .state/runs/swift.log
+grep -E '^(\{|✔ Test run|Test Suite .All tests.|.* tests passed|native audio|➜ Test .*skipped|ring capacity=|Owned lecture|SpeechTranscriber realtime=)' .state/runs/swift.log
