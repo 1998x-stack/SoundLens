@@ -180,6 +180,7 @@ func run() throws {
                   "pending request survived revocation")
     }
     print("PASS revocation and stale result rejection")
+    try checkSearch(path: folder.appendingPathComponent("search.sqlite").path, migrator: migrator)
 }
 
 do {

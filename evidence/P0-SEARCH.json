@@ -1,0 +1,29 @@
+{
+  "taskID": "P0-SEARCH",
+  "parent": "e56d59d4e11a0cf1e7ed0a8ef3cb74c073054afc",
+  "testedTree": "0e453cb3932104f262d98405f753e9117bf514c4",
+  "runs": [
+    {
+      "command": "Preflight/GRDB/run.sh",
+      "output": "swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n[0/1] Planning build\nBuilding for debugging...\n[0/3] Write swift-version--1AB21518FC5DEDBE.txt\nBuild of product 'StorageProbe' complete! (1.20s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n platform MACOS\n    minos 26.0\n      sdk 27.3\nSQLite 3.54.0\nPASS GRDB DatabasePool WAL, FK, forward migration, failure rollback and replay\nPASS immutable text, session and time bounds, parent, input and independent thought guards\nPASS atomic cursor, idempotent job and FTS rollback\nPASS WAL snapshot isolation across a committed write\nPASS independent file backup, integrity, FTS rebuild, external ledger and derivative deletion\nPASS revocation and stale result rejection\n{\"details\":{\"hits\":[\"mixed\"],\"terms\":[\"研究\",\"sqlite\",\"版本\",\"3.46\"],\"version\":\"NLTokenizer.word.width-case-nfc.v1\"},\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"details\":{\"repeatedIDs\":[\"A\",\"B\"],\"scores\":[-0.75384298727356969,-0.75384298727356969],\"shortQueryScores\":[-0.60688442657763919,-0.50787609112388543]},\"observed\":{\"ascendingScores\":true,\"rankedIDs\":[\"A\",\"B\"],\"repeatStable\":true},\"test\":\"T-K03-2\"}\n{\"details\":{\"index\":[\"sql\",\"中\",\"or\"],\"literalIDs\":[\"quoted\"],\"operatorIDs\":[],\"punctuationIDs\":[],\"query\":[\"sql\",\"中\",\"or\"]},\"observed\":{\"matchSyntaxErrors\":0,\"normalizationDifferences\":0,\"operatorInjection\":false},\"test\":\"T-K03-3\"}\n{\"details\":{\"remainingSwiftIDs\":[\"A\",\"B\"],\"unitsAfterAbort\":0},\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "Preflight/GRDB/run.sh macosx26.5",
+      "output": "swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n[0/1] Planning build\nBuilding for debugging...\n[0/5] Write sources\n[1/5] Write swift-version--1AB21518FC5DEDBE.txt\n[3/8] Compiling StorageProbe main.swift\n[4/8] Emitting module StorageProbe\n[5/8] Compiling StorageProbe Search.swift\n[5/8] Write Objects.LinkFileList\n[6/8] Linking StorageProbe\n[7/8] Applying StorageProbe\nBuild of product 'StorageProbe' complete! (3.27s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n platform MACOS\n    minos 26.0\n      sdk 26.5\nSQLite 3.54.0\nPASS GRDB DatabasePool WAL, FK, forward migration, failure rollback and replay\nPASS immutable text, session and time bounds, parent, input and independent thought guards\nPASS atomic cursor, idempotent job and FTS rollback\nPASS WAL snapshot isolation across a committed write\nPASS independent file backup, integrity, FTS rebuild, external ledger and derivative deletion\nPASS revocation and stale result rejection\n{\"details\":{\"hits\":[\"mixed\"],\"terms\":[\"研究\",\"sqlite\",\"版本\",\"3.46\"],\"version\":\"NLTokenizer.word.width-case-nfc.v1\"},\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"details\":{\"repeatedIDs\":[\"A\",\"B\"],\"scores\":[-0.75384298727356969,-0.75384298727356969],\"shortQueryScores\":[-0.60688442657763919,-0.50787609112388543]},\"observed\":{\"ascendingScores\":true,\"rankedIDs\":[\"A\",\"B\"],\"repeatStable\":true},\"test\":\"T-K03-2\"}\n{\"details\":{\"index\":[\"sql\",\"中\",\"or\"],\"literalIDs\":[\"quoted\"],\"operatorIDs\":[],\"punctuationIDs\":[],\"query\":[\"sql\",\"中\",\"or\"]},\"observed\":{\"matchSyntaxErrors\":0,\"normalizationDifferences\":0,\"operatorInjection\":false},\"test\":\"T-K03-3\"}\n{\"details\":{\"remainingSwiftIDs\":[\"A\",\"B\"],\"unitsAfterAbort\":0},\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K03-1",
+    "R-K03-2",
+    "R-K03-3",
+    "R-D01-2"
+  ],
+  "tests": [
+    "T-K03-1",
+    "T-K03-2",
+    "T-K03-3",
+    "T-D01-2"
+  ]
+}
