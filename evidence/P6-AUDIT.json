@@ -1,0 +1,27 @@
+{
+  "taskID": "P6-AUDIT",
+  "parent": "933749fefa76f85ae87e612faef1d464984c8ddf",
+  "testedTree": "4843c863f96c4353f017d6a9a2920b8bcb00db91",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 72,\n    \"PASS\": 20\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/gates.py --status",
+      "output": "G01 BLOCKED — No full Xcode. SwiftPM native build of a probe covers only the storage dependency.\nG02 BLOCKED — Global and selected-process probes delivered signal. Integrated capture workflow pending P0.\nG03 NOT RUN — Requires disconnected capture through workspace export.\nG04 NOT RUN — Requires a frozen authorized held-out corpus and the native pipeline.\nG05 NOT RUN — No enabled provider, authorized evaluation or labeled fidelity results.\nG06 NOT RUN — Requires labeled retrieval queries and latency trials.\nG07 NOT RUN — Requires the actual permission, credential, transfer and deletion paths.\nG08 NOT RUN — Database preflight covers only a subset of product crash recovery and restore.\nG09 NOT RUN — Requires the integrated application and hardware profiling.\nG10 NOT RUN — Requires the integrated application and tiered endurance tests.\nG11 FAIL — The audited baseline still has incomplete acceptance evidence.\nG12 NOT RUN — Requires a release candidate, distribution credentials and clean installation.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E02-3",
+    "R-E04-1",
+    "R-P06-1"
+  ],
+  "tests": [
+    "T-E02-3",
+    "T-E04-1",
+    "T-P06-1"
+  ]
+}
