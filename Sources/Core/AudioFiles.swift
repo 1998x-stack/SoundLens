@@ -19,6 +19,12 @@ public struct AudioFiles: Sendable {
         return try AudioEpoch.chunks(in: url.appendingPathComponent(id))
     }
 
+    public func discard(_ source: SourceInfo) throws {
+        guard !source.retain, source.incomplete, UUID(uuidString: source.id)?.uuidString == source.id
+        else { throw CocoaError(.fileWriteNoPermission) }
+        try FileManager.default.removeItem(at: url.appendingPathComponent(source.id))
+    }
+
     // Run only during startup or exclusive maintenance. Never follow a restored path.
     public func reconcile(_ sources: [SourceInfo], now: Date = Date()) throws -> [SourceInfo] {
         let files = FileManager.default

@@ -132,13 +132,29 @@ import UniformTypeIdentifiers
         sessions = try library.sessions()
         selection = sessions.first?.id
         refresh()
+        Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+                guard let self else { break }
+                if live.phase == .idle && !working && !recovery.isEmpty {
+                    do { recovery = try files.reconcile(library.sources()) }
+                    catch { message = "Temporary audio cleanup failed. Inspect the library." }
+                }
+            }
+        }
         Task { [weak self, control] in
             for await state in control.updates {
                 guard let self else { break }
                 let changed = live.revision != state.revision
                 if live.session != state.session, let id = state.session { selection = id }
                 live = state
-                if changed { refresh() }
+                if changed {
+                    if state.phase == .idle && !working {
+                        do { recovery = try files.reconcile(library.sources()) }
+                        catch { message = "Temporary audio cleanup failed. Inspect the library." }
+                    }
+                    refresh()
+                }
             }
         }
     }

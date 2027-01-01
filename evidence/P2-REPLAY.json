@@ -1,0 +1,33 @@
+{
+  "taskID": "P2-REPLAY",
+  "parent": "cd9a21d7828fbf73f2452eafdcd1b814dd1ef14e",
+  "testedTree": "097c5dea39e4906be2fb7c1233e89f0ba43cdf8d",
+  "runs": [
+    {
+      "command": "bash App/verify.sh",
+      "output": " platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\nSoundLens launch OK, panel visible and non-key, foreground unchanged, library visible, idle\nTest Suite 'All tests' started at 2027-01-02 00:04:40.293.\nTest Suite 'All tests' passed at 2027-01-02 00:04:40.295.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n{\"observed\":{\"digestUnchanged\":true,\"overwrites\":0,\"rawRows\":1},\"test\":\"T-S04-1\"}\n{\"observed\":{\"hitsAfterAbort\":0,\"hitsAfterDelete\":0,\"hitsAfterRetry\":1,\"orphanUnits\":0},\"test\":\"T-D01-2\"}\n{\"observed\":{\"sqliteHit\":true,\"tokenizer\":\"NLTokenizer\",\"versionRecorded\":true},\"test\":\"T-K03-1\"}\n{\"observed\":{\"deletedHits\":0,\"thoughtHits\":1,\"thoughtTimestampPreserved\":true},\"test\":\"T-P05-1\"}\n✔ Test run with 19 tests in 3 suites passed after 7.118 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "bash App/file-test.sh development",
+      "output": "{\"sha256\": \"1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf\", \"clips\": 24, \"seconds\": 239.345}\nfile pipeline clips=2 nonzeroWaveform=2 partial=2 finals=3 failures=0 firstUnitSearchHits=2\nfirst partial from start including setup P95 seconds 2.006231584\n{\"clips\": [{\"MER\": {\"deletions\": 0, \"insertions\": 0, \"substitutions\": 0, \"units\": 8}, \"WER\": {\"deletions\": 0, \"insertions\": 0, \"substitutions\": 0, \"units\": 8}, \"extras\": {\"clips\": 1, \"failures\": 0, \"mixedHanLatinClips\": 0, \"numbers\": 0, \"numbersAdded\": 0, \"numbersMatched\": 0, \"outOfClip\": 0, \"terms\": 0, \"termsAdded\": 0, \"termsMatched\": 0, \"timeRanges\": 1}, \"id\": \"6930-75918-0000\"}, {\"MER\": {\"deletions\": 0, \"insertions\": 0, \"substitutions\": 0, \"units\": 9}, \"WER\": {\"deletions\": 0, \"insertions\": 0, \"substitutions\": 0, \"units\": 9}, \"extras\": {\"clips\": 1, \"failures\": 0, \"mixedHanLatinClips\": 0, \"numbers\": 0, \"numbersAdded\": 0, \"numbersMatched\": 0, \"outOfClip\": 0, \"terms\": 0, \"termsAdded\": 0, \"termsMatched\": 0, \"timeRanges\": 1}, \"id\": \"6930-75918-0007\"}], \"extras\": {\"clips\": 2, \"failures\": 0, \"mixedHanLatinClips\": 0, \"numbers\": 0, \"numbersAdded\": 0, \"numbersMatched\": 0, \"numbersRecall\": null, \"outOfClip\": 0, \"terms\": 0, \"termsAdded\": 0, \"termsMatched\": 0, \"termsRecall\": null, \"timeRanges\": 2}, \"inputSHA256\": \"eed63554726dd3895bec420c7a926cd5cf9ce8c66c7dae12658d7bc77a0b901d\", \"manifestSHA256\": \"1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf\", \"metrics\": {\"MER\": {\"deletions\": 0, \"insertions\": 0, \"macro\": 0.0, \"micro\": 0.0, \"sessions\": 1, \"substitutions\": 0, \"units\": 17}, \"WER\": {\"deletions\": 0, \"insertions\": 0, \"macro\": 0.0, \"micro\": 0.0, \"sessions\": 1, \"substitutions\": 0, \"units\": 17}}, \"split\": \"development\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S02-1",
+    "R-A03-1",
+    "R-A03-2",
+    "R-A03-3",
+    "R-P03-1",
+    "R-U06-3"
+  ],
+  "tests": [
+    "T-S02-1",
+    "T-A03-1",
+    "T-A03-2",
+    "T-A03-3",
+    "T-P03-1",
+    "T-U06-3"
+  ]
+}

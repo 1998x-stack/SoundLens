@@ -27,7 +27,10 @@ struct Result: Encodable {
         defer { try? FileManager.default.removeItem(at: root) }
         let library = try Library(root: root)
         let files = try AudioFiles(root: root)
-        let clips = try Data(contentsOf: manifest).split(separator: 10).map {
+        let manifestData = try Data(contentsOf: manifest)
+        let hash = SHA256.hash(data: manifestData).map { String(format: "%02x", $0) }.joined()
+        guard hash == "1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf" else { throw Failure.fixture }
+        let clips = try manifestData.split(separator: 10).map {
             try JSONDecoder().decode(Clip.self, from: $0)
         }.filter { $0.split == args[3] || args[3] == "all" }
         guard !clips.isEmpty else { throw Failure.fixture }
@@ -56,7 +59,8 @@ struct Result: Encodable {
             }
             let state = await control.snapshot
             guard let session = state.session else { throw Failure.lifecycle }
-            let rows = try library.timeline(session: session).filter { $0.kind == "external" }
+            let reopened = try Library(root: root)
+            let rows = try reopened.timeline(session: session).filter { $0.kind == "external" }
             var result = Result(id: clip.id)
             if partial { partials += 1 }
             if signal { waveforms += 1 }
@@ -66,7 +70,7 @@ struct Result: Encodable {
                 result.start = Double(first.start) / 1e9
                 result.end = Double(last.end) / 1e9
                 finals += rows.count
-                if try library.search(first.text, session: session).contains(where: { $0.id == first.id }) { hits += 1 }
+                if try reopened.search(first.text, session: session).contains(where: { $0.id == first.id }) { hits += 1 }
                 for id in try library.sourceIDs(session: session, includingThoughts: true) {
                     if FileManager.default.fileExists(atPath: files.url.appendingPathComponent(id).path) { throw Failure.cleanup }
                 }

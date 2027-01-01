@@ -1,3 +1,4 @@
+import Core
 import SwiftUI
 import Storage
 import Audio
@@ -182,13 +183,39 @@ struct SettingsPane: View {
         Text("Exports and backups are unencrypted local copies. Keep them in a trusted location.").font(.caption)
         if !model.recovery.isEmpty {
             Text("Interrupted audio • \(model.recovery.count) sources")
-            Button("Inspect temporary chunks") { NSWorkspace.shared.open(model.files.url) }
+            ForEach(model.recovery.prefix(5)) { source in
+                HStack {
+                    Text(String(source.session.prefix(8)) + " • " + clockText(source.start))
+                    Button("Check and recover…") { model.recoverSource(source) }
+                    Button("Discard…", role: .destructive) {
+                        if model.ask("Discard temporary audio?", "Text already saved will remain available.") {
+                            model.run { [files = model.files] in try files.discard(source) }
+                        }
+                    }
+                }
+            }
         }
         Text(model.message).font(.caption)
     }
 }
 
 extension Model {
+    func recoverSource(_ source: SourceInfo) {
+        guard ask("Recover sealed chunks as new sessions?", "The interrupted session will stay unchanged. Each verified chunk is transcribed separately. Existing text may overlap. Unsealed audio is not imported.") else { return }
+        run { [files, library, locale] in
+            let chunks = try files.chunks(source.id)
+            guard !chunks.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+            for chunk in chunks {
+                let controller = SessionController(library: library, folder: files.url)
+                await controller.start(.file(chunk), locale: locale, retain: false, realtime: false)
+                for await state in controller.updates where state.phase == .idle {
+                    guard state.notice.isEmpty else { throw CocoaError(.fileReadUnknown) }
+                    break
+                }
+            }
+        }
+    }
+
     func play(_ source: String) {
         do {
             let urls = try files.chunks(source)

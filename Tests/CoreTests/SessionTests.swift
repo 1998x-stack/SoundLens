@@ -72,3 +72,35 @@ struct SessionTests {
         #expect(try store.sessions().count == 8)
     }
 }
+
+@Test(.timeLimit(.minutes(1))) func retainedReplay() async throws {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let library = try Library(root: root)
+    let audio = try AudioFiles(root: root)
+    let input = root.appendingPathComponent("spoken.aiff")
+    let voice = Process()
+    voice.executableURL = URL(filePath: "/usr/bin/say")
+    voice.arguments = ["-v", "Samantha", "-o", input.path, "This is a book about gardening."]
+    try voice.run()
+    voice.waitUntilExit()
+    try #require(voice.terminationStatus == 0)
+    var current = input
+    for retain in [true,false] {
+        let controller = SessionController(library: library, folder: audio.url)
+        await controller.start(.file(current), locale: "en-US", retain: retain, realtime: false)
+        for await state in controller.updates where state.phase == .idle { break }
+        let final = await controller.snapshot
+        let session = try #require(final.session)
+        let opened = try Library(root: root)
+        let id = try #require(try opened.sourceIDs(session: session, includingThoughts: true).first)
+        #expect(final.notice.isEmpty)
+        #expect(try opened.timeline(session: session).contains { $0.source == id && !$0.text.isEmpty })
+        if retain {
+            current = try #require(try audio.chunks(id).first)
+        } else {
+            #expect(!FileManager.default.fileExists(atPath: audio.url.appendingPathComponent(id).path))
+            #expect(FileManager.default.fileExists(atPath: current.path))
+        }
+    }
+}
