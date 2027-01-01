@@ -1,0 +1,30 @@
+{
+  "taskID": "P0-GLOBAL-PROBE",
+  "parent": "d596ef0d62c61311868cc0c0981c8a202fce9f53",
+  "testedTree": "bc34b5e7adddb734e656ba8033ad836fe43e3ce1",
+  "runs": [
+    {
+      "command": "Preflight/SDK/live.sh",
+      "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\n",
+      "exitCode": 0
+    },
+    {
+      "command": "shasum -a 256 Preflight/SDK/global-result.json",
+      "output": "f82723bb3a2240fdec94214a741aa2d376d9557d3007bf49e4801e0e86be62f3  Preflight/SDK/global-result.json\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3 -m unittest tools.test_gates",
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.119s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A01-1",
+    "R-D02-1"
+  ],
+  "tests": [
+    "T-A01-1",
+    "T-D02-1"
+  ]
+}

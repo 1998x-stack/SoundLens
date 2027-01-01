@@ -41,3 +41,12 @@ most eight 100 ms buffers. Dropped or terminated input fails the run. Each
 locale must produce a nonempty partial before end of input and at least
 one final. This exercises the streaming API on synthetic speech. It cannot
 measure end-to-end live recognition latency or held-out accuracy.
+
+### Global comparison
+
+`Preflight/SDK/live.sh --global-tone` explicitly requests a **global**
+system audio tap while the same output fixture is active. Other applications
+can contribute audio. Use only with fresh confirmation of safe conditions.
+The microphone stays off. A delayed permission dialog may outlast playback.
+A silent result or expired fixture is inconclusive. The app never retries
+with a different source.

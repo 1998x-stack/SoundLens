@@ -15,7 +15,7 @@ codesign --sign - --timestamp=none "$app"
 codesign --verify --strict "$app"
 echo "mic and system probe built, ad hoc signature verified"
 if [[ "$#" == 0 ]]; then exit 0; fi
-if [[ "$#" != 1 || ( "$1" != --live-counts && "$1" != --system-count && "$1" != --isolated-tone ) ]]; then exit 64; fi
+if [[ "$#" != 1 || ( "$1" != --live-counts && "$1" != --system-count && "$1" != --isolated-tone && "$1" != --global-tone ) ]]; then exit 64; fi
 touch "$scratch/report"
 open -n -W --stdout "$scratch/report" "$app" --args "$1"
 cat "$scratch/report"

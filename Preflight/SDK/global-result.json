@@ -1,0 +1,6 @@
+{
+  "command": "Preflight/SDK/live.sh --global-tone",
+  "exitCode": 1,
+  "output": "Info.plist: OK\nmic and system probe built, ad hoc signature verified\nfixture rendering, explicitly selected global tap\nsystem callbacks=190 firstBufferBytes=778240 nonzeroBuffers=0 delivery=inconclusive\nsystem FAIL expired fixture\nlive probe finished\n",
+  "status": "BLOCKED"
+}

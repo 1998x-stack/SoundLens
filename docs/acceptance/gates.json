@@ -1,6 +1,6 @@
 {
   "G01": {"status":"BLOCKED","reason":"No full Xcode. SwiftPM native build of a probe covers only the storage dependency."},
-  "G02": {"status":"BLOCKED","reason":"System tap has not delivered a nonzero buffer. No core application yet."},
+  "G02": {"status":"BLOCKED","reason":"Selected-process tap delivered signal. Global probe inconclusive. Integrated capture workflow pending P0."},
   "G03": {"status":"NOT RUN","reason":"Requires disconnected capture through workspace export."},
   "G04": {"status":"NOT RUN","reason":"Requires a frozen authorized held-out corpus and the native pipeline."},
   "G05": {"status":"NOT RUN","reason":"No enabled provider, authorized evaluation or labeled fidelity results."},

@@ -158,7 +158,7 @@ private func playFixture() async throws {
     try await Task.sleep(for: .seconds(7))
 }
 
-private func isolatedTap() async throws {
+private func toneTap(global: Bool) async throws {
     let child = Process()
     let pipe = Pipe()
     child.executableURL = Bundle.main.executableURL
@@ -168,6 +168,12 @@ private func isolatedTap() async throws {
     defer { if child.isRunning { child.terminate() }; child.waitUntilExit() }
     guard pipe.fileHandleForReading.availableData == Data("ready\n".utf8) else {
         print("system FAIL fixture not rendering")
+        return
+    }
+    if global {
+        print("fixture rendering, explicitly selected global tap")
+        await probeSystem(withCount: false)
+        if !child.isRunning { print("system FAIL expired fixture") }
         return
     }
     print("fixture rendering, scoping tap to output child only")
@@ -195,11 +201,12 @@ enum Live {
             return
         }
         guard arguments == ["--live-counts"] || arguments == ["--system-count"]
-                || arguments == ["--isolated-tone"] else { return }
+                || arguments == ["--isolated-tone"] || arguments == ["--global-tone"] else { return }
         alarm(120)
         _ = NSApplication.shared
-        if arguments == ["--isolated-tone"] {
-            do { try await isolatedTap() } catch { print("system FAIL fixture launch") }
+        if arguments == ["--isolated-tone"] || arguments == ["--global-tone"] {
+            do { try await toneTap(global: arguments == ["--global-tone"]) }
+            catch { print("system FAIL fixture launch") }
         } else if arguments == ["--live-counts"] {
             print("SoundLens SDK probe: mic then system, 2s each, counts only")
             await probeMic()
