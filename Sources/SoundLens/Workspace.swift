@@ -11,6 +11,7 @@ struct Workspace: View {
     @State private var intelligence = false
     @State private var filter = "All"
     @State private var follow = true
+    @State private var speakerLabels = false
     var idle: Bool { model.live.phase == .idle && !model.working }
     var body: some View {
         NavigationSplitView {
@@ -37,9 +38,14 @@ struct Workspace: View {
             }
         } content: {
             VStack(spacing: 0) {
-                Picker("Filter", selection: $filter) {
-                    ForEach(["All","Thoughts","Knowledge","Marks"], id: \.self) { Text($0) }
-                }.pickerStyle(.segmented).labelsHidden().padding()
+                HStack {
+                    Picker("Filter", selection: $filter) {
+                        ForEach(["All","Thoughts","Knowledge","Marks"], id: \.self) { Text($0) }
+                    }.pickerStyle(.segmented).labelsHidden()
+                    Toggle("Speaker labels", systemImage: "person.wave.2", isOn: $speakerLabels)
+                        .toggleStyle(.button).labelStyle(.iconOnly)
+                        .help("Show speaker information separately from the audio source. Speech recognition does not identify people.")
+                }.padding()
                 Divider()
                 timeline
                 if !model.message.isEmpty { Text(model.message).font(.callout).padding(8) }
@@ -115,15 +121,27 @@ struct Workspace: View {
         }
     }
 
+    private func sourceLabel(_ entry: Entry) -> String {
+        switch entry.kind {
+        case "external": "External audio"
+        case "mic": "Microphone"
+        case "thought" where entry.source != nil: "Microphone thought"
+        default: entry.kind.capitalized
+        }
+    }
+
     var timeline: some View {
         ScrollViewReader { reader in
             List(entries, selection: $model.selectedEntry) { item in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text(clockText(item.start)).monospacedDigit()
-                        Text(item.kind.capitalized).fontWeight(.semibold)
+                        Text(sourceLabel(item)).fontWeight(.semibold)
                         if item.model != nil { Image(systemName: "sparkles") }
                     }.font(.caption).foregroundStyle(.secondary)
+                    if speakerLabels && ["external","mic","thought"].contains(item.kind) {
+                        Text("Speaker unknown").font(.caption).foregroundStyle(.secondary)
+                    }
                     Text(item.text).lineLimit(5)
                 }.padding(.vertical, 6).tag(item)
             }

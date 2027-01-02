@@ -1,0 +1,25 @@
+{
+  "taskID": "P7-LABELS",
+  "parent": "223300bd7e266e2d3b2bfa70d014434d9b97c67f",
+  "testedTree": "bda3bd1297246c522cc08c7c728e2b057a33d9a9",
+  "runs": [
+    {
+      "command": "env SL_SPEAKER_LABELS=1 swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter speakerOverlay",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/9] Write sources\n[2/9] Write swift-version--58304C5D6DBC2206.txt\n[4/9] Emitting module SoundLens\n[5/9] Compiling SoundLens Workspace.swift\n[6/10] Compiling SoundLens SoundLens.swift\n[6/11] Write Objects.LinkFileList\n[7/11] Linking SoundLens\n[8/11] Applying SoundLens\n[10/14] Compiling IntelligenceTests ViewTests.swift\n[11/14] Compiling IntelligenceTests SpeakerTests.swift\n[12/14] Emitting module IntelligenceTests\n[12/14] Write Objects.LinkFileList\n[13/14] Linking SoundLensPackageTests\nBuild complete! (8.84s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Test speakerOverlay() started.\n{\"details\":{\"sourceLabels\":[\"External audio\",\"Microphone thought\"],\"speakerLabels\":[\"Speaker unknown\",\"Speaker unknown\"],\"thoughtsAfterDeletion\":1,\"togglePresses\":2},\"observed\":{\"inventedIdentities\":0,\"sourceLabelsDistinct\":true,\"thoughtIndependent\":true},\"test\":\"T-U03-3\"}\n✔ Test speakerOverlay() passed after 2.867 seconds.\n✔ Test run with 1 test in 0 suites passed after 2.868 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/views.py",
+      "output": "{\"test\": \"T-U03-2\", \"observed\": {\"raw\": \"15 mg\", \"provenanceVisible\": true, \"rawMutations\": 0}, \"details\": {\"processes\": 2}}\nBoth application UI fixtures selected two segments and one thought. Provider disabled.\n{\"test\": \"T-U06-1\", \"observed\": {\"correctDetails\": 3, \"remoteCalls\": 0}, \"details\": {\"providerEnabled\": false, \"scope\": \"offscreen SwiftUI details; Foundation URL observer\"}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-U03-3",
+    "R-S03-2"
+  ],
+  "tests": [
+    "T-U03-3",
+    "T-S03-2"
+  ]
+}
