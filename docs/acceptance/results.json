@@ -581,10 +581,10 @@
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c"
     },
     "runner": {
-      "Tests/AudioTests/MeasuredTests.swift": "21cc83113a81a8f5a54136192877bffc14198c9b2e45a60f2991b2fa1718a99c"
+      "Tests/AudioTests/MeasuredTests.swift": "6b9a0b656ddea0b2a4a46f37f944cb5b11c9325452774c97932552d116334db2"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A02-1.json": "035e54e834c78a2a54ff467d346402109e5d5dd8031a7d2d8c2a560da4953aef"
+      "docs/acceptance/reports/T-A02-1.json": "2ea20e4f20c761d549ebe30335eaafc5b0725e430239ec58f26062470e00c7aa"
     }
   },
   "T-E03-2": {
@@ -594,10 +594,10 @@
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c"
     },
     "runner": {
-      "Tests/AudioTests/MeasuredTests.swift": "21cc83113a81a8f5a54136192877bffc14198c9b2e45a60f2991b2fa1718a99c"
+      "Tests/AudioTests/MeasuredTests.swift": "6b9a0b656ddea0b2a4a46f37f944cb5b11c9325452774c97932552d116334db2"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E03-2.json": "be0a9bde4ae5a3cf05fe9e70b6fe30f8487637c8667e8fb66095d64ec179b779"
+      "docs/acceptance/reports/T-E03-2.json": "197643b5e47ac280542fe85f823d407cd7b9fdc86f706458375049efbeffc8ca"
     }
   },
   "T-A03-3": {
