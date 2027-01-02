@@ -1,0 +1,24 @@
+{
+  "taskID": "P6-START",
+  "parent": "85d07c5ad040df42cc380f8fda4eceeae84d0cd0",
+  "testedTree": "61d2762f42c5c608308795dd902ee55144b8cf46",
+  "runs": [
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter SessionTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/7] Write sources\n[1/7] Write swift-version--58304C5D6DBC2206.txt\n[3/5] Compiling CoreTests SessionTests.swift\n[4/5] Emitting module CoreTests\n[4/6] Write Objects.LinkFileList\n[5/6] Linking SoundLensPackageTests\nBuild complete! (2.99s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Test retainedReplay() started.\n◇ Suite SessionTests started.\n◇ Test randomizedRepeatedKeys() started.\n◇ Test expiryAndRecovery() started.\n◇ Test stopDuringStart() started.\n◇ Test finalAndPartial() started.\n✔ Test randomizedRepeatedKeys() passed after 0.018 seconds.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n✔ Test finalAndPartial() passed after 0.054 seconds.\n✔ Test expiryAndRecovery() passed after 0.059 seconds.\n✔ Test stopDuringStart() passed after 2.471 seconds.\n✔ Suite SessionTests passed after 2.471 seconds.\n✔ Test retainedReplay() passed after 3.132 seconds.\n✔ Test run with 5 tests in 1 suite passed after 3.133 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-U03-1",
+    "R-A04-1",
+    "R-A04-2",
+    "R-E01-2"
+  ],
+  "tests": [
+    "T-U03-1",
+    "T-A04-1",
+    "T-A04-2",
+    "T-E01-2"
+  ]
+}

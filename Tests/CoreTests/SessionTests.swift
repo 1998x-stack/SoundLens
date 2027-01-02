@@ -61,8 +61,19 @@ struct SessionTests {
         let store = try Library(root: root)
         let audio = try AudioFiles(root: root)
         let controller = SessionController(library: store, folder: audio.url)
+        await controller.start(.file(root.appendingPathComponent("missing")), locale: "en-US", retain: false)
+        #expect(try store.sessions().isEmpty)
+        #expect(await controller.snapshot.phase == .idle)
+        #expect(await !controller.snapshot.notice.isEmpty)
+        let file = root.appendingPathComponent("speech.aiff")
+        let synth = Process()
+        synth.executableURL = URL(filePath: "/usr/bin/say")
+        synth.arguments = ["-v", "Samantha", "-o", file.path, "Start and stop test."]
+        try synth.run()
+        synth.waitUntilExit()
+        try #require(synth.terminationStatus == 0)
         for _ in 0..<8 {
-            let task = Task { await controller.start(.file(root.appendingPathComponent("missing")), locale: "en-US", retain: false) }
+            let task = Task { await controller.start(.file(file), locale: "en-US", retain: false) }
             for await state in controller.updates where state.phase == .preparing { break }
             await controller.stop()
             await task.value
