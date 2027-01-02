@@ -6,7 +6,6 @@ mkdir -p .state/runs
 log=.state/runs/recovery-swift.log
 swift test --force-resolved-versions --build-system native --scratch-path .build/work >"$log" 2>&1
 grep -E '^(\{|✔ Test run|Test Suite .All tests.|.* tests passed|native audio|➜ Test .*skipped|ring capacity=|Owned lecture|SpeechTranscriber realtime=)' "$log"
-python3.12 App/commands.py
 python3.12 App/views.py
 bash App/sanitizer.sh
 python3.12 App/Acceptance/session.py

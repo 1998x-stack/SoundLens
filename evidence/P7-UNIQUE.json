@@ -1,0 +1,27 @@
+{
+  "taskID": "P7-UNIQUE",
+  "parent": "d44775672936c9464f702154cf543cbb509ecf13",
+  "testedTree": "a2cab105e00d1026a313a1acd0037130210bbec8",
+  "runs": [
+    {
+      "command": "bash -n App/regression.sh",
+      "output": "",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/commands.py",
+      "output": "{\"observed\": {\"newSegments\": 2, \"repeatedCommands\": 0}, \"test\": \"T-U04-2\"}\n{\"observed\": {\"activeLeases\": 0, \"finalizations\": 1, \"postStopFrames\": 0}, \"test\": \"T-A04-1\"}\n{\"observed\": {\"acceptedGenerations\": [8], \"stateRollbacks\": 0}, \"test\": \"T-A04-2\"}\nFile sources, application-level key events and authorization continuation. No physical key or permission changes.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A04-1",
+    "R-A04-2",
+    "R-U04-2"
+  ],
+  "tests": [
+    "T-A04-1",
+    "T-A04-2",
+    "T-U04-2"
+  ]
+}
