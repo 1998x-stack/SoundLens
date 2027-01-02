@@ -1,0 +1,22 @@
+{
+  "taskID": "P6-TIMING",
+  "parent": "caf850b3a828a5e06018e18aacac8786f03f473a",
+  "testedTree": "02185d83c4ff8e546006e0d52e24dac890de500e",
+  "runs": [
+    {
+      "command": "bash Benchmarks/trace.sh",
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036g\n27.3\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.706083834 idleCPUSecondsOver2s=0.04613299999999998 processCPUSeconds=0.910337 peakRSSBytes=89227264 thermal=0\nTIMING {\"counters\":{\"droppedBuffers\":0,\"frames\":56080,\"queueDepth\":0,\"queueHighWater\":0,\"retries\":0},\"cpu\":0.36162399999999995,\"energyNJ\":654775577,\"gaps\":0,\"peakBytes\":89227264,\"poll\":2.7060838340000002,\"thermal\":0,\"timestamps\":{\"acquired\":0.77862445800000002,\"acquiring\":0.71307166600000005,\"analyzerInit\":0.36151345800000001,\"assets\":0.34785787499999998,\"buffer\":0.78106970799999997,\"converted\":0.79984766600000001,\"converting\":0.799581875,\"drawn\":2.7060814579999999,\"epoch\":0.090487665999999994,\"final\":4.4553082079999999,\"finished\":4.4662685,\"format\":0.36142466600000001,\"input\":0.79989695800000005,\"intent\":0,\"main\":2.6973335000000001,\"panelVisible\":2.7060995409999999,\"partial\":2.6970898750000001,\"persisted\":4.4644312910000004,\"prepared\":0.71302383300000005,\"projected\":2.6972061250000001,\"session\":0.0040255000000000004,\"started\":0.71307141600000001},\"wordsSHA256\":\"8437505e8ba7a00c7a7e82c947c370a8d1e953284e85f20e12b2d4eb89204d6a\"}\nUI library, hidden panel, repeated N, bookmark, search, cleanup OK. segments=2 sources=1 units=1\npartialSeconds=2.102368084 idleCPUSecondsOver2s=0.03867900000000013 processCPUSeconds=0.6625079999999999 peakRSSBytes=89227264 thermal=0\nTIMING {\"counters\":{\"droppedBuffers\":0,\"frames\":56080,\"queueDepth\":0,\"queueHighWater\":0,\"retries\":0},\"cpu\":0.64047799999999988,\"energyNJ\":1124289629,\"gaps\":0,\"peakBytes\":89227264,\"poll\":2.1023680840000001,\"thermal\":0,\"timestamps\":{\"acquired\":0.13642075000000001,\"acquiring\":0.13540566600000001,\"analyzerInit\":0.035208791000000003,\"assets\":0.024905832999999999,\"buffer\":0.13658579100000001,\"converted\":0.136878583,\"converting\":0.13685845799999999,\"drawn\":2.1024010409999998,\"epoch\":0.0100115,\"final\":3.7219989999999998,\"finished\":3.728686583,\"format\":0.035201499999999997,\"input\":0.136883333,\"intent\":0,\"main\":2.0687223330000002,\"panelVisible\":2.1024020409999999,\"partial\":2.0649411249999998,\"persisted\":3.72778725,\"prepared\":0.13539895800000001,\"projected\":2.0678191250000002,\"session\":0.0016317910000000001,\"started\":0.13540550000000001},\"wordsSHA256\":\"8437505e8ba7a00c7a7e82c947c370a8d1e953284e85f20e12b2d4eb89204d6a\"}\nUnoccluded partial observed: False\nUnoccluded partial observed: False\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S02-1",
+    "R-E03-3",
+    "R-P06-2"
+  ],
+  "tests": [
+    "T-S02-1",
+    "T-E03-3",
+    "T-P06-2"
+  ]
+}

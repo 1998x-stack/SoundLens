@@ -21,6 +21,8 @@ public actor AudioEpoch {
     private let locale: String
     private let folder: URL
     private let realtime: Bool
+    private let trace: LatencyTrace?
+    private static let inputCapacity = 128
     private let events: EventDelivery
     private let device = CaptureDevice()
     private let closing = StopSignal()
@@ -39,7 +41,8 @@ public actor AudioEpoch {
     private var completion: Task<Int64, Error>?
 
     public init(source: Source, locale: String, folder: URL, realtime: Bool = true,
-                sink: @escaping @Sendable (Event) async throws -> Void) {
+                trace: LatencyTrace? = nil, sink: @escaping @Sendable (Event) async throws -> Void) {
+        self.trace = trace
         self.source = source
         self.locale = locale
         self.folder = folder
@@ -89,24 +92,31 @@ public actor AudioEpoch {
         try checkStart()
         guard !started else { throw AudioFault.interrupted }
         started = true
+        trace?.mark(.epoch)
         try ChunkWriter.prepare(folder)
         if case .microphone = source {
             guard await Self.requestMicrophone() else { throw AudioFault.microphone }
         }
         try checkStart()
         let module = try await Self.transcriber(locale, installed: true)
+        trace?.mark(.assets)
         guard let output = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module])
         else { throw AudioFault.format }
         try checkStart()
+        trace?.mark(.format)
         let analyzer = SpeechAnalyzer(modules: [module])
-        let (inputs, feed) = AsyncStream<AnalyzerInput>.makeStream(bufferingPolicy: .bufferingOldest(128))
+        trace?.mark(.analyzerInit)
+        let (inputs, feed) = AsyncStream<AnalyzerInput>.makeStream(bufferingPolicy: .bufferingOldest(Self.inputCapacity))
         do {
             try await analyzer.prepareToAnalyze(in: output)
+            trace?.mark(.prepared)
             try checkStart()
             try await analyzer.start(inputSequence: inputs)
+            trace?.mark(.started)
             try checkStart()
             let ring: CaptureRing?
             let file: AVAudioFile?
+            trace?.mark(.acquiring)
             switch source {
             case .microphone:
                 file = nil
@@ -129,6 +139,7 @@ public actor AudioEpoch {
                 file = stream
             }
             try checkStart()
+            trace?.mark(.acquired)
             guard let format = ring?.format ?? file?.processingFormat,
                   (8000...192000).contains(format.sampleRate), (1...8).contains(format.channelCount)
             else { throw AudioFault.format }
@@ -213,6 +224,9 @@ public actor AudioEpoch {
                 let start = Int64((result.range.start.seconds * 1e9).rounded())
                 let end = Int64((result.range.end.seconds * 1e9).rounded())
                 let text = String(result.text.characters)
+                if let trace, end > start, text.rangeOfCharacter(from: .alphanumerics) != nil {
+                    trace.mark(result.isFinal ? .final : .partial)
+                }
                 if result.isFinal {
                     if !text.isEmpty { try await events.send(.final(startNS: start, endNS: end, text: text)) }
                 } else {
@@ -229,7 +243,10 @@ public actor AudioEpoch {
             let deadline = ContinuousClock.now + .seconds(5)
             retry: while true {
                 switch feed.yield(input) {
-                case .enqueued: break retry
+                case .enqueued(let remaining):
+                    trace?.mark(.input)
+                    trace?.enqueued(depth: Self.inputCapacity - remaining)
+                    break retry
                 case .dropped: break
                 case .terminated: throw AudioFault.recognition
                 @unknown default: throw AudioFault.recognition
@@ -237,6 +254,7 @@ public actor AudioEpoch {
                 // bufferingOldest drops the new value, so file import can retry
                 // the same input. Never back up a hardware writer behind ASR.
                 guard isFile && .now < deadline else { throw AudioFault.backlog }
+                trace?.retried()
                 try await Task.sleep(for: .milliseconds(10))
             }
         }
@@ -246,7 +264,11 @@ public actor AudioEpoch {
                       converter: StreamingConverter, chunks: ChunkWriter,
                       levels: AsyncStream<Float>.Continuation,
                       feed: AsyncStream<AnalyzerInput>.Continuation) async {
-        defer { feed.finish(); levels.finish() }
+        defer {
+            if let ring { trace?.lost(buffers: ring.dropped) }
+            feed.finish()
+            levels.finish()
+        }
         let start = ContinuousClock.now
         var lastData = start
         var lastCheck = start
@@ -283,7 +305,9 @@ public actor AudioEpoch {
                     buffer = next
                 } else { throw AudioFault.device }
 
+                trace?.mark(.buffer)
                 try chunks.write(buffer)
+                trace?.wrote(frames: Int64(buffer.frameLength))
                 if file != nil { filePosition += Int64(buffer.frameLength) }
                 duration = Int64((Double(chunks.written) / format.sampleRate * 1e9).rounded())
                 if (!heardSignal || duration - lastMeter >= 50_000_000), let planes = buffer.floatChannelData {
@@ -300,7 +324,12 @@ public actor AudioEpoch {
                     }
                 }
                 if converterHealthy {
-                    do { try await send(converter.convert(buffer), to: feed, isFile: file != nil) }
+                    do {
+                        trace?.mark(.converting)
+                        let inputs = try converter.convert(buffer)
+                        if !inputs.isEmpty { trace?.mark(.converted) }
+                        try await send(inputs, to: feed, isFile: file != nil)
+                    }
                     catch {
                         // Seal already accepted input even if speech is backed up.
                         converterHealthy = false

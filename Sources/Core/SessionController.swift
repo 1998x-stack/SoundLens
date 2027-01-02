@@ -8,6 +8,7 @@ public struct LiveState: Sendable {
         case idle = "Ready", preparing = "Preparing", recording = "Recording"
         case switching = "Switching", paused = "Paused", stopping = "Finalizing"
     }
+    public fileprivate(set) var trace: LatencyTrace?
     public var phase = Phase.idle
     public var session: String?
     public var source = ""
@@ -104,7 +105,8 @@ public actor SessionController {
     private func change() { view.revision &+= 1; publish() }
     private func report(_ message: String) { view.notice = message; publish() }
 
-    public func start(_ input: AudioEpoch.Source, locale: String, retain: Bool, realtime: Bool = true, playLecture: URL? = nil) async {
+    public func start(_ input: AudioEpoch.Source, locale: String, retain: Bool, realtime: Bool = true,
+                      playLecture: URL? = nil, trace: LatencyTrace? = nil) async {
         guard view.phase == .idle, !busy else { return }
         busy = true
         stopping = false
@@ -120,6 +122,8 @@ public actor SessionController {
         self.retain = retain
         let previous = view.revision
         view = LiveState()
+        trace?.mark(.session)
+        view.trace = trace
         view.revision = previous
         view.phase = .preparing
         publish()
@@ -185,7 +189,7 @@ public actor SessionController {
         view.thought = thought
         sourceID = id
         let active = AudioEpoch(source: mode, locale: locale, folder: folder.appendingPathComponent(id),
-                                realtime: realtime) { [weak self] event in
+                                realtime: realtime, trace: view.trace) { [weak self] event in
             try await self?.receive(event, id: id)
         }
         epoch = active
@@ -235,10 +239,16 @@ public actor SessionController {
         case let .partial(start, end, text):
             captions.apply(text, start: start, end: end, final: false)
             view.partial = captions.text
+            if let trace = view.trace, view.partial.rangeOfCharacter(from: .alphanumerics) != nil {
+                trace.mark(.projected)
+            }
         case let .final(start, end, text):
             guard start >= 0, end > start, !text.isEmpty else { return }
             _ = try library.append(session: session, source: id, event: "\(start)-\(end)",
                                    start: offset+start, end: offset+end, text: text)
+            if let trace = view.trace, text.rangeOfCharacter(from: .alphanumerics) != nil {
+                trace.mark(.persisted)
+            }
             spanEnd = max(spanEnd, offset+end)
             captions.apply(text, start: start, end: end, final: true)
             view.partial = captions.text
@@ -317,6 +327,7 @@ public actor SessionController {
             lecture.stop()
             token = nil
             armed = false
+            view.trace?.mark(.finished)
             view.phase = .idle
             stopping = false
             eof = false

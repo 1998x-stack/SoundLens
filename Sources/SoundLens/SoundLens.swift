@@ -58,6 +58,13 @@ import UniformTypeIdentifiers
                 Task {
                     do {
                         try await exercise(model, root: root, fixture: fixture)
+                        if CommandLine.arguments.contains("--repeat-exercise") {
+                            model.window?.orderOut(nil)
+                            model.query = ""
+                            model.expanded = false
+                            model.show()
+                            try await exercise(model, root: root, fixture: fixture)
+                        }
                         try files.removeItem(at: root)
                         exit(0)
                     } catch {
@@ -187,6 +194,9 @@ import UniformTypeIdentifiers
                 let changed = live.revision != state.revision
                 if live.session != state.session, let id = state.session { selection = id }
                 live = state
+                if let trace = state.trace, state.partial.rangeOfCharacter(from: .alphanumerics) != nil {
+                    trace.mark(.main)
+                }
                 if changed {
                     ai.changed(state.session)
                     if state.phase == .idle && !working {
@@ -279,14 +289,14 @@ import UniformTypeIdentifiers
         }
     }
 
-    func start(_ file: URL? = nil) {
+    func start(_ file: URL? = nil, trace: LatencyTrace? = nil) {
         guard !working, live.phase == .idle else { return }
         guard resources.state != .critical else { message = "Critical system pressure. Try again later."; return }
         message = ""
         player?.pause()
         let input: AudioEpoch.Source = file.map { .file($0) } ?? (source == "Microphone" ? .microphone : .system)
         show()
-        Task { await control.start(input, locale: locale, retain: retain) }
+        Task { await control.start(input, locale: locale, retain: retain, trace: trace) }
     }
 
     func pause() { Task { await control.pauseOrResume() } }

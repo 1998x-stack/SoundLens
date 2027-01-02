@@ -1,5 +1,17 @@
 import SwiftUI
 import Core
+import Audio
+
+// Opt-in file probe only. Mark the first drawn text in a visible window,
+// independently of the main-actor state update or exercise polling interval.
+private struct PartialRenderer: TextRenderer {
+    let visible: @MainActor @Sendable () -> Void
+
+    func draw(layout: Text.Layout, in context: inout GraphicsContext) {
+        for line in layout { context.draw(line) }
+        if !layout.isEmpty { Task { @MainActor in visible() } }
+    }
+}
 
 func clockText(_ ns: Int64) -> String {
     let seconds = ns / 1_000_000_000
@@ -74,10 +86,22 @@ struct Recorder: View {
                     Button("Stop", systemImage: "stop.fill") { model.confirmStop() }.disabled(state.phase == .stopping).tint(.red)
                 }.labelStyle(.iconOnly).buttonStyle(.borderless)
             }
-            Text(!state.notice.isEmpty ? state.notice : !model.message.isEmpty ? model.message :
+            let caption = Text(!state.notice.isEmpty ? state.notice : !model.message.isEmpty ? model.message :
                     idle ? (model.retain ? "Keep audio and text · Record only with permission" : "Text only · Record only with permission") :
                     state.partial.isEmpty ? state.recent.last ?? "Listening for speech…" : state.partial)
                 .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            if let trace = state.trace, !idle, state.notice.isEmpty, model.message.isEmpty,
+               state.partial.rangeOfCharacter(from: .alphanumerics) != nil {
+                caption.textRenderer(PartialRenderer { [weak model] in
+                    trace.mark(.drawn)
+                    guard let model, model.live.trace === trace,
+                          model.panel?.isVisible == true else { return }
+                    trace.mark(.panelVisible)
+                    guard model.panel?.occlusionState.contains(.visible) == true
+                    else { return }
+                    trace.mark(.visible)
+                })
+            } else { caption }
             if model.expanded {
                 Divider()
                 ScrollView {
