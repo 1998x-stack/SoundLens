@@ -101,7 +101,7 @@
   },
   "G11": {
     "status": "FAIL",
-    "reason": "68 scoped passes, 24 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
+    "reason": "69 scoped passes, 23 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8",
@@ -110,7 +110,8 @@
       "evidence/P7-RECEIPTS.json": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415",
       "evidence/P7-LECTURE.json": "1e9ae3e45aeb13bcc6132a2ac845fee2abb8db64383bd706a0cfc95889080b93",
       "evidence/P6-CUES.json": "324dc00aa3da2bd1ceee5373b8061be57132b0c4a4e4c469c10d77553b2c1c8e",
-      "evidence/P7-CUE-RECHECK.json": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437"
+      "evidence/P7-CUE-RECHECK.json": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437",
+      "evidence/P7-ROLES.json": "2f3ca1f379e772b7981924ef127dd8f9b6d220ac14fe71768f8b86c2465f2b2f"
     }
   },
   "G12": {

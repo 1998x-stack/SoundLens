@@ -1163,5 +1163,21 @@
     "evidence": {
       "docs/acceptance/reports/T-S03-1.json": "1d41100c6253376d83febc991abb1d95e4d3bb032011d5bd70bb916e8709d3b4"
     }
+  },
+  "T-P02-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "App/scenarios.py": "cf1d4a804a2dd819f1874b6133456c43d4595f7e4fcad91d574995319019bdc4",
+      "Tests/IntelligenceTests/ScenarioTests.swift": "8917464e96a2bc14e45716fa60c06cceb26318b0d36722dac576a4c01cb1fb09"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-P02-2.json": "f664ab79393f874dda714dca1633e92ec6d8a6c92c3eeac7eabbd09d6137fb23"
+    }
   }
 }

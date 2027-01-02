@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-P02-2",
+  "caseSHA256": "1d9254d6a176498f50cd65f3d043834467f962d27480946587e52af728207e7b",
+  "environment": "macOS 27.4 arm64 Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "Three original scripted clips generated locally with synthetic voices, including a two-voice meeting, a lecture MOV containing a diagram and a keynote. Actual file acquisition, ASR, session persistence and search. No human-corpus, device or live-meeting claim.",
+  "command": "python3.12 App/scenarios.py",
+  "artifact": "evidence/P7-ROLES.json",
+  "artifactSHA256": "2f3ca1f379e772b7981924ef127dd8f9b6d220ac14fe71768f8b86c2465f2b2f",
+  "commit": "894ee6203936e651b016159f57ba460b19a4b1c2",
+  "testedTree": "63371cad2f4cdbdc0bc1b8e68159aa149eb0d659",
+  "observed": {
+    "completedSessions": 3,
+    "engineImplementations": 1
+  }
+}
