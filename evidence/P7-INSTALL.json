@@ -1,0 +1,24 @@
+{
+  "taskID": "P7-INSTALL",
+  "parent": "1d7b0505762b8f524d1e2fc795cefd97c6cadd79",
+  "testedTree": "acd061e95258496f46ff349031e86c36ff9238a2",
+  "runs": [
+    {
+      "command": "bash App/installed.sh",
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036g\nXcode 27.3\nBuild version 27C47\nswift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n27.3\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\n{\"configuration\": \"debug\", \"hashes\": {\"Info.plist\": \"70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462\", \"MacOS/SoundLens\": \"5823f3b97e704937ce9f970e22afe101c28c9aca0332dd8c9e313240998f3baf\", \"Resources/GRDB-LICENSE.txt\": \"9853f9dce81365fcc1d9b46004633354450164b8d17904e92e80c444545f7e87\", \"Resources/GRDB_GRDB.bundle/Info.plist\": \"80a1c5d437d69170a04c679917173d19fe011976a81ee9577192bd5781232ad6\", \"Resources/GRDB_GRDB.bundle/PrivacyInfo.xcprivacy\": \"17784da62e51f74c5859df32fe402e01e25cdf6f797a4add06e2a3ce15c911f4\", \"_CodeSignature/CodeResources\": \"99637954c1d6347564a0e72607de42c475724c450ff1bb38111b509b41f1f8dd\"}, \"signature\": \"ad hoc\", \"entitlements\": [], \"installedIdentical\": true, \"smoke\": true, \"tamperRejected\": true, \"bytes\": 11492144}\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\npartialSeconds=2.749671167 idleCPUSecondsOver2s=0.033469 processCPUSeconds=0.786345 peakRSSBytes=122617856 thermal=0\npartialSeconds=2.032926667 idleCPUSecondsOver2s=0.03859499999999999 processCPUSeconds=0.584488 peakRSSBytes=123207680 thermal=0\npartialSeconds=1.998769459 idleCPUSecondsOver2s=0.035963999999999996 processCPUSeconds=0.603679 peakRSSBytes=122765312 thermal=0\n{\"configuration\": \"release\", \"hashes\": {\"Info.plist\": \"70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462\", \"MacOS/SoundLens\": \"a5986a32fa3c550a5c129391db238b864b085f94dd11c8ca13f8078bf520fe07\", \"Resources/GRDB-LICENSE.txt\": \"9853f9dce81365fcc1d9b46004633354450164b8d17904e92e80c444545f7e87\", \"Resources/GRDB_GRDB.bundle/Info.plist\": \"80a1c5d437d69170a04c679917173d19fe011976a81ee9577192bd5781232ad6\", \"Resources/GRDB_GRDB.bundle/PrivacyInfo.xcprivacy\": \"17784da62e51f74c5859df32fe402e01e25cdf6f797a4add06e2a3ce15c911f4\", \"_CodeSignature/CodeResources\": \"99637954c1d6347564a0e72607de42c475724c450ff1bb38111b509b41f1f8dd\"}, \"signature\": \"ad hoc\", \"entitlements\": [], \"installedIdentical\": true, \"smoke\": true, \"tamperRejected\": true, \"bytes\": 7834080}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E01-1",
+    "R-E01-3",
+    "R-E04-1",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E01-1",
+    "T-E01-3",
+    "T-E04-1",
+    "T-E04-3"
+  ]
+}
