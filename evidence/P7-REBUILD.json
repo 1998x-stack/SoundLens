@@ -1,0 +1,22 @@
+{
+  "taskID": "P7-REBUILD",
+  "parent": "89f4c547f6403a575f4b88c31300d1fbdd8f550a",
+  "testedTree": "8c41d1a2d2faa6d20e7be9dc280a15ac4f5bd217",
+  "runs": [
+    {
+      "command": "bash App/package-check.sh",
+      "output": "ProductName:\t\tmacOS\nProductVersion:\t\t27.4\nBuildVersion:\t\t26D5036g\nXcode 27.3\nBuild version 27C47\nswift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\nTarget: arm64-apple-macosx27.4.0\n27.3\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\n{\"configuration\": \"debug\", \"hashes\": {\"Info.plist\": \"70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462\", \"MacOS/SoundLens\": \"1b06ec1378a8f0c9934fc59f5df08999a30bb8c9d7938f9a14d5180735c94ef4\", \"Resources/GRDB-LICENSE.txt\": \"9853f9dce81365fcc1d9b46004633354450164b8d17904e92e80c444545f7e87\", \"Resources/GRDB_GRDB.bundle/Info.plist\": \"80a1c5d437d69170a04c679917173d19fe011976a81ee9577192bd5781232ad6\", \"Resources/GRDB_GRDB.bundle/PrivacyInfo.xcprivacy\": \"17784da62e51f74c5859df32fe402e01e25cdf6f797a4add06e2a3ce15c911f4\", \"_CodeSignature/CodeResources\": \"99637954c1d6347564a0e72607de42c475724c450ff1bb38111b509b41f1f8dd\"}, \"signature\": \"ad hoc\", \"entitlements\": [], \"installedIdentical\": true, \"smoke\": true, \"tamperRejected\": true, \"bytes\": 11524272}\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\npartialSeconds=2.172862167 idleCPUSecondsOver2s=0.03472 processCPUSeconds=0.888398 peakRSSBytes=123125760 thermal=0\npartialSeconds=2.040108667 idleCPUSecondsOver2s=0.042876 processCPUSeconds=0.767679 peakRSSBytes=122896384 thermal=0\npartialSeconds=2.008175791 idleCPUSecondsOver2s=0.033919000000000005 processCPUSeconds=0.846264 peakRSSBytes=122732544 thermal=0\n{\"configuration\": \"release\", \"hashes\": {\"Info.plist\": \"70001f9a552681ecb76370996f66da0899afe574e6ec751e010f78a3339ae462\", \"MacOS/SoundLens\": \"6e8e60315c151808d2caaa39f58e93867515a005bf364bae9d537cbf529ff2c4\", \"Resources/GRDB-LICENSE.txt\": \"9853f9dce81365fcc1d9b46004633354450164b8d17904e92e80c444545f7e87\", \"Resources/GRDB_GRDB.bundle/Info.plist\": \"80a1c5d437d69170a04c679917173d19fe011976a81ee9577192bd5781232ad6\", \"Resources/GRDB_GRDB.bundle/PrivacyInfo.xcprivacy\": \"17784da62e51f74c5859df32fe402e01e25cdf6f797a4add06e2a3ce15c911f4\", \"_CodeSignature/CodeResources\": \"99637954c1d6347564a0e72607de42c475724c450ff1bb38111b509b41f1f8dd\"}, \"signature\": \"ad hoc\", \"entitlements\": [], \"installedIdentical\": true, \"smoke\": true, \"tamperRejected\": true, \"bytes\": 7846720}\n platform MACOS\n    minos 26.0\n      sdk 27.3\nAd hoc development build at .build/SoundLens.app\n{\"bytes\": 7829264, \"sha256\": \"597c60900d50e32d052136876e15fd312aec51c48305f43aec12f793a978fd97\", \"directTemporaryLibraryLaunch\": true}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E01-1",
+    "R-E01-3",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E01-1",
+    "T-E01-3",
+    "T-E04-3"
+  ]
+}
