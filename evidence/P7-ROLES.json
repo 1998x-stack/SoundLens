@@ -1,0 +1,18 @@
+{
+  "taskID": "P7-ROLES",
+  "parent": "59c914625368077127d13860834e053a4a1b4c73",
+  "testedTree": "63371cad2f4cdbdc0bc1b8e68159aa149eb0d659",
+  "runs": [
+    {
+      "command": "python3.12 App/scenarios.py",
+      "output": "{\"role\": \"meeting\", \"turns\": 3, \"synthetic\": true, \"sha256\": \"e734b3c763d65018c640931d174fc4b8b15a975b367f8d71d4554e9b565a6159\"}\n{\"role\": \"lecture\", \"turns\": 2, \"synthetic\": true, \"sha256\": \"34443432e763608bd0a19eeb3819635a0284d671496b4c7b5c35c0665e5be295\"}\n{\"role\": \"keynote\", \"turns\": 2, \"synthetic\": true, \"sha256\": \"666e001d98144793dc0ad64bc73a8564a326b9e9e1bd2e2829cf5c08ab8a597e\"}\n{\"details\": {\"controller\": [\"Core.SessionController\"], \"synthetic\": true, \"templates\": false, \"trials\": [{\"durationNS\": 14836500000, \"file\": \"meeting.wav\", \"finals\": 7, \"frames\": 237384, \"keywordHits\": 2}, {\"durationNS\": 14420062500, \"file\": \"lecture.mov\", \"finals\": 3, \"frames\": 230721, \"keywordHits\": 2}, {\"durationNS\": 16329375000, \"file\": \"keynote.wav\", \"finals\": 4, \"frames\": 261270, \"keywordHits\": 2}]}, \"observed\": {\"completedSessions\": 3, \"engineImplementations\": 1}, \"test\": \"T-P02-2\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P02-2"
+  ],
+  "tests": [
+    "T-P02-2"
+  ]
+}
