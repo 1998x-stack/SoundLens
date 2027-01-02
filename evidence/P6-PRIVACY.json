@@ -1,0 +1,26 @@
+{
+  "taskID": "P6-PRIVACY",
+  "parent": "a829992f52b3873112c1a5ad046776e0d9cd3042",
+  "testedTree": "51cf8640cb1d44732dfa02a4dd9d1bec8991f38a",
+  "runs": [
+    {
+      "command": "python3.12 App/canary.py",
+      "output": "{\"details\": {\"authStatus\": 401, \"syntheticChecks\": 3}, \"observed\": {\"authRetries\": 0, \"canaryBytes\": 0, \"errorVisible\": true, \"syntheticOnly\": true}, \"test\": \"T-K01-3\"}\n{\"details\": {\"checkedBodies\": 4, \"exactSchema\": true, \"matchedAppleUnit\": true}, \"observed\": {\"audioBytes\": 0, \"authorizedTextSeen\": true, \"ungrantedThoughtBytes\": 0}, \"test\": \"T-D02-2\"}\n{\"details\": {\"exports\": 15, \"launches\": 4, \"removed\": true, \"scannedFiles\": 28}, \"observed\": {\"keychainRoundTrip\": true, \"leakedCopies\": 0, \"redirectCredentialBytes\": 0}, \"test\": \"T-D02-3\"}\n{\"details\": {\"restores\": 2, \"revokedBeforeDispatch\": true}, \"observed\": {\"credentialLeaks\": 0, \"resurrectedRows\": 0, \"unauthorizedBytes\": 0}, \"test\": \"T-P06-3\"}\n{\"details\": {\"diagnosticExports\": 2, \"trafficScope\": \"isolated loopback provider and redirect receiver\"}, \"observed\": {\"automaticUploads\": 0, \"canaryLeaks\": 0, \"localMetricsPresent\": true}, \"test\": \"T-E03-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-3",
+    "R-K01-3",
+    "R-D02-2",
+    "R-D02-3",
+    "R-E03-3"
+  ],
+  "tests": [
+    "T-P06-3",
+    "T-K01-3",
+    "T-D02-2",
+    "T-D02-3",
+    "T-E03-3"
+  ]
+}
