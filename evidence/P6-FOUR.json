@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-FOUR",
+  "parent": "154ccf7019bb8b3d74cd27fbaf315b87b46dbf19",
+  "testedTree": "7ff10b9f4bd079c8ecaebf259d9e722e5b304eac",
+  "runs": [
+    {
+      "command": "python3.12 tools/tier_report.py 4 --attempt 2 --job replay-k8g0m_qb",
+      "output": "{\"attempt\": 2, \"binary\": \"da5d5bc2e51f26d868e0c015a1e35117d63a587d195b33ccb1d96517d9000573\", \"environment\": {\"hardware\": \"Mac17,2\", \"os\": \"26D5036g\", \"python\": \"3.12.16\", \"sqlite\": \"3.55.0\"}, \"fixture\": \"9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23\", \"head\": \"1edc1004e9735248f411228508142a805a0a8bf1\", \"record\": {\"audioFolders\": 0, \"db\": {\"dbBytes\": 2646016, \"durationNS\": 14400000000000, \"gaps\": 0, \"indexed\": 2878, \"integrity\": \"sqlite+fk+fts5\", \"latestFinalNS\": 14398560000000, \"minutes\": 240, \"units\": 2878, \"walBytes\": 0}, \"exit\": 0, \"freeBytes\": 130913255424, \"heartbeatSHA256\": \"01a02bd8695482672f19d6b7cd17962d218d70fe51057b69e72a11fe660f6efc\", \"native\": {\"awakeNS\": 14402005746333, \"droppedBuffers\": 0, \"frames\": 230400000, \"idle\": 1, \"lowPower\": 0, \"maxFootprint\": 16810536, \"processEnergyNJ\": 43780294618, \"processWrites\": 2134544384, \"queueDepth\": 0, \"queueHighWater\": 22, \"retries\": 0, \"sessionNS\": 14402005738042, \"sourceNS\": 14400000000000, \"thermal\": 0}, \"observedSeals\": 1440, \"planSHA256\": \"999b40a11173ea07501049f4854831a18f34a94ed1eb2c4c50aa46a772ac299f\", \"sampledPeakRSS\": 16285696, \"sourceSHA256\": \"9ba627e6a589a86b41d91f943ff00108bc0c9386e0d12eec35d860c15a4d00f7\", \"summary\": {\"maxima\": {\"sharedSpeechRSSBytes\": 125960192, \"thermal\": 0, \"walBytes\": 4194192, \"workerCPUPercent\": 24.4}, \"rssChangeBytes\": 10092544, \"samples\": 2740}, \"uptime\": 14407.821337832836, \"utc\": 1798902037.712944}, \"resultSHA256\": \"7695955792ed41912b310cbad25873b3f0ddafc3b6ee161dc2f837b622f4b160\", \"tierSeconds\": 14400, \"tree\": \"bc3087cf83e0ae5f6dfaa99d2145f2c7a2e99a8a\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/test_tier_report.py",
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.009s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-1",
+    "R-E03-1",
+    "R-E03-2",
+    "R-A03-1"
+  ],
+  "tests": [
+    "T-P06-1",
+    "T-E03-1",
+    "T-E03-2",
+    "T-A03-1"
+  ]
+}

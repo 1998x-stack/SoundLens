@@ -58,3 +58,26 @@ Subsequent 8, 24 and 72 h tiers run in sequence. A tier is incomplete
 until its terminal report passes. Preserve every failed directory and
 investigate before retrying. The supervisor limits each tier to two
 attempts. No representative hardware or release gate is implied.
+
+## Verified four-hour replay
+
+[The second attempt](../../evidence/P6-FOUR.json) ran continuously for
+14,402.006 s of session time, 14,407.821 s including preparation and teardown.
+It used the same pinned evaluator and licensed fixture as the one-hour run.
+It did not reuse frames, sessions or elapsed time from the stalled attempt.
+The 2,740 independent samples cover one worker. All 230,400,000 source
+frames reached the writer. The store contained 2,878 final units across
+240 minutes, all indexed. The monitor saw 1,440 sealed chunks, zero gaps,
+no dropped buffers, zero input retries and no remaining audio folders.
+SQLite integrity, foreign keys, FTS5 consistency and source duration passed.
+
+The queue peaked at 22 of 128 inputs. Peak sampled worker RSS was
+16,285,696 bytes. Sampled RSS increased 10,092,544 bytes from the first
+sample, including initialization. Maximum shared speech-service RSS was
+125,960,192 bytes. Peak sampled worker CPU was 24.4%, peak WAL size was
+4,194,192 bytes and thermal state was nominal. Process energy reached
+43,780,294,618 nJ. These are file-worker measurements, with no inference
+of leak freedom or whole-system energy. Hardware acceptance remains open.
+
+Reconcile using `python3.12 tools/tier_report.py 4 --attempt 2 --job replay-k8g0m_qb`.
+The eight-hour tier began in a new directory under the same plan.
