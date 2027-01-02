@@ -21,7 +21,16 @@ public final class LatencyTrace: Sendable {
     private let origin = ContinuousClock.now
     private let state = Mutex(State())
 
-    public init() {}
+    package let cues: AcousticCues?
+    // Used to observe the real asynchronous final-reader lifetime on file replay.
+    package let afterFinal: (@Sendable () async -> Void)?
+
+    public init() { cues = nil; afterFinal = nil }
+
+    package init(cues: AcousticCues, afterFinal: (@Sendable () async -> Void)? = nil) {
+        self.cues = cues
+        self.afterFinal = afterFinal
+    }
 
     public func mark(_ stage: Stage) {
         state.withLock { value in

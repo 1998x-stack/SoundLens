@@ -228,7 +228,10 @@ public actor AudioEpoch {
                     trace.mark(result.isFinal ? .final : .partial)
                 }
                 if result.isFinal {
-                    if !text.isEmpty { try await events.send(.final(startNS: start, endNS: end, text: text)) }
+                    if !text.isEmpty {
+                        try await events.send(.final(startNS: start, endNS: end, text: text))
+                        if case .file = source { await trace?.afterFinal?() }
+                    }
                 } else {
                     try await events.send(.partial(startNS: start, endNS: end, text: text))
                 }
@@ -244,6 +247,17 @@ public actor AudioEpoch {
             retry: while true {
                 switch feed.yield(input) {
                 case .enqueued(let remaining):
+                    if isFile, let cues = trace?.cues {
+                        #if canImport(Speech, _version: 3610)
+                        if #available(macOS 27, *) {
+                            cues.submitted(Int((input.bufferDuration.seconds * input.bufferFormat.sampleRate).rounded()))
+                        } else {
+                            cues.submitted(Int(input.buffer.frameLength))
+                        }
+                        #else
+                        cues.submitted(Int(input.buffer.frameLength))
+                        #endif
+                    }
                     trace?.mark(.input)
                     trace?.enqueued(depth: Self.inputCapacity - remaining)
                     break retry
@@ -306,6 +320,7 @@ public actor AudioEpoch {
                 } else { throw AudioFault.device }
 
                 trace?.mark(.buffer)
+                if file != nil { trace?.cues?.observe(buffer) }
                 try chunks.write(buffer)
                 trace?.wrote(frames: Int64(buffer.frameLength))
                 if file != nil { filePosition += Int64(buffer.frameLength) }

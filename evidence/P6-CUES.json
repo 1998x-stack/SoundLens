@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-CUES",
+  "parent": "47fae633d2aceb7e4f99187333ee3e9b9fe9c203",
+  "testedTree": "62e59ab27d31bf28a609da84f87863fae10bb012",
+  "runs": [
+    {
+      "command": "swift test --force-resolved-versions --build-system native --scratch-path .build/work --filter CueTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.93s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite CueTests started.\n◇ Test isolatedFileMeasurements() started.\n{\"details\":{\"openReaderChecks\":1,\"optionalFailures\":1,\"readerDelayMS\":300},\"observed\":{\"prematureDeletes\":0,\"rawReadable\":true,\"remainingAudio\":0},\"test\":\"T-A03-2\"}\n{\"details\":{\"failures\":1,\"modes\":[\"disabled\",\"invalid channel\"]},\"observed\":{\"blockedCommits\":0,\"cleanupRuns\":2,\"searchableRuns\":2},\"test\":\"T-S03-1\"}\n{\"details\":{\"aboveNoise\":36815,\"asrQueued\":56534,\"inputFrames\":56534,\"negative\":56534,\"writer\":56534},\"observed\":{\"missingVoicedFrames\":0,\"missingWriterFrames\":0},\"test\":\"T-A02-2\"}\nOptional pitch windows evaluated=24 identity assignments=0\n✔ Test isolatedFileMeasurements() passed after 5.727 seconds.\n✔ Suite CueTests passed after 5.727 seconds.\n✔ Test run with 1 test in 1 suite passed after 5.727 seconds.\n",
+      "exitCode": 0
+    },
+    {
+      "command": "swift test --force-resolved-versions --build-system native --scratch-path .build/work --filter AudioTests",
+      "output": "Building for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.16s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite MeasuredTests started.\n◇ Suite BoundaryTests started.\n◇ Test stalledQueueAccounting() started.\n◇ Suite AudioTests started.\n◇ Test digitalWriterBytes() started.\n◇ Test sampleTimeTolerance() started.\n◇ Test stopAndDrainAroundCallback() started.\n◇ Test stalledConsumer() started.\nring capacity=8 received=8 rejected=4\nPre-stop slots=8 post-stop callbacks=1000 acceptedAfterStop=0\n✔ Test stopAndDrainAroundCallback() passed after 0.001 seconds.\n✔ Test stalledConsumer() passed after 0.001 seconds.\n✔ Test sampleTimeTolerance() passed after 0.001 seconds.\n✔ Suite BoundaryTests passed after 0.001 seconds.\n◇ Test concurrentOwnership() started.\n{\"details\":{\"accepted\":[0,1,2,3,4,5,6,7],\"rejected\":4},\"observed\":{\"accountedBuffers\":12,\"peakDepth\":8,\"producerBlocked\":false,\"silentDrops\":0},\"test\":\"T-E03-2\"}\n✔ Test stalledQueueAccounting() passed after 0.003 seconds.\n2027-01-02 19:02:40.536 swiftpm-testing-helper[91482:81201664] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.\nSPSC received=10000 order errors=0 dropped=0\n✔ Test concurrentOwnership() passed after 0.009 seconds.\n◇ Test generationIsolation() started.\nreplaced rings=1000 late accepted=0\n✔ Test generationIsolation() passed after 0.001 seconds.\n◇ Test rejectDiscontinuityAndInvalidFrames() started.\n✔ Test rejectDiscontinuityAndInvalidFrames() passed after 0.001 seconds.\n◇ Test interleavedStereo() started.\n✔ Test interleavedStereo() passed after 0.001 seconds.\n◇ Test durableChunks() started.\nCAF frames=24000 quiet phrase byte comparison=0 sealed=2\n✔ Test durableChunks() passed after 0.005 seconds.\n◇ Test preemptStart() started.\n✔ Test preemptStart() passed after 0.001 seconds.\n◇ Test nativeStreaming() started.\n2027-01-02 19:02:40.554 swiftpm-testing-helper[91482:81201664] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.\n{\"details\":{\"chunks\":2,\"frames\":62400,\"inputSHA256\":\"002a42a568ee2f3ceab84568735be86cc619e7ebfe18c4c094a1bcc4023a15a3\",\"outputSHA256\":\"002a42a568ee2f3ceab84568735be86cc619e7ebfe18c4c094a1bcc4023a15a3\",\"path\":\"interleaved PCM through CaptureRing and ChunkWriter, no optional nodes\",\"rate\":48000,\"samples\":124800},\"observed\":{\"AEC\":false,\"AGC\":false,\"NS\":false,\"sampleMismatch\":0},\"test\":\"T-A02-1\"}\n✔ Test digitalWriterBytes() passed after 0.087 seconds.\n✔ Suite MeasuredTests passed after 0.087 seconds.\nSpeechTranscriber realtime=true beforeEOF=12 finals=2 durationNS=3184807256 lastNS=3180000000\nSpeechTranscriber realtime=false beforeEOF=0 finals=2 durationNS=3184807256 lastNS=3180000000\n✔ Test nativeStreaming() passed after 5.892 seconds.\n✔ Suite AudioTests passed after 5.910 seconds.\n✔ Test run with 12 tests in 3 suites passed after 5.910 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S03-1",
+    "R-A02-2",
+    "R-A03-2",
+    "R-E03-2"
+  ],
+  "tests": [
+    "T-S03-1",
+    "T-A02-2",
+    "T-A03-2",
+    "T-E03-2"
+  ]
+}
