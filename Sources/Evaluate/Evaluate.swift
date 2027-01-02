@@ -25,7 +25,7 @@ struct Result: Encodable {
             try await longRun(seconds: seconds, realtime: args[3] == "realtime")
             return
         }
-        guard args.count == 4, ["development","held-out","all"].contains(args[3]) else { throw Failure.fixture }
+        guard args.count == 4, ["development","held-out","held-out-fast","all"].contains(args[3]) else { throw Failure.fixture }
         let manifest = URL(filePath: args[1])
         let output = URL(filePath: args[2])
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -34,10 +34,14 @@ struct Result: Encodable {
         let files = try AudioFiles(root: root)
         let manifestData = try Data(contentsOf: manifest)
         let hash = SHA256.hash(data: manifestData).map { String(format: "%02x", $0) }.joined()
-        guard hash == "1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf" else { throw Failure.fixture }
+        let expanded = args[3] == "held-out-fast"
+        let split = expanded ? "held-out" : args[3]
+        let expected = expanded ? "3efd94c9b1b37d09df8501d2f2809f786f586a0eb4d7d78f2d293975231d2c46" :
+            "1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf"
+        guard hash == expected else { throw Failure.fixture }
         let clips = try manifestData.split(separator: 10).map {
             try JSONDecoder().decode(Clip.self, from: $0)
-        }.filter { $0.split == args[3] || args[3] == "all" }
+        }.filter { $0.split == split || split == "all" }
         guard !clips.isEmpty else { throw Failure.fixture }
         try Data().write(to: output, options: .withoutOverwriting)
         let handle = try FileHandle(forWritingTo: output)
@@ -51,7 +55,7 @@ struct Result: Encodable {
             guard digest == clip.sha256 else { throw Failure.fixture }
             let control = SessionController(library: library, folder: files.url)
             let before = ContinuousClock.now
-            await control.start(.file(input), locale: clip.locale, retain: false)
+            await control.start(.file(input), locale: clip.locale, retain: false, realtime: !expanded)
             var signal = false, partial = false
             for await state in control.updates {
                 if !partial && !state.partial.isEmpty {
@@ -89,7 +93,7 @@ struct Result: Encodable {
             alarm(0)
         }
         print("file pipeline clips=\(clips.count) nonzeroWaveform=\(waveforms) partial=\(partials) finals=\(finals) failures=\(failed) firstUnitSearchHits=\(hits)")
-        if !delays.isEmpty { print("first partial from start including setup P95 seconds",delays.sorted()[Int(ceil(Double(delays.count)*0.95))-1]) }
+        if !expanded && !delays.isEmpty { print("first partial from start including setup P95 seconds",delays.sorted()[Int(ceil(Double(delays.count)*0.95))-1]) }
         if failed > 0 || waveforms != clips.count || partials == 0 || hits != clips.count { exit(1) }
     }
 }

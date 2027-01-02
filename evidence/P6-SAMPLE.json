@@ -1,0 +1,27 @@
+{
+  "taskID": "P6-SAMPLE",
+  "parent": "16cff127e0ac40342ef3bca8673b9553c51aff15",
+  "testedTree": "2384181f060e6ade31761fe84e727308ae586613",
+  "runs": [
+    {
+      "command": "python3.12 Benchmarks/expanded.py --run",
+      "output": "{\"groups\": {\"1320-122617\": 16, \"260-123440\": 16, \"5639-40744\": 16, \"fleurs-test\": 20}, \"heldOut\": 68, \"manifest\": \"3efd94c9b1b37d09df8501d2f2809f786f586a0eb4d7d78f2d293975231d2c46\", \"seconds\": 620.445}\n{\"run\": \"expanded-c7xajdro\", \"binary\": \"6222c5019e0d6bf68a116a81661716f890cb293755031505e73ade9389d34a5b\", \"realtime\": false}\nunpacedSeconds 16.746689083985984 exit 0\nfile pipeline clips=68 nonzeroWaveform=68 partial=68 finals=84 failures=0 firstUnitSearchHits=68\n{\"extras\": {\"clips\": 68, \"failures\": 0, \"mixedHanLatinClips\": 3, \"numbers\": 9, \"numbersAdded\": 1, \"numbersMatched\": 9, \"numbersRecall\": 1.0, \"outOfClip\": 0, \"terms\": 1, \"termsAdded\": 0, \"termsMatched\": 1, \"termsRecall\": 1.0, \"timeRanges\": 68}, \"metrics\": {\"CER\": {\"deletions\": 15, \"insertions\": 7, \"macro\": 0.07646176911544228, \"micro\": 0.07646176911544228, \"sessions\": 1, \"substitutions\": 29, \"units\": 667}, \"MER\": {\"deletions\": 3, \"insertions\": 7, \"macro\": 0.026308840043163677, \"micro\": 0.030521642619311874, \"sessions\": 4, \"substitutions\": 45, \"units\": 1802}, \"WER\": {\"deletions\": 1, \"insertions\": 1, \"macro\": 0.015501733814165327, \"micro\": 0.015358361774744027, \"sessions\": 3, \"substitutions\": 16, \"units\": 1172}, \"mixedMER\": {\"deletions\": 2, \"insertions\": 1, \"macro\": 0.08870967741935484, \"micro\": 0.08870967741935484, \"sessions\": 1, \"substitutions\": 8, \"units\": 124}}, \"predictions\": \"2250f27d57ea7e4c8f916e19a0084413249dc8af1720f555ee40cb3ca3b1d893\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 Benchmarks/test_metrics.py",
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.008s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E02-1",
+    "R-E02-2",
+    "R-P06-2"
+  ],
+  "tests": [
+    "T-E02-1",
+    "T-E02-2",
+    "T-P06-2"
+  ]
+}
