@@ -1,0 +1,24 @@
+{
+  "taskID": "P7-LOCAL",
+  "parent": "b293f4e89a44e99364fbafc2fd3e0beb77cfbb0c",
+  "testedTree": "67ede61394739dbe92055a70ffa47fc403645af9",
+  "runs": [
+    {
+      "command": "python3.12 App/local.py",
+      "output": "Sandbox verified, no network entitlements. Linked storage and GRDB only.\n{\"observed\": {\"inventedIdentity\": false, \"source\": \"external\", \"speaker\": null}, \"test\": \"T-S03-2\"}\n{\"observed\": {\"priorAIVisible\": true, \"remoteCalls\": 0, \"sessionCount\": 2}, \"test\": \"T-K04-1\"}\n{\"observed\": {\"inferenceCalls\": 0, \"priorAIHits\": 1, \"rawHits\": 1, \"thoughtHits\": 1}, \"test\": \"T-U06-2\"}\n{\"observed\": {\"networkRequests\": 0, \"sessions\": 2, \"vectorDependencies\": 0}, \"test\": \"T-P01-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P01-3",
+    "R-K04-1",
+    "R-U06-2",
+    "R-S03-2"
+  ],
+  "tests": [
+    "T-P01-3",
+    "T-K04-1",
+    "T-U06-2",
+    "T-S03-2"
+  ]
+}
