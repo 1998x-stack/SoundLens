@@ -41,6 +41,7 @@ public actor SessionController {
     public nonisolated let updates: AsyncStream<LiveState>
     private let feed: AsyncStream<LiveState>.Continuation
     private let library: Library
+    private let capacity: @Sendable () throws -> Int?
     private let authorize: @Sendable () async -> Bool
     private var permissionID: UUID?
     private var cursor: Int64 = 0
@@ -93,7 +94,11 @@ public actor SessionController {
         self.init(library: library, folder: folder, authorize: AudioEpoch.requestMicrophone)
     }
 
-    init(library: Library, folder: URL, authorize: @escaping @Sendable () async -> Bool) {
+    init(library: Library, folder: URL, capacity: (@Sendable () throws -> Int?)? = nil,
+         authorize: @escaping @Sendable () async -> Bool) {
+        self.capacity = capacity ?? {
+            try folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity
+        }
         self.authorize = authorize
         self.library = library
         self.folder = folder
@@ -145,7 +150,7 @@ public actor SessionController {
     }
 
     private func checkDisk() throws {
-        let free = try folder.resourceValues(forKeys: [.volumeAvailableCapacityKey]).volumeAvailableCapacity
+        let free = try capacity()
         guard let free, free > 128 * 1024 * 1024 else { throw CocoaError(.fileWriteOutOfSpace) }
     }
 

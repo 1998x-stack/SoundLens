@@ -1,0 +1,22 @@
+{
+  "taskID": "P6-PRESSURE",
+  "parent": "b86f285bf9998fff83684a5b4431c6a76843016b",
+  "testedTree": "4bf7ff57530cce1948972cfe06ad4af1f7f1008f",
+  "runs": [
+    {
+      "command": "env SL_PRESSURE=1 swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter sustainedDiskPressure",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/10] Write sources\n[3/10] Write swift-version--58304C5D6DBC2206.txt\n[5/12] Compiling Core SessionController.swift\n[6/12] Emitting module Core\n[7/30] Emitting module CoreTests\n[8/30] Compiling Evaluate Long.swift\n[9/30] Emitting module Evaluate\n[10/30] Compiling Evaluate Evaluate.swift\n[10/30] Write Objects.LinkFileList\n[12/30] Compiling SoundLens Resources.swift\n[13/30] Compiling CoreTests SwitchTests.swift\n[14/30] Compiling CoreTests SessionTests.swift\n[15/30] Compiling CoreTests RecoveryTests.swift\n[16/30] Compiling SoundLens Recorder.swift\n[17/30] Compiling SoundLens NoteEditor.swift\n[18/30] Compiling SoundLens HotKeys.swift\n[19/30] Emitting module SoundLens\n[20/30] Compiling SoundLens AssistantPane.swift\n[21/30] Compiling SoundLens SoundLens.swift\n[22/30] Compiling SoundLens Exercise.swift\n[22/30] Linking Evaluate\n[23/30] Applying Evaluate\n[25/30] Compiling SoundLens Workspace.swift\n[25/30] Write Objects.LinkFileList\n[26/30] Linking SoundLens\n[27/30] Applying SoundLens\n[29/40] Compiling IntelligenceTests ScopeTests.swift\n[30/40] Compiling IntelligenceTests ViewTests.swift\n[31/40] Compiling IntelligenceTests ResourceTests.swift\n[32/41] Compiling IntelligenceTests WorkflowTests.swift\n[33/41] Compiling IntelligenceTests DiskTests.swift\n[34/41] Compiling IntelligenceTests CanaryTests.swift\n[35/41] Compiling IntelligenceTests CommandTests.swift\n[36/41] Compiling IntelligenceTests LibraryTests.swift\n[37/41] Emitting module IntelligenceTests\n[38/41] Compiling IntelligenceTests RangeTests.swift\n[39/41] Compiling IntelligenceTests SpeakerTests.swift\n[39/41] Write Objects.LinkFileList\n[40/41] Linking SoundLensPackageTests\nBuild complete! (11.06s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Test sustainedDiskPressure() started.\n{\"details\":{\"elapsedNS\":5200000000,\"freeBytesAtStop\":134217728,\"gapCount\":1,\"transitions\":3},\"observed\":{\"automaticRestart\":false,\"controlledStop\":true,\"gapRecorded\":true,\"optionalDeferred\":true},\"test\":\"T-E03-1\"}\n✔ Test sustainedDiskPressure() passed after 6.232 seconds.\n✔ Test run with 1 test in 0 suites passed after 6.233 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-1",
+    "R-E03-2",
+    "R-A03-1"
+  ],
+  "tests": [
+    "T-E03-1",
+    "T-E03-2",
+    "T-A03-1"
+  ]
+}

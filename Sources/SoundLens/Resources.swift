@@ -20,14 +20,18 @@ import os
         monitor.setEventHandler { [weak self] in
             guard let self else { return }
             guard let flags = source?.data else { return }
-            critical = flags.contains(.critical)
-            warning = flags.contains(.warning)
-            observe()
+            memory(warning: flags.contains(.warning), critical: flags.contains(.critical))
         }
         monitor.activate()
         for name in [ProcessInfo.thermalStateDidChangeNotification, .NSProcessInfoPowerStateDidChange] {
             NotificationCenter.default.addObserver(self, selector: #selector(observe), name: name, object: nil)
         }
+        observe()
+    }
+
+    func memory(warning: Bool, critical: Bool) {
+        self.warning = warning
+        self.critical = critical
         observe()
     }
 

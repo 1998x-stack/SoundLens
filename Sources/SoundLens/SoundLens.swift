@@ -179,11 +179,12 @@ private struct RecorderStatus: View {
     private var revision = 0
     private var loading: Task<Void,Never>?
 
-    init(root: URL) throws {
+    init(root: URL, preferences: UserDefaults = .standard,
+         makeControl: (Library, URL) -> SessionController = { SessionController(library: $0, folder: $1) }) throws {
         library = try Library(root: root)
         files = try AudioFiles(root: root)
-        ai = Assistant(library: library)
-        control = SessionController(library: library, folder: files.url)
+        ai = Assistant(library: library, preferences: preferences)
+        control = makeControl(library, files.url)
         ai.refresh = { [weak self] in self?.refresh() }
         resources.update = { [weak self] state in
             guard let self else { return }
