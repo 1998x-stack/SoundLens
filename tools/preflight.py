@@ -47,8 +47,9 @@ def main():
     options = parser.parse_args()
     check_evidence()
     run(sys.executable, "tools/audit.py")
+    run(sys.executable, "-m", "tools.check_links")
     run(sys.executable, "-m", "unittest", "-v", "tools.test_audit", "tools.test_gates",
-        "tools.test_state", "tools.test_protocol", "Preflight.SDK.test_tap", "Preflight.SDK.test_offline")
+        "tools.test_state", "tools.test_protocol", "tools.test_links", "Preflight.SDK.test_disconnected", "Preflight.SDK.test_tap", "Preflight.SDK.test_offline")
     run(sys.executable, "Preflight/SDK/check_tap.py", "Preflight/SDK/global-synced.txt")
     run(sys.executable, "Preflight/SQL/test_storage.py")
     if options.million:
