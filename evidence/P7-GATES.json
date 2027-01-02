@@ -1,0 +1,36 @@
+{
+  "taskID": "P7-GATES",
+  "parent": "5e1e711c289f942656f24225f74088bec79cdc1a",
+  "testedTree": "c01e97a753d8eabcb4edbc0ed61795a0e94299ed",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 36,\n    \"PASS\": 56\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_audit tools.test_gates tools.test_protocol",
+      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 1.641s\n\nOK\n{\"details\": {\"cutPoints\": [\"after-append\", \"before-rename\"], \"replayedSequences\": [5, 8]}, \"observed\": {\"duplicateTasks\": 0, \"forensicCopy\": true, \"parallelWriters\": 0, \"truncationRejected\": true}, \"test\": \"T-E04-2\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/gates.py --status",
+      "output": "G02 BLOCKED — File-to-UI trials passed. Scoped tap startup timed out. L120 requires authorized microphone, system capture and operator input.\nG03 BLOCKED — Both host routes reachable. Run disconnected L120 without a key through export and restore.\nG04 BLOCKED — 22 licensed clips and four groups are insufficient for representative annotated held-out audio and word timing.\nG05 BLOCKED — Loopback fixtures passed. Need an approved inference endpoint and adjudicated source-support labels.\nG06 BLOCKED — Three 200-query synthetic trials passed. Natural relevance judgments and cold/warm comparison pending.\nG07 BLOCKED — Loopback redirect, credential and deletion checks passed. Denial and revocation during live capture need an authorized interactive account.\nG08 BLOCKED — SIGKILL, SQLITE_FULL and legacy restore checks passed. Live crash, interrupted archive replacement and hardware faults pending.\nG09 FAIL — Three optimized first partials including setup were 2.52, 2.04 and 2.28 s on one development file. Proposed 2 s target missed. Live latency, energy and thermal traces pending.\nG10 NOT RUN — One hour of real-time file input passed. Representative 24 h and applicable 72 h live runs remain unmeasured.\nG11 FAIL — 56 scoped passes, 36 case results missing. Run python3.12 tools/audit.py --release.\nG12 BLOCKED — Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E01-1",
+    "R-E01-3",
+    "R-E02-3",
+    "R-E04-1",
+    "R-E04-2"
+  ],
+  "tests": [
+    "T-E01-1",
+    "T-E01-3",
+    "T-E02-3",
+    "T-E04-1",
+    "T-E04-2"
+  ]
+}

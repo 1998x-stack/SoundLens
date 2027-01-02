@@ -1,50 +1,106 @@
 {
   "G01": {
-    "status": "BLOCKED",
-    "reason": "Clean debug and optimized copies passed P6-BUILD. Rebuild after final knowledge UI changes."
+    "status": "PASS",
+    "artifact": "evidence/P7-VERIFY.json",
+    "sha256": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
+    "command": "bash App/final.sh",
+    "reviewer": "Codex release engineering review",
+    "environment": "macOS 27.4 arm64, Xcode 27.3, SDK 27.3, Swift 6.4.4",
+    "scope": "Clean debug and optimized product checkouts. Lock, minimum OS, package, signature, installation and launch. No Developer ID distribution."
   },
   "G02": {
     "status": "BLOCKED",
-    "reason": "File-to-UI trials passed. Scoped tap startup timed out. L120 requires authorized microphone, system capture and operator input."
+    "reason": "File-to-UI trials passed. Scoped tap startup timed out. L120 requires authorized microphone, system capture and operator input.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
+      "evidence/P6-SAFETY.json": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b"
+    }
   },
   "G03": {
     "status": "BLOCKED",
-    "reason": "Both host routes reachable. Run disconnected L120 without a key through export and restore."
+    "reason": "Both host routes reachable. Run disconnected L120 without a key through export and restore.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P7-LOCAL.json": "4afa4ed90e5dd37c4c926eaa160583c1e35be89b94369052765f6875ca86e1bb"
+    }
   },
   "G04": {
     "status": "BLOCKED",
-    "reason": "22 licensed clips and four groups are insufficient for representative annotated held-out audio and word timing."
+    "reason": "22 licensed clips and four groups are insufficient for representative annotated held-out audio and word timing.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P1-NATIVE.json": "abae61784556e79e6a5af3372f49c76b68f7f2fd9b61f878d925db82ef81eac2",
+      "evidence/P0-CORPUS.json": "02a69b844fb9fe66a5cdcdb5adb5b05f317c8cc9881486b3c06a057d0112f8cb"
+    }
   },
   "G05": {
     "status": "BLOCKED",
-    "reason": "Loopback fixtures passed. Need an approved inference endpoint and adjudicated source-support labels."
+    "reason": "Loopback fixtures passed. Need an approved inference endpoint and adjudicated source-support labels.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P6-RANGE.json": "ed901d708aabf058868905e346f440b5ffdd6e4ffea07c6977339d2303c890d2",
+      "evidence/P6-PRIVACY.json": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9"
+    }
   },
   "G06": {
     "status": "BLOCKED",
-    "reason": "Three 200-query synthetic trials passed. Natural relevance judgments and cold/warm comparison pending."
+    "reason": "Three 200-query synthetic trials passed. Natural relevance judgments and cold/warm comparison pending.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P4-PORTABLE.json": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9"
+    }
   },
   "G07": {
     "status": "BLOCKED",
-    "reason": "Keychain and redirect checks passed. Deny and revoke in a separate authorized test account."
+    "reason": "Loopback redirect, credential and deletion checks passed. Denial and revocation during live capture need an authorized interactive account.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P6-PRIVACY.json": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9",
+      "evidence/P1-GATEWAY.json": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd"
+    }
   },
   "G08": {
     "status": "BLOCKED",
-    "reason": "SIGKILL, SQLITE_FULL and legacy restore checks passed. Live crash, interrupted archive replacement and hardware faults pending."
+    "reason": "SIGKILL, SQLITE_FULL and legacy restore checks passed. Live crash, interrupted archive replacement and hardware faults pending.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P6-FAULT.json": "2ba7dda26f0c06583b321d83e39f036e2d0bea0c5fdc6f48ef6528a037cda97b",
+      "evidence/P4-PORTABLE.json": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead"
+    }
   },
   "G09": {
     "status": "FAIL",
-    "reason": "P3-UI first partial exceeded the proposed two seconds. Real capture latency, power and thermal traces pending."
+    "reason": "Three optimized first partials including setup were 2.52, 2.04 and 2.28 s on one development file. Proposed 2 s target missed. Live latency, energy and thermal traces pending.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
+      "evidence/P3-UI.json": "a9a3a0d483d91fe2bbb6a1145dfcdb75ff56844f9f1b7945a91ca518915dbc06"
+    }
   },
   "G10": {
     "status": "NOT RUN",
-    "reason": "Wall-clock 24 h and applicable 72 h endurance are unverified. Accelerated file input is a separate workload."
+    "reason": "One hour of real-time file input passed. Representative 24 h and applicable 72 h live runs remain unmeasured.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P6-HOUR.json": "c3c9be11b5d91524ed2b72906e85c74dbdb417993e3b63e23d838d24bbe36bc4"
+    }
   },
   "G11": {
     "status": "FAIL",
-    "reason": "Scoped case results still incomplete. Run python3.12 tools/audit.py --release."
+    "reason": "56 scoped passes, 36 case results missing. Run python3.12 tools/audit.py --release.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8"
+    }
   },
   "G12": {
     "status": "BLOCKED",
-    "reason": "Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified."
+    "reason": "Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.",
+    "reviewer": "Codex release engineering review",
+    "relatedEvidence": {
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9"
+    }
   }
 }

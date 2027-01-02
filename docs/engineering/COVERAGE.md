@@ -1,10 +1,10 @@
 # MVP requirement and release evidence
 
-**45 of 92 cases have scoped PASS records**. The remaining 47 are NOT RUN in the [result index](../acceptance/results.json). See the gate inventory for independent release decisions. Regenerate the authoritative case list with `python3.12 tools/audit.py --matrix` and check release decisions with `python3.12 tools/gates.py`.
+**56 of 92 cases have scoped PASS records**. The remaining 36 are NOT RUN in the [result index](../acceptance/results.json). See the gate inventory for independent release decisions. Regenerate the authoritative case list with `python3.12 tools/audit.py --matrix` and check release decisions with `python3.12 tools/gates.py`.
 
 P6-HOUR covers a full hour at real-time speed on licensed repeated input. P6-LONG measures accelerated throughput separately. G10 still requires real elapsed time on representative workloads.
 
-Read each row with its [fixture and assertions](../acceptance/cases.tsv). A run beside NOT RUN covers related behavior only. PASS covers the named fixture. In particular, P0-TRANSACTIONS uses the preflight store, P0-CORPUS checks evaluation tooling and P5-APP uses a local fixture server. None establishes release readiness. A dash indicates no applicable run or implementation. L120 is the [two-hour live procedure](../acceptance/README.md).
+Read each row with its [fixture and assertions](../acceptance/cases.tsv). A run beside NOT RUN covers related behavior only. PASS covers the named fixture. In particular, P0-TRANSACTIONS uses the preflight store, P0-CORPUS checks evaluation tooling and P5-APP uses a local fixture server. None establishes release readiness. P7-LOCAL isolates the storage process from networking while leaving the host connected. P7-LOCAL isolates the storage process from networking while leaving the host connected. A dash indicates no applicable run or implementation. L120 is the [two-hour live procedure](../acceptance/README.md).
 
 ## File lookup
 
@@ -12,14 +12,14 @@ Swift names omit the directory and `.swift`. Test methods appear after the file 
 
 - `Sources/Audio/` — AudioEpoch, Capture, Chunks, Streaming
 - `Sources/Core/` — AudioFiles, Intent, Media, SessionController
-- `Sources/Evaluate/` — Evaluate
+- `Sources/Evaluate/` — Evaluate, Long
 - `Sources/Intelligence/` — Grounded, PrivacyGateway, Provider
-- `Sources/SoundLens/` — Assistant, AssistantPane, Exercise, HotKeys, Recorder, Resources, SoundLens, Workspace
-- `Sources/Storage/` — Analysis, Backup, Deletion, Export, Index, Library, Migrations
-- `Tests/AudioTests/` — AudioTests
-- `Tests/CoreTests/` — MediaTests, SessionTests
-- `Tests/IntelligenceTests/` — GatewayTests, GroundedTests, ResourceTests, WorkflowTests
-- `Tests/StorageTests/` — AnalysisTests, FaultTests, Retrieval, StorageTests
+- `Sources/SoundLens/` — Assistant, AssistantPane, Exercise, HotKeys, NoteEditor, Recorder, Resources, SoundLens, Workspace
+- `Sources/Storage/` — Analysis, Backup, Deletion, Export, Index, Knowledge, Library, Migrations, Range
+- `Tests/AudioTests/` — AudioTests, MeasuredTests
+- `Tests/CoreTests/` — MediaTests, RecoveryTests, SessionTests, SwitchTests
+- `Tests/IntelligenceTests/` — CanaryTests, CommandTests, GatewayTests, GroundedTests, LibraryTests, RangeTests, ResourceTests, ScopeTests, ViewTests, WorkflowTests
+- `Tests/StorageTests/` — AnalysisTests, FaultTests, LocalTests, ProvenanceTests, Retrieval, StorageTests
 
 The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `App/verify.sh`. The UI exercise uses `App/exercise.sh`. The file pipeline uses `App/file-test.sh`. Provider tests run via `Tests/IntelligenceTests/provider.py` and `App/loopback.py`. The historical GRDB probe runs via `Preflight/GRDB/run.sh`.
 
@@ -30,7 +30,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 |---|---|---|---|---|---|---|
 | R-P01-1 | T-P01-1 | NOT RUN | AudioEpoch, Recorder | Exercise | P3-UI | Disconnected 60 s live lecture and egress trace. |
 | R-P01-2 | T-P01-2 | PASS | Library, Export | ProvenanceTests | P6-SOURCES | Both source references survived export with the same IDs and times. |
-| R-P01-3 | T-P01-3 | NOT RUN | Index | WorkflowTests | P5-APP | Two-session offline lookup and zero network calls. |
+| R-P01-3 | T-P01-3 | PASS | Index | LocalTests, local | P7-LOCAL | Search found both sessions and reopened the source rows without HTTP traffic. |
 | R-P02-1 | T-P02-1 | NOT RUN | SessionController, Workspace | Exercise | P3-UI | Ten-minute bilingual bookmark and source navigation. |
 | R-P02-2 | T-P02-2 | NOT RUN | AudioEpoch | Evaluate | P1-NATIVE | Three authorized live scenarios. |
 | R-P03-1 | T-P03-1 | NOT RUN | SessionController, Library, Index | Exercise | P3-UI | L120 offline, relaunch, export and restore. |
@@ -55,16 +55,16 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-U02-2 | T-U02-2 | NOT RUN | SoundLens, SessionController | Exercise | P3-UI | 30 s hidden with live menu status and no lost frames. |
 | R-U02-3 | T-U02-3 | NOT RUN | SoundLens | Manual display removal | — | Physical secondary-display removal with live capture. |
 | R-U03-1 | T-U03-1 | PASS | SessionController, Library | SessionTests.finalAndPartial | P6-SAFETY | Stable A plus revised BC, duplicate final and late partial. |
-| R-U03-2 | T-U03-2 | NOT RUN | Workspace, Library | AnalysisTests.rawAndRevisions | P5-JOBS | Switch raw and derived views after relaunch. |
+| R-U03-2 | T-U03-2 | PASS | Workspace, Library | ViewTests, views | P7-VIEWS | Both processes rendered the derivative and provenance, then the immutable original. |
 | R-U03-3 | T-U03-3 | NOT RUN | Workspace, Library | StorageTests.interruptedThought | P4-PORTABLE | Verify labels and unknown speaker. No speaker overlay. |
 | R-U04-1 | T-U04-1 | NOT RUN | HotKeys, Workspace | Preflight/SDK/shortcut.sh | P0-KEY | Occupied binding, relaunch and actual custom delivery. |
-| R-U04-2 | T-U04-2 | NOT RUN | HotKeys, Intent | SessionTests.randomizedRepeatedKeys, Exercise | P3-CONTROLS, P3-UI | Physical repeat and second press during live recording. |
+| R-U04-2 | T-U04-2 | PASS | HotKeys, Intent | CommandTests, commands | P7-CONTROL | Two commands after 10 repeated downs, release and second press. Handler only. |
 | R-U04-3 | T-U04-3 | NOT RUN | SoundLens, SessionController | SessionTests.stopDuringStart | P3-UI | Cancel and confirm stop during active thought. |
 | R-U05-1 | T-U05-1 | PASS | Assistant, Analysis | ScopeTests, App/scope.py | P6-RANGE | Only committed A and then committed B reached loopback. |
 | R-U05-2 | T-U05-2 | PASS | Assistant, SessionController | RangeTests, range | P6-RANGE | Repeated transaction notifications produced no duplicate results. |
 | R-U05-3 | T-U05-3 | PASS | PrivacyGateway | GatewayTests, provider.py | P5-APP | Loopback thought canary sent only with separate grant. |
-| R-U06-1 | T-U06-1 | NOT RUN | Workspace, Index | Exercise | P3-UI | Offline selection across two segments and a thought. |
-| R-U06-2 | T-U06-2 | NOT RUN | Index, Assistant | WorkflowTests | P5-APP | Disconnected search across raw, thought and earlier AI item. |
+| R-U06-1 | T-U06-1 | PASS | Workspace, Index | ViewTests, views | P7-VIEWS | Three selections resolved to matching detail text and IDs with AI disabled. |
+| R-U06-2 | T-U06-2 | PASS | Index, Assistant | LocalTests, local | P7-LOCAL | One raw, one thought and one prior AI item matched SQLite inside the isolated store. |
 | R-U06-3 | T-U06-3 | PASS | Workspace, AudioFiles | RecoveryTests | P6-AUDIOQA | Two citations, only the retained source played in a muted player. |
 
 ## Audio
@@ -80,8 +80,8 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-A03-1 | T-A03-1 | PASS | Chunks, AudioFiles, Library | FaultTests, App/fault.py | P6-FAULT | Two reopens, one repair, one explicit gap. No automatic recording. |
 | R-A03-2 | T-A03-2 | NOT RUN | SessionController, AudioFiles | SessionTests.retainedReplay, Exercise | P2-REPLAY, P3-UI | Inject reader delay and speaker failure before cleanup. |
 | R-A03-3 | T-A03-3 | PASS | AudioFiles | RecoveryTests | P6-AUDIOQA | Rejected ASR commit, available at 86,399 s, expired at 86,400 s. |
-| R-A04-1 | T-A04-1 | NOT RUN | SessionController, AudioEpoch | SessionTests.stopDuringStart | P3-UI | Suspend microphone acquisition during thought switch. |
-| R-A04-2 | T-A04-2 | NOT RUN | SessionController, Capture | AudioTests.generationIsolation | P3-CONTROLS | Inject stale completion as well as frame into coordinator. |
+| R-A04-1 | T-A04-1 | PASS | SessionController, AudioEpoch | CommandTests, commands | P7-CONTROL | Single finalization, no open leases or additional frames after late authorization. |
+| R-A04-2 | T-A04-2 | PASS | SessionController, Capture | CommandTests, commands | P7-CONTROL | Generation 7 late level and EOF rejected during generation 8. |
 | R-A04-3 | T-A04-3 | NOT RUN | Capture | AudioTests.concurrentOwnership | P3-CONTROLS | Profile allocations, blocking and I/O in live callback. |
 
 ## Speech
@@ -93,7 +93,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-S02-1 | T-S02-1 | PASS | AudioEpoch, SessionController | RecoveryTests | P6-AUDIOQA | Apple progressive synthetic speech, no duplicate on final replay. |
 | R-S02-2 | T-S02-2 | PASS | Library, Migrations | ProvenanceTests | P6-SOURCES | Store refused stale and crossing writes. |
 | R-S03-1 | T-S03-1 | NOT RUN | AudioEpoch | Evaluate | P1-NATIVE | Speaker processing absent. Paired failure injection pending. |
-| R-S03-2 | T-S03-2 | NOT RUN | Library, Export | StorageTests.exportRoundTrip | P4-PORTABLE | Verify explicit null speaker and source after JSON round trip. |
+| R-S03-2 | T-S03-2 | PASS | Library, Export | LocalTests, local | P7-LOCAL | No speaker row. Missing optional JSON speaker decoded as null and external source resolved. |
 | R-S04-1 | T-S04-1 | PASS | Library, Migrations | StorageTests.immutableFinalAndReplay | P4-PORTABLE | Fixed final survived duplicate and overwrite attempts. |
 | R-S04-2 | T-S04-2 | PASS | Analysis, Migrations | AnalysisTests.rawAndRevisions | P5-JOBS | Two linked AI revisions with model and unchanged raw text. |
 | R-S05-1 | T-S05-1 | NOT RUN | AudioEpoch, Workspace | AudioTests.nativeStreaming | P1-NATIVE | No auxiliary dependency. Inspect requests and cache across two clean starts. |
@@ -114,7 +114,7 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-K03-1 | T-K03-1 | PASS | Index | GRDB probe, StorageTests.searchAndNormalization | P0-TRANSACTIONS | Preflight mixed-language hit with tokenizer version. |
 | R-K03-2 | T-K03-2 | PASS | Index | GRDB probe, Retrieval | P0-TRANSACTIONS | Preflight score direction and deterministic ties. |
 | R-K03-3 | T-K03-3 | PASS | Index | GRDB probe, StorageTests.searchAndNormalization | P0-TRANSACTIONS | Preflight width, quoted operator and short literal handling. |
-| R-K04-1 | T-K04-1 | NOT RUN | Index, Workspace | WorkflowTests | P5-APP | Offline two-session search and follow earlier AI citation. |
+| R-K04-1 | T-K04-1 | PASS | Index, Workspace | LocalTests, local | P7-LOCAL | Both sessions resolved and the earlier AI citation opened offline. |
 | R-K04-2 | T-K04-2 | PASS | Assistant, PrivacyGateway | ScopeTests, App/scope.py | P6-RANGE | Two sessions, one authorized. No canary bytes or writer mutations. |
 | R-K04-3 | T-K04-3 | PASS | Grounded, Assistant | ScopeTests, App/scope.py | P6-RANGE | Unsupported quote rejected and empty answer accepted. |
 
@@ -146,8 +146,8 @@ The native build and launch runners are `tools/app.sh`, `tools/smoke.sh` and `Ap
 | R-E03-1 | T-E03-1 | NOT RUN | Resources, Assistant, SessionController | ResourceTests, FaultTests.fullWriterRollsBack | P6-RESOURCE, P6-FAULT | Inject sustained memory pressure and critical disk exhaustion. |
 | R-E03-2 | T-E03-2 | PASS | Capture, AudioEpoch | MeasuredTests | P6-AUDIOQA | Eight accepted, four rejected, producer completed before consumer. |
 | R-E03-3 | T-E03-3 | PASS | Resources, Workspace | CanaryTests, canary | P6-PRIVACY | Two local diagnostics contained no canaries. No unsolicited requests at test receivers. |
-| R-E04-1 | T-E04-1 | NOT RUN | tools/app.sh | App/verify.sh | P1-NATIVE, P5-APP | Replay each milestone in a clean checkout. |
-| R-E04-2 | T-E04-2 | NOT RUN | tools/state.py | tools/test_state.py | P0-RECOVERY | Consolidate lock, fsync, truncation and replay observations. |
+| R-E04-1 | T-E04-1 | PASS | tools/app.sh | replay | P7-REPLAY | Fresh builds and idle launches in milestone order, no phase acceptance implied. |
+| R-E04-2 | T-E04-2 | PASS | tools/state.py | test_protocol | P7-JOURNAL | Exited at append and rename boundaries, rejected competing writer and preserved damaged input. |
 | R-E04-3 | T-E04-3 | PASS | tools/state.py | tools/test_state.py | P0-RECOVERY | Commit recovered once and tampered evidence refused. |
 | R-E04-4 | T-E04-4 | NOT RUN | Coordination log | Worker collision procedure | — | Record interval overlap and attempted fourth worker rejection. |
 
@@ -157,7 +157,7 @@ Consult the [gate inventory](../acceptance/gates.json) for current decisions. Th
 
 | Gate | Implementation and check | Related run | Evidence still needed |
 |---|---|---|---|
-| G01 | Package.swift, tools/app.sh, App/verify.sh | P6-BUILD | Recheck on every product change. |
+| G01 | Package.swift, tools/app.sh, App/verify.sh | P7-VERIFY | PASS on the checked product. Recheck after product changes. |
 | G02 | SessionController, Recorder, Exercise | P3-UI | Authorized live L120 with physical shortcuts and microphone restoration. |
 | G03 | AudioEpoch, Workspace, Preflight/SDK/offline.py | P1-NATIVE | Disconnected no-key run from capture through restore. |
 | G04 | AudioEpoch, Evaluate, Benchmarks/score.py | P1-NATIVE | Representative held-out groups, annotated timing and accuracy review. |
@@ -165,7 +165,7 @@ Consult the [gate inventory](../acceptance/gates.json) for current decisions. Th
 | G06 | Index, Retrieval | P4-PORTABLE | Natural relevance judgments and cold and warm latency. Synthetic lexical pairs only. |
 | G07 | Capture, PrivacyGateway, Deletion, GatewayTests | P5-APP | TCC transitions and combined credential, egress and deletion tests. |
 | G08 | Chunks, Backup, StorageTests, FaultTests | P4-PORTABLE, P6-FAULT | Live crash recovery, interrupted restore and device-level disk faults. |
-| G09 | Resources, Exercise, App/exercise.sh | P3-UI, P6-RESOURCE | Live latency, sustained CPU, RSS, energy and thermal baselines. |
-| G10 | SessionController, L120 | — | Tiered endurance through 24 h and applicable 72 h. |
+| G09 | Resources, Exercise, App/exercise.sh | P7-VERIFY, P6-RESOURCE | Live latency, sustained CPU, RSS, energy and thermal baselines. |
+| G10 | SessionController, L120 | P6-HOUR | Tiered endurance through 24 h and applicable 72 h. |
 | G11 | tools/audit.py, tools/test_audit.py | P5-EVIDENCE | Complete evidence for each applicable case. |
 | G12 | tools/app.sh, tools/smoke.sh | P5-APP | Distribution signing, notarization and independent clean installation. |

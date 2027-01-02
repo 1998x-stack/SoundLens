@@ -163,3 +163,20 @@ stopDuringStart fixture used a missing file and expected eight sessions.
 It no longer reached the race. P6-START verifies zero sessions for missing
 media and exercises eight stops with a real local speech file. Run
 `swift test --build-system native --scratch-path .build/work --filter SessionTests`.
+
+## smoke.single-instance-routing
+
+After the optimized app was left running, opening a second copy under the
+same bundle ID sent the launch to the first process. Standard output could
+not be redirected. App/replay.py first builds the archived product unchanged,
+then isolates only the smoke copy's bundle identifier and ad hoc signature.
+This avoids touching the active user's library. Use the ordinary, unchanged
+bundle smoke with other copies closed to verify delivery identity.
+
+## views.hosting-label-visibility
+
+A hidden NSHostingView exposed no useful accessibility children to this
+in-process test. Window-level labels were insufficient to prove a rendered
+amount. P7-VIEWS (5e1e711) renders only the fixture's SwiftUI detail view
+offscreen, reads it locally through Vision and compares it with the selected
+row. This test cannot establish VoiceOver or physical keyboard support.

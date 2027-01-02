@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-E04-1",
+  "caseSHA256": "876ff4bbc314db5c0d3c382495044c562cabb7ee7764d3b8aff03e99632de2bb",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Per-milestone archived product sources, clean builds and launch smoke. Does not establish full phase acceptance or live capture.",
+  "command": "python3.12 App/replay.py",
+  "artifact": "evidence/P7-REPLAY.json",
+  "artifactSHA256": "b366d098f6568cca5aef5ffafa7a365cfa00e22e93988dad72c3be469bd069e6",
+  "observed": {
+    "dependencyViolations": 0,
+    "unevidencedPromotions": 0,
+    "unrunnableSlices": 0
+  }
+}

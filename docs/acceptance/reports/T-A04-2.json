@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-A04-2",
+  "caseSHA256": "a1a05b0755931261fa15fe2b2c1f3d29c426caa643c126559044d87838c9692d",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Real file input, application handler events and suspended microphone permission continuation. Stale epoch frame-level event and EOF were injected at the coordinator boundary. No physical shortcut or TCC grant claim.",
+  "command": "python3.12 App/commands.py",
+  "artifact": "evidence/P7-CONTROL.json",
+  "artifactSHA256": "e4ed3427e4bdc3ef97d9f2541ecc9fc78d3be253b0d030d80152e8e2369ea4a5",
+  "observed": {
+    "acceptedGenerations": [
+      8
+    ],
+    "stateRollbacks": 0
+  }
+}

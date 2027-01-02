@@ -153,3 +153,31 @@ playback on only one of two citations and expiry on a rejected ASR commit.
 P6-PRIVACY (15cd90c) used 4 process launches and inspected 28 files,
 15 exports and 4 HTTP request bodies. It observed no credential leaks
 or unauthorized canary bytes within those fixtures.
+
+P7-VERIFY (5e5d68b) reran the 27 portable checks, 17 SQL checks, million-row
+test, Swift suites, opt-in loopback fixtures, crash worker, clean builds
+and three optimized launches. The four opt-in tests marked skipped by the
+default Swift command run through App/loopback.py, App/range.py, App/scope.py
+and App/canary.py. See [the delivery report](DELIVERY.md).
+
+P7-JOURNAL (b293f4e) stopped two child processes at durable append and before
+checkpoint replacement. Reconciliation reached sequences 5 and 8 without
+duplicate work. A competing writer failed to enter, and truncation preserved
+the damaged bytes. P7-LOCAL (0d90617) ran the production store under a verified
+App Sandbox signature without client or server entitlements. Search opened
+both sources. Existing AI text remained available after grant revocation.
+No claim about disconnected Apple service behavior follows from this test.
+
+## Final independent checks
+
+- e0d1cbe builds seven historical snapshots with the same lock and verifies
+  idle launch with an isolated bundle identifier. Use `python3.12 App/replay.py`.
+- 53a77b2 compares 100 ms with 50 ms file scheduling in six alternating pairs.
+  See `python3.12 Benchmarks/latency.py` and the paired measurements in
+  [delivery](DELIVERY.md). Retained 100 ms. No statistical significance claim.
+- b84fe8c verifies the handler's repeat latch and the actual coordinator
+  on a disposable file. It checks suspension before delayed permission success
+  and stale events across eight source epochs. Use `python3.12 App/commands.py`.
+- 5e1e711 inspects offscreen SwiftUI text with Vision across two test process
+  launches. Use `python3.12 App/views.py`. The test uses an artificial archive
+  derivative. The live validator would reject that amount change.

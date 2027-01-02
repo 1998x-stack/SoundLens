@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-U03-2",
+  "caseSHA256": "339ec4a3a0689d35139053028b02d69d159cfd262086178ff442246371bd97a7",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Offscreen SwiftUI details inspected with on-device Vision in two processes, provider disabled, no HTTP seen by the Foundation observer. Seeded a historical derivative in the store. No external UI automation, disconnected-host or VoiceOver claim.",
+  "command": "python3.12 App/views.py",
+  "artifact": "evidence/P7-VIEWS.json",
+  "artifactSHA256": "28f3b3095ca6a4b44d53ca89842b8b2bc25d06e003339cd721c9765f328da1cf",
+  "observed": {
+    "raw": "15 mg",
+    "provenanceVisible": true,
+    "rawMutations": 0
+  }
+}

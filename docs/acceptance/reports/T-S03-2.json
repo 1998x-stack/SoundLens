@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-S03-2",
+  "caseSHA256": "44d1caefde2685d9386b89172b352fe764bde92593e7fbbf5df07e0d81eaf51c",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Production storage inside a verified app-only sandbox without network entitlements. The host stayed connected. HTTP requests counted with URLProtocol. The missing optional speaker decodes as nil. AI output was seeded in the local store, then authorization revoked.",
+  "command": "python3.12 App/local.py",
+  "artifact": "evidence/P7-LOCAL.json",
+  "artifactSHA256": "4afa4ed90e5dd37c4c926eaa160583c1e35be89b94369052765f6875ca86e1bb",
+  "observed": {
+    "inventedIdentity": false,
+    "source": "external",
+    "speaker": null
+  }
+}

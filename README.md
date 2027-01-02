@@ -47,6 +47,7 @@ Python 3.12 is used only for verification. Close the app before running the laun
 python3.12 tools/preflight.py --million
 bash App/verify.sh
 python3.12 App/fault.py
+python3.12 App/local.py
 python3.12 Tests/IntelligenceTests/provider.py
 python3.12 App/loopback.py
 python3.12 App/canary.py
@@ -59,4 +60,4 @@ python3.12 tools/audit.py --matrix
 python3.12 tools/gates.py --status
 ```
 
-These checks use local fixtures, temporary Keychain items and loopback servers. The listing and public corpus download use the network. Neither microphone nor system audio is required for these commands. See [coverage](docs/engineering/COVERAGE.md), [handoff](docs/engineering/HANDOFF.md), [experiments](docs/engineering/EXPERIMENTS.md), [specifications](docs/specifications/00_MASTER_SPEC.md) and the [licensed speech sample](Benchmarks/README.md). The release check `python3.12 tools/gates.py` intentionally exits nonzero while any mandatory gate remains open.
+These checks use local fixtures, temporary Keychain items and loopback servers. The listing and public corpus download use the network. Neither microphone nor system audio is required for these commands. See [the delivery report](docs/engineering/DELIVERY.md), [coverage](docs/engineering/COVERAGE.md), [handoff](docs/engineering/HANDOFF.md), [experiments](docs/engineering/EXPERIMENTS.md), [specifications](docs/specifications/00_MASTER_SPEC.md) and the [licensed speech sample](Benchmarks/README.md). The release check `python3.12 tools/gates.py` intentionally exits nonzero while any mandatory gate remains open.
