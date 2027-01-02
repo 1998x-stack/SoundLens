@@ -48,9 +48,13 @@ struct Recorder: View {
                 Text(idle ? "SoundLens" : state.phase.rawValue).fontWeight(.semibold)
                 if !idle { Text(clockText(state.elapsed)).monospacedDigit() }
                 Spacer()
-                Button(model.expanded ? "Compact" : "Live transcript", systemImage: model.expanded ? "chevron.up" : "chevron.down") {
-                    model.expanded.toggle()
-                    model.sizePanel()
+                Button(model.recorderMode == .captions ? "Compact" : "Live captions", systemImage: "captions.bubble") {
+                    model.display(model.recorderMode == .captions ? .compact : .captions)
+                }
+                .help(model.recorderMode == .captions ? "Return to compact recorder" : "Show larger live captions")
+                Button(model.recorderMode == .focus ? "Compact" : "Focus transcript",
+                       systemImage: model.recorderMode == .focus ? "chevron.up" : "chevron.down") {
+                    model.display(model.recorderMode == .focus ? .compact : .focus)
                 }
                 Button("Open library", systemImage: "books.vertical") { model.open() }
                 Button("Hide recorder", systemImage: "minus") { model.panel?.orderOut(nil) }
@@ -89,7 +93,10 @@ struct Recorder: View {
             let caption = Text(!state.notice.isEmpty ? state.notice : !model.message.isEmpty ? model.message :
                     idle ? (model.retain ? "Keep audio and text · Record only with permission" : "Text only · Record only with permission") :
                     state.partial.isEmpty ? state.recent.last ?? "Listening for speech…" : state.partial)
-                .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                .font(model.recorderMode == .captions ? .title3 : .caption)
+                .foregroundStyle(model.recorderMode == .captions ? .primary : .secondary)
+                .lineLimit(model.recorderMode == .captions ? 2 : 1)
+                .truncationMode(model.recorderMode == .captions ? .head : .tail)
             if let trace = state.trace, !idle, state.notice.isEmpty, model.message.isEmpty,
                state.partial.rangeOfCharacter(from: .alphanumerics) != nil {
                 caption.textRenderer(PartialRenderer { [weak model] in
@@ -102,7 +109,7 @@ struct Recorder: View {
                     trace.mark(.visible)
                 })
             } else { caption }
-            if model.expanded {
+            if model.recorderMode == .focus {
                 Divider()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 8) {
@@ -122,7 +129,7 @@ struct Recorder: View {
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 10)
-        .frame(width: 440, height: model.expanded ? 324 : 114)
+        .frame(width: model.recorderMode.size.width, height: model.recorderMode.size.height)
         .background { if opaque { Color(nsColor: .windowBackgroundColor) } else { Rectangle().fill(.regularMaterial) } }
         .clipShape(.rect(cornerRadius: 20))
         .overlay(RoundedRectangle(cornerRadius: 20).stroke(.secondary.opacity(0.25)))

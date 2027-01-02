@@ -24,11 +24,18 @@ import UniformTypeIdentifiers
             Divider()
             Button("Quit SoundLens") { NSApp.terminate(nil) }.keyboardShortcut("q")
         } label: {
-            if let model = delegate.model, model.live.phase != .idle {
-                Label(model.live.phase.rawValue, systemImage: "record.circle.fill")
-            } else {
-                Label("SoundLens", systemImage: "waveform.circle")
-            }
+            RecorderStatus(delegate: delegate)
+        }
+    }
+}
+
+private struct RecorderStatus: View {
+    @ObservedObject var delegate: Delegate
+    var body: some View {
+        if let model = delegate.model, model.live.phase != .idle {
+            Label(model.live.phase.rawValue, systemImage: "record.circle.fill")
+        } else {
+            Label("SoundLens", systemImage: "waveform.circle")
         }
     }
 }
@@ -62,7 +69,7 @@ import UniformTypeIdentifiers
                         if CommandLine.arguments.contains("--repeat-exercise") {
                             model.window?.orderOut(nil)
                             model.query = ""
-                            model.expanded = false
+                            model.display(.compact)
                             model.show()
                             try await exercise(model, root: root, fixture: fixture)
                         }
@@ -132,7 +139,23 @@ import UniformTypeIdentifiers
     var pendingEntry: String?
     var query = ""
     var live = LiveState()
-    var expanded = false
+    enum RecorderMode: CaseIterable {
+        case compact, captions, focus
+
+        var size: NSSize {
+            switch self {
+            case .compact: NSSize(width: 440, height: 114)
+            case .captions: NSSize(width: 560, height: 162)
+            case .focus: NSSize(width: 440, height: 324)
+            }
+        }
+    }
+    private(set) var recorderMode = RecorderMode.compact
+
+    func display(_ mode: RecorderMode) {
+        recorderMode = mode
+        sizePanel()
+    }
     var message = ""
     var working = false
     var panel: NSPanel?
@@ -237,7 +260,7 @@ import UniformTypeIdentifiers
     func sizePanel() {
         guard let p = panel else { return }
         let top = p.frame.maxY
-        p.setContentSize(NSSize(width: 440, height: expanded ? 324 : 114))
+        p.setContentSize(recorderMode.size)
         p.setFrameTopLeftPoint(NSPoint(x: p.frame.minX, y: top))
         clamp()
     }

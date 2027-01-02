@@ -52,8 +52,7 @@ import Storage
         prior = live.elapsed
         if live.phase == .recording {
             if !marked && live.elapsed > 300_000_000 {
-                model.expanded = true
-                model.sizePanel()
+                model.display(.focus)
                 model.hotkeys.model = model
                 for _ in 0..<11 { model.hotkeys.accept(2, down: true) }
                 model.hotkeys.accept(2, down: false)
