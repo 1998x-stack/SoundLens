@@ -1,0 +1,22 @@
+{
+  "taskID": "P7-LATENCY",
+  "parent": "e0d1cbe7ff7d4e18290e0a2526ae46de2bab1810",
+  "testedTree": "d507b66f5af6542ab1244bbb3a49883b8a73e3a0",
+  "runs": [
+    {
+      "command": "python3.12 Benchmarks/latency.py",
+      "output": "Development only 1afe63e69c92f19289a96d0fdc3adb54132cc04ae4fe5389603aed127ba02ddf source 1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d\n{\"cpu\": 0.106963, \"elapsed\": 6.79277875, \"firstFinal\": 6.788240958, \"firstPartial\": 5.072331542, \"intervalMS\": 100, \"pair\": 0, \"peakBytes\": 13631488, \"repeat\": 1, \"wordErrors\": 0}\n{\"cpu\": 0.0843, \"elapsed\": 3.727889083, \"firstFinal\": 3.7257145830000002, \"firstPartial\": 2.107394542, \"intervalMS\": 50, \"pair\": 0, \"peakBytes\": 14237696, \"repeat\": 1, \"wordErrors\": 0}\n{\"cpu\": 0.080091, \"elapsed\": 3.465941125, \"firstFinal\": 3.083232583, \"firstPartial\": 1.165105458, \"intervalMS\": 50, \"pair\": 1, \"peakBytes\": 14368768, \"repeat\": 1, \"wordErrors\": 0}\n{\"cpu\": 0.065816, \"elapsed\": 3.4547774589999998, \"firstFinal\": 3.033221875, \"firstPartial\": 1.104908875, \"intervalMS\": 100, \"pair\": 1, \"peakBytes\": 14204928, \"repeat\": 1, \"wordErrors\": 0}\n{\"cpu\": 0.078443, \"elapsed\": 3.688485584, \"firstFinal\": 3.684900667, \"firstPartial\": 2.070867459, \"intervalMS\": 50, \"pair\": 0, \"peakBytes\": 13893632, \"repeat\": 2, \"wordErrors\": 0}\n{\"cpu\": 0.080845, \"elapsed\": 4.919200333, \"firstFinal\": 4.915462791, \"firstPartial\": 2.0334865, \"intervalMS\": 100, \"pair\": 0, \"peakBytes\": 13811712, \"repeat\": 2, \"wordErrors\": 0}\n{\"cpu\": 0.068717, \"elapsed\": 3.472969375, \"firstFinal\": 3.064147125, \"firstPartial\": 1.131670125, \"intervalMS\": 100, \"pair\": 1, \"peakBytes\": 14303232, \"repeat\": 2, \"wordErrors\": 0}\n{\"cpu\": 0.078472, \"elapsed\": 3.456723291, \"firstFinal\": 3.081035833, \"firstPartial\": 1.1476264999999999, \"intervalMS\": 50, \"pair\": 1, \"peakBytes\": 14254080, \"repeat\": 2, \"wordErrors\": 0}\n{\"cpu\": 0.068862, \"elapsed\": 3.666513208, \"firstFinal\": 3.663605833, \"firstPartial\": 1.9966667500000002, \"intervalMS\": 100, \"pair\": 0, \"peakBytes\": 13844480, \"repeat\": 3, \"wordErrors\": 0}\n{\"cpu\": 0.086888, \"elapsed\": 3.6892004590000003, \"firstFinal\": 3.6842635, \"firstPartial\": 2.056569875, \"intervalMS\": 50, \"pair\": 0, \"peakBytes\": 13893632, \"repeat\": 3, \"wordErrors\": 0}\n{\"cpu\": 0.102579, \"elapsed\": 3.652068166, \"firstFinal\": 3.2524620410000002, \"firstPartial\": 1.34327875, \"intervalMS\": 50, \"pair\": 1, \"peakBytes\": 13828096, \"repeat\": 3, \"wordErrors\": 0}\n{\"cpu\": 0.070897, \"elapsed\": 3.519801125, \"firstFinal\": 3.111205792, \"firstPartial\": 1.181090667, \"intervalMS\": 100, \"pair\": 1, \"peakBytes\": 14303232, \"repeat\": 3, \"wordErrors\": 0}\nfirstPartial median100 1.5888787085000002 median50 1.6999243125 medianPairedDelta 0.048642041999999996\nfirstFinal median100 3.3874058125 median50 3.4683627705 medianPairedDelta 0.01877318750000012\nelapsed median100 3.5931571665 median50 3.670276875 medianPairedDelta -0.0025412089999998777\ncpu median100 0.06987950000000001 median50 0.0821955 medianPairedDelta 0.012014999999999998\npeakBytes median100 14024704.0 median50 14065664.0 medianPairedDelta 65536.0\nwordErrors median100 0.0 median50 0.0 medianPairedDelta 0.0\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-S02-1",
+    "R-E03-2",
+    "R-P06-2"
+  ],
+  "tests": [
+    "T-S02-1",
+    "T-E03-2",
+    "T-P06-2"
+  ]
+}
