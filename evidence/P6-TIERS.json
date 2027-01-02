@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-TIERS",
+  "parent": "6d3e0b3aa4187083f88eaabd5b291a8726a4312d",
+  "testedTree": "4852f80757cb8c87dcbff2fc90a28b10f72f7c84",
+  "runs": [
+    {
+      "command": "python3.12 tools/endurance_test.py",
+      "output": "test_inherited_lock_survives_supervisor_death (__main__.SupervisorTests.test_inherited_lock_survives_supervisor_death) ... ok\ntest_invalid_telemetry (__main__.SupervisorTests.test_invalid_telemetry) ... ok\ntest_no_summing_or_mutation (__main__.SupervisorTests.test_no_summing_or_mutation) ... ok\ntest_reject_changed_clip (__main__.SupervisorTests.test_reject_changed_clip) ... ok\ntest_reject_gapped_heartbeat (__main__.SupervisorTests.test_reject_gapped_heartbeat) ... ok\ntest_unexpected_exit_preserves_attempt (__main__.SupervisorTests.test_unexpected_exit_preserves_attempt) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.218s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/endurance.py smoke",
+      "output": "swift-driver version: 1.168.6 {\"ai\": false, \"build\": [\"swift\", \"build\", \"--build-system\", \"native\", \"--force-resolved-versions\", \"--product\", \"Evaluate\", \"-c\", \"release\", \"-j\", \"4\"], \"environment\": {\"hardware\": \"Mac17,2\", \"os\": \"26D5036g\", \"python\": \"3.12.16\", \"sqlite\": \"3.55.0\"}, \"head\": \"6d3e0b3aa4187083f88eaabd5b291a8726a4312d\", \"locale\": \"en-US\", \"realtime\": true, \"retain\": false, \"sdk\": \"27.3\", \"sha256\": {\"Evaluate\": \"0531f9b38313169cde178b1b96720e1ab7594d994dbdfd917bb66f258203b30d\", \"Replay.swift\": \"4d87fbec8b28cfef73e77e9caa70e1ba04b1512b5bfcd9f6d8610c7342676846\", \"clip.flac\": \"9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23\", \"endurance.py\": \"0c9a73ffd8c43b8a6a5c3ead0145011dcf9d449cb23d91ca4788e6e8e824ed6f\", \"state.py\": \"7507dd63eccacd01905f689313af1edcd76fe033ef9c44c9cfdd12ccfab18708\"}, \"source\": \"file\", \"swift\": \"Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)\\nTarget: arm64-apple-macosx27.4.0\", \"tiers\": [60], \"tree\": \"18be1c8137ffb9b9d17c14935e786fdcbb23f9ea\"}\n{\"audioFolders\": 0, \"db\": {\"dbBytes\": 380928, \"durationNS\": 60000000000, \"gaps\": 0, \"indexed\": 11, \"integrity\": \"sqlite+fk+fts5\", \"latestFinalNS\": 58680000000, \"minutes\": 1, \"units\": 11, \"walBytes\": 0}, \"exit\": 0, \"freeBytes\": 133068460032, \"heartbeatSHA256\": \"a60f2b63237d9d5c84ca2833b385f3e4afcde38a7b8f0c56af03cb812283dc8b\", \"native\": {\"awakeNS\": 60853606416, \"droppedBuffers\": 0, \"frames\": 960000, \"idle\": 1, \"lowPower\": 0, \"maxFootprint\": 10158632, \"processEnergyNJ\": 1156981293, \"processWrites\": 8601600, \"queueDepth\": 0, \"queueHighWater\": 4, \"retries\": 0, \"sessionNS\": 60853601542, \"sourceNS\": 60000000000, \"thermal\": 0}, \"observedSeals\": 5, \"planSHA256\": \"dc7732755096264f698eb9e835089eb9c3304ddfe985ef947a5c8867041ac011\", \"sampledPeakRSS\": 16744448, \"sourceSHA256\": \"4d495df94f54b43500cc01c1adad02f8e7a7c38de666be925b54e12855c90cb5\", \"summary\": {\"maxima\": {\"sharedSpeechRSSBytes\": 61964288, \"thermal\": 0, \"walBytes\": 976472, \"workerCPUPercent\": 2.4}, \"rssChangeBytes\": 9781248, \"samples\": 13}, \"uptime\": 61.45972487493418, \"utc\": 1798870511.1992278}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-1",
+    "R-E03-1",
+    "R-E03-2",
+    "R-A03-1"
+  ],
+  "tests": [
+    "T-P06-1",
+    "T-E03-1",
+    "T-E03-2",
+    "T-A03-1"
+  ]
+}
