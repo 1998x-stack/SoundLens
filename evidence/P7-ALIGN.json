@@ -1,0 +1,30 @@
+{
+  "taskID": "P7-ALIGN",
+  "parent": "38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4",
+  "testedTree": "f3b769e2c4fc968e1a254b685b8c321d51615496",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 24,\n    \"PASS\": 68\n  }\n}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D01-2",
+    "R-K03-1",
+    "R-K03-2",
+    "R-K03-3",
+    "R-P05-1",
+    "R-S04-1",
+    "R-K01-4"
+  ],
+  "tests": [
+    "T-D01-2",
+    "T-K03-1",
+    "T-K03-2",
+    "T-K03-3",
+    "T-P05-1",
+    "T-S04-1",
+    "T-K01-4"
+  ]
+}

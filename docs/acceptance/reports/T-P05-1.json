@@ -1,16 +1,18 @@
 {
   "status": "PASS",
   "test": "T-P05-1",
+  "caseSHA256": "4b45ea10e5ad260852c93d2824884172c6bd19e17e9ab33d864e8feb5193b9a4",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "Synthetic external and thought epochs. Search verified the independent thought and timestamp after deletion and reopen.",
+  "command": "bash App/legacy.sh",
+  "artifact": "evidence/P7-LEGACY.json",
+  "artifactSHA256": "e08c5d3c656649ba0a68bb7376fa81bd03bd62723a042dc769fe4c22a154880f",
+  "commit": "38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4",
+  "testedTree": "2d221bd367d65fbc3222115e38ab29e1cded29c8",
   "observed": {
     "deletedHits": 0,
     "thoughtHits": 1,
     "thoughtTimestampPreserved": true
-  },
-  "caseSHA256": "4b45ea10e5ad260852c93d2824884172c6bd19e17e9ab33d864e8feb5193b9a4",
-  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter StorageTests",
-  "environment": "macOS 27.4 arm64, SDK 27.3, Swift 6.4.4, GRDB 7.12.1, SQLite 3.54.0, disposable WAL library",
-  "reviewer": "Codex integration review",
-  "artifact": "evidence/P4-PORTABLE.json",
-  "artifactSHA256": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
-  "scope": "Synthetic external and thought epochs. Search verified the independent thought and timestamp after deletion and reopen."
+  }
 }

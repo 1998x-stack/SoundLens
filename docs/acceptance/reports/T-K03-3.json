@@ -1,15 +1,18 @@
 {
   "status": "PASS",
   "test": "T-K03-3",
+  "caseSHA256": "065d07bf0a532a9968645d400eb5bae3d1c2a8975ec9ca3093005e146679c756",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "Native app GRDB store, canonical rows, Apple tokenizer and SQLite FTS5. Synthetic fixtures only.",
+  "command": "bash App/legacy.sh",
+  "artifact": "evidence/P7-LEGACY.json",
+  "artifactSHA256": "e08c5d3c656649ba0a68bb7376fa81bd03bd62723a042dc769fe4c22a154880f",
+  "commit": "38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4",
+  "testedTree": "2d221bd367d65fbc3222115e38ab29e1cded29c8",
   "observed": {
     "matchSyntaxErrors": 0,
     "normalizationDifferences": 0,
     "operatorInjection": false
-  },
-  "caseSHA256": "065d07bf0a532a9968645d400eb5bae3d1c2a8975ec9ca3093005e146679c756",
-  "command": "Preflight/GRDB/run.sh",
-  "environment": "macOS 27.4 arm64, Swift 6.4.4, macOS SDK 27.3, GRDB 7.12.1, SQLite 3.54.0, disposable preflight library",
-  "reviewer": "Codex integration review",
-  "artifact": "evidence/P0-TRANSACTIONS.json",
-  "artifactSHA256": "f55de8c44daeab10e4c4ae61056f9e6a6b3dc3cb7e9e77775a02c7f30bd2084f"
+  }
 }
