@@ -49,3 +49,12 @@ No credentialed signing, external inference, telemetry, model installation,
 real corpus evaluation or endurance test was performed. Live probes kept
 aggregate counts only. Full Xcode, interactive and host
 offline checks remain open. See the [handoff](HANDOFF.md).
+
+## January 3 file endurance checkpoint
+
+The [second four-hour attempt](../../evidence/P6-FOUR.json) processed
+230,400,000 frames and 2,878 indexed finals over 14,402.006 s.
+[The tier reviewer](../../tools/monitor_tiers.py) confirmed two completed
+durations. The eight-hour attempt was running at this checkpoint.
+See [the handoff](HANDOFF.md) for the live status command. These are
+controlled file runs. G10 remains open.

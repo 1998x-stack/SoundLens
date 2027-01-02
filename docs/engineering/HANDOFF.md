@@ -81,3 +81,21 @@ leaves local diagnostics in runs. Use start after repair. Three identical
 failure signatures block the task. To stop explicitly use
 `block TASK 'cause' --resume 'intervention and command'` or cancel with
 the same arguments. Never start capture from journal recovery.
+
+## Tier review for replay-k8g0m_qb
+
+The pinned file job at 1edc100 passed [one hour](../../evidence/P6-RUN.json)
+and [four hours](../../evidence/P6-FOUR.json) in separate sessions.
+Use `python3.12 tools/monitor_tiers.py --job replay-k8g0m_qb` for an
+independent one-shot check after the continuous reviewer exits. A busy
+review lock means another reviewer is active. Read its atomic
+`.state/endurance/replay-k8g0m_qb/reviews/progress.json` instead.
+Always compare the timestamp with the actual supervisor and its newest
+heartbeat. Each review records the pinned source, executable, input hash
+and counters. It cannot authorize a hardware release. Keep all stack
+samples and database files private.
+
+For a new terminal result use `python3.12 tools/tier_report.py HOURS
+--job replay-k8g0m_qb --attempt ATTEMPT`. Create a distinct journal task
+for reviewed evidence. Verify order, timing and startup history. Do not
+skip a failed tier or treat partial progress as success.

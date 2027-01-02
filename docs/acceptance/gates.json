@@ -97,12 +97,14 @@
   },
   "G10": {
     "status": "NOT RUN",
-    "reason": "1 h wall-clock file replay passed. First 4 h attempt stalled before native input. Second attempt started from zero. Mandatory live hardware endurance remains unverified.",
+    "reason": "Independent 1 h and 4 h file attempts passed. One separate failed startup is preserved. Live 24 h and applicable 72 h validation remains unmeasured.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-HOUR.json": "c3c9be11b5d91524ed2b72906e85c74dbdb417993e3b63e23d838d24bbe36bc4",
       "evidence/P6-TIERS.json": "0f31bd872cf7674622eb8a8f41f0c2f96b9d172731aa494b396d89d482710ce5",
-      "evidence/P6-RUN.json": "d951847b8c1187e3fe6540c89c1a2339b8ed0428bba124a3713cd6064e832b36"
+      "evidence/P6-RUN.json": "d951847b8c1187e3fe6540c89c1a2339b8ed0428bba124a3713cd6064e832b36",
+      "evidence/P6-FOUR.json": "b8fdcfdc36e2e00066287f44943e77a7853c7a861f7f603902c33e5d23db05c9",
+      "evidence/P7-SUSTAIN.json": "3faa31b4d6888e8bd4344cb381d196f72b24939c10f1a19699b5b9e0cb7c4cf1"
     }
   },
   "G11": {
