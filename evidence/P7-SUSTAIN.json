@@ -1,0 +1,29 @@
+{
+  "taskID": "P7-SUSTAIN",
+  "parent": "09fc5b2ec717ecc80a11e8cd166ba0cc395b95a5",
+  "testedTree": "f88643bbc008b7f2ce839cdff093a448598178de",
+  "runs": [
+    {
+      "command": "python3.12 tools/test_monitor_tiers.py",
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/monitor_tiers.py --job replay-k8g0m_qb",
+      "output": "{\"head\": \"1edc1004e9735248f411228508142a805a0a8bf1\", \"live\": {\"attempt\": \"28800-1\", \"finals\": 738, \"frames\": 59128000, \"gaps\": 0, \"terminalSample\": null, \"uptime\": 3705.426957041025}, \"pendingSeconds\": 28800, \"state\": \"running\", \"verified\": {\"14400-2\": \"7695955792ed41912b310cbad25873b3f0ddafc3b6ee161dc2f837b622f4b160\", \"3600-1\": \"142104217f7b7c2dbb3095f75afa5244a95f030bf6612c48c8ae5b1f623ed52d\"}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-1",
+    "R-E03-2",
+    "R-E04-2",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E03-1",
+    "T-E03-2",
+    "T-E04-2",
+    "T-E04-3"
+  ]
+}
