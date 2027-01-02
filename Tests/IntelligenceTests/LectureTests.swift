@@ -1,4 +1,5 @@
 import AppKit
+import Audio
 import Foundation
 import Storage
 import SwiftUI
@@ -16,7 +17,8 @@ func lectureBookmark() async throws {
     let start = ContinuousClock.now
     if record {
         try #require(model.sessions.isEmpty && !model.ai.active)
-        await model.control.start(.file(temp.appending(path: "lesson.wav")), locale: "en-US", retain: false)
+        let trace = LatencyTrace()
+        await model.control.start(.file(temp.appending(path: "lesson.wav")), locale: "en-US", retain: false, trace: trace)
         var marked = false
         while true {
             let state = await model.control.snapshot
@@ -27,7 +29,13 @@ func lectureBookmark() async throws {
             }
             try await Task.sleep(for: .milliseconds(100))
         }
+        let stopped = await model.control.snapshot
+        let info: [String:Any] = ["counters":trace.counters,"timing":trace.timestamps,
+                                  "elapsedNS":stopped.elapsed,"notice":stopped.notice,
+                                  "budget":model.resources.state.rawValue,"marked":marked]
+        try JSONSerialization.data(withJSONObject:info).write(to:temp.appending(path:"diagnostic.json"),options:.atomic)
         try #require(marked && ContinuousClock.now - start >= .seconds(600))
+        try #require(stopped.notice.isEmpty && trace.counters["frames"] == 9_600_000)
     }
     let elapsed = start.duration(to: .now).components
     let sessions = try store.sessions()

@@ -1,7 +1,10 @@
 """Original bilingual lesson. Local macOS voices, no audio or recognition text exported."""
 from hashlib import sha256
 import json
+import sqlite3
+import sys
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -68,10 +71,18 @@ def main():
         for phase in ("record","reopen"):
             log=folder/f"lecture-{phase}.log"
             with log.open("wb") as output:
-                subprocess.run(["swift","test","--force-resolved-versions","--build-system","native",
+                result = subprocess.run(["swift","test","--force-resolved-versions","--build-system","native",
                                 "--scratch-path",".build/work","--filter","lectureBookmark"],
                                env=dict(os.environ,SL_LESSON=str(work),SL_PHASE=phase),
-                               stdout=output,stderr=subprocess.STDOUT,check=True,timeout=800)
+                               stdout=output,stderr=subprocess.STDOUT,timeout=800)
+            if result.returncode:
+                failed = Path(tempfile.mkdtemp(dir=folder,prefix="failed-lecture-"))
+                for name in ["diagnostic.json","Library/library.sqlite3","Library/library.sqlite3-wal"]:
+                    source = work / name
+                    if source.is_file():
+                        shutil.copyfile(source, failed/source.name)
+                shutil.copyfile(log, failed/log.name)
+                raise ValueError(f"{phase} failed, inspect local {failed.name}")
             row,=[json.loads(line[7:]) for line in log.read_text().splitlines() if line.startswith("LESSON ")]
             if phase=="record":
                 first=row
@@ -83,5 +94,37 @@ def main():
                       endNS=row["end"],durationNS=first["duration"],elapsed=first["elapsed"],processes=2))))
 
 
+def inspect_interruption(name):
+    # Only the synthetic file run lives here. Do not open an application library.
+    if Path(name).name != name or not name.startswith("failed-lecture-"):
+        raise ValueError("expected an isolated interrupted lecture")
+    root = Path(".state/runs").resolve()
+    work = root / name
+    if work.is_symlink() or work.resolve().parent != root:
+        raise ValueError("invalid run directory")
+    note = json.loads((work/"diagnostic.json").read_bytes())
+    db = sqlite3.connect((work/"library.sqlite3").as_uri()+"?mode=ro", uri=True)
+    try:
+        sessions = db.execute("SELECT state,retention FROM sessions").fetchall()
+        gaps = db.execute("SELECT count(*) FROM capture_gaps").fetchone()[0]
+        units = db.execute("SELECT count(*) FROM transcript_units").fetchone()[0]
+        if (sessions != [("incomplete",0)] or gaps < 1 or units < 1 or
+                db.execute("PRAGMA integrity_check").fetchall() != [("ok",)] or
+                db.execute("PRAGMA foreign_key_check").fetchall() or
+                note["budget"] != "critical" or note["marked"] or
+                note["notice"] != "Recording interrupted under critical system pressure."):
+            raise ValueError("missing evidence of a controlled early pressure stop")
+        print(json.dumps(dict(outcome="incomplete",budget=note["budget"],gaps=gaps,
+                              units=units,elapsedNS=note["elapsedNS"],counters=note["counters"],
+                              diagnosticSHA256=sha256((work/"diagnostic.json").read_bytes()).hexdigest())))
+    finally:
+        db.close()
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv)==3 and sys.argv[1]=="--inspect-interruption":
+        inspect_interruption(sys.argv[2])
+    elif len(sys.argv)==1:
+        main()
+    else:
+        raise SystemExit("Unexpected lecture arguments")

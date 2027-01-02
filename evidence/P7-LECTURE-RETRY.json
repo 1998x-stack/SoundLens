@@ -1,0 +1,27 @@
+{
+  "taskID": "P7-LECTURE-RETRY",
+  "parent": "ab69406f0b460645e25575575e3ed41308047c0b",
+  "testedTree": "4d5e927527ecbe78e424accb0985d8bfea0a4e79",
+  "runs": [
+    {
+      "command": "python3.12 App/lecture.py --inspect-interruption failed-lecture-0d9gx5la",
+      "output": "{\"outcome\": \"incomplete\", \"budget\": \"critical\", \"gaps\": 1, \"units\": 5, \"elapsedNS\": 44200000000, \"counters\": {\"queueHighWater\": 0, \"retries\": 0, \"droppedBuffers\": 0, \"queueDepth\": 0, \"frames\": 707200}, \"diagnosticSHA256\": \"3823af71282ec53ed17fbf9dc5aa295c4407ef800901df5a46d393ad60952e75\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter CueTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (1.50s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite CueTests started.\n◇ Test isolatedFileMeasurements() started.\n{\"details\":{\"openReaderChecks\":1,\"optionalFailures\":1,\"readerDelayMS\":300},\"observed\":{\"prematureDeletes\":0,\"rawReadable\":true,\"remainingAudio\":0},\"test\":\"T-A03-2\"}\n{\"details\":{\"failures\":1,\"modes\":[\"disabled\",\"invalid channel\"]},\"observed\":{\"blockedCommits\":0,\"cleanupRuns\":2,\"searchableRuns\":2},\"test\":\"T-S03-1\"}\n{\"details\":{\"aboveNoise\":36815,\"asrQueued\":56534,\"inputFrames\":56534,\"negative\":56534,\"writer\":56534},\"observed\":{\"missingVoicedFrames\":0,\"missingWriterFrames\":0},\"test\":\"T-A02-2\"}\nOptional pitch windows evaluated=24 identity assignments=0\n✔ Test isolatedFileMeasurements() passed after 6.475 seconds.\n✔ Suite CueTests passed after 6.476 seconds.\n✔ Test run with 1 test in 1 suite passed after 6.476 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P02-1",
+    "R-A03-2",
+    "R-E03-2"
+  ],
+  "tests": [
+    "T-P02-1",
+    "T-A03-2",
+    "T-E03-2"
+  ]
+}
