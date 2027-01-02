@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-K01-3",
+  "caseSHA256": "a79a42614af355c6ead04c2ff610cf2e8673517728dace17a6220e9f36c1607d",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Four Swift processes with a temporary credential, authorized local speech fixture, isolated provider and redirect receiver. Measurements apply to observed requests and scanned local artifacts only.",
+  "command": "python3.12 App/canary.py",
+  "artifact": "evidence/P6-PRIVACY.json",
+  "artifactSHA256": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9",
+  "observed": {
+    "authRetries": 0,
+    "canaryBytes": 0,
+    "errorVisible": true,
+    "syntheticOnly": true
+  }
+}

@@ -4,7 +4,7 @@ The app builds and launches on arm64 macOS 27.4 targeting macOS 26.0.
 File-to-panel transcription, search and cleanup have run on licensed audio.
 Real microphone and system recording in this app are still unverified.
 See [coverage](COVERAGE.md) and [gate inventory](../acceptance/gates.json).
-At P6-TRACE, 32 of 92 cases have scoped results. No tag or distribution release.
+At P6-RESULTS, 45 of 92 cases have scoped results. No tag or distribution release.
 
 | Slice | Capability | Evidence |
 |---|---|---|

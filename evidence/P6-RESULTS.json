@@ -1,0 +1,49 @@
+{
+  "taskID": "P6-RESULTS",
+  "parent": "15cd90ca9b9f779980de74607292682acc793cbe",
+  "testedTree": "46167535e6c5c9958f091097f7a7751dc8f826d8",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 47,\n    \"PASS\": 45\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_audit tools.test_gates",
+      "output": ".............\n----------------------------------------------------------------------\nRan 13 tests in 1.303s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A02-1",
+    "R-A03-3",
+    "R-S02-1",
+    "R-E03-2",
+    "R-P03-3",
+    "R-P06-3",
+    "R-D02-2",
+    "R-D02-3",
+    "R-K01-3",
+    "R-E03-3",
+    "R-E01-2",
+    "R-U03-1",
+    "R-U05-2",
+    "R-U06-3"
+  ],
+  "tests": [
+    "T-A02-1",
+    "T-A03-3",
+    "T-S02-1",
+    "T-E03-2",
+    "T-P03-3",
+    "T-P06-3",
+    "T-D02-2",
+    "T-D02-3",
+    "T-K01-3",
+    "T-E03-3",
+    "T-E01-2",
+    "T-U03-1",
+    "T-U05-2",
+    "T-U06-3"
+  ]
+}

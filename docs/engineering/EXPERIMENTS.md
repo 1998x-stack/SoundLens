@@ -142,3 +142,14 @@ listed deepseek-flash on 2027-01-02 local time. No paid model was invoked.
   all 60 input minutes. Wall time 37.60 s, peak process RSS 21,790,720 bytes.
   This is an accelerated throughput observation. Final count is not a
   per-utterance accuracy check. Run `bash App/long.sh 3600 fast`.
+
+P6-HOUR (d1609b6) is the [one-hour result](ENDURANCE.md). P6-SAFETY
+(5488a46) verifies stop precedence under Thread Sanitizer and 80,000
+owned file frames over pause and resume. P6-RANGE (8bd5390) exercises
+a 2–4 s authorization entirely inside one segment plus transactional
+intent events. P6-AUDIOQA (a829992) measured exact PCM agreement on
+124,800 samples, 8 accepted and 4 rejected buffers under a stall, muted
+playback on only one of two citations and expiry on a rejected ASR commit.
+P6-PRIVACY (15cd90c) used 4 process launches and inspected 28 files,
+15 exports and 4 HTTP request bodies. It observed no credential leaks
+or unauthorized canary bytes within those fixtures.

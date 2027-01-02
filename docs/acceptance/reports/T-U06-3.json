@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-U06-3",
+  "caseSHA256": "d36db16cfc0cb350e23630dc9ee53d77b6320dc1fd083d2e7e92fe28232b616c",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Local synthetic spoken phrase with real Apple results, muted archive playback and file inventory. Delivery failure injected at SQL commit with a controlled expiry clock.",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter 'RecoveryTests|MeasuredTests'",
+  "artifact": "evidence/P6-AUDIOQA.json",
+  "artifactSHA256": "15222290d1f334aee77c1ab5019991c4df72c87cd21a4633f40b0cf938c96d5b",
+  "observed": {
+    "deletedPlayback": false,
+    "playableArchives": 1,
+    "textCitations": 2
+  }
+}

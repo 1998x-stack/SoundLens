@@ -140,3 +140,18 @@ a signal 5 on teardown. P6-RESOURCE (9eb03ec) creates and activates the
 source together in start(). The resourceHysteresis test now runs without a
 system monitor and rejects stale recovery events. Actual device pressure
 still needs controlled hardware testing.
+
+## consent.stop-during-microphone-preflight
+
+A stop issued while authorization was suspended could wait on the prompt.
+P6-SAFETY (5488a46) invalidates the pending request ID immediately, closes
+the prior epoch and ignores the late permission reply. Run
+`bash App/sanitizer.sh`. The first build was interrupted before testing,
+so the subsequent successful sanitizer run is the evidence.
+
+## tests.synthetic-provider-prompt
+
+P6-PRIVACY (15cd90c) first rejected the test request. The assertion was
+prepending the analysis instruction to the synthetic check. The two paths
+have distinct system messages. Compare the exact schema for each. Run
+`python3.12 App/canary.py` for request, redirect, Keychain and restore checks.

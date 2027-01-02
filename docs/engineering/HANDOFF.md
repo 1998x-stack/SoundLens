@@ -12,7 +12,7 @@ trailer binds each commit's file even after branch advancement.
 
 ## Resumption order
 
-1. For P6-HOUR check `python3.12 tools/soak.py --running`. Once complete,
+1. P6-HOUR finished successfully. See [the endurance record](ENDURANCE.md).
    `python3.12 tools/soak.py` verifies duration, 60 minutes with finals, cleanup and gaps.
    A failed or blocked sample must never count as an hour. Build the pinned Evaluate
    product with the native builder and use `python3.12 tools/worker.py queue soak`

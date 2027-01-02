@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "test": "T-E01-2",
+  "caseSHA256": "ec5dbf61ea12b5fbf0a85c4c851d1b89ee58cc9923298addf563d868b2a8cfed",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Sanitized application build. Suspended microphone permission preflight during actual file playback, stopped then resolved the synthetic permission. No physical microphone authorization claim.",
+  "command": "bash App/sanitizer.sh",
+  "artifact": "evidence/P6-SAFETY.json",
+  "artifactSHA256": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b",
+  "observed": {
+    "stateRegressions": 0,
+    "dataRaces": 0,
+    "leasesAfterStop": 0
+  }
+}

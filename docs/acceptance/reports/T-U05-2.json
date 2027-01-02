@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-U05-2",
+  "caseSHA256": "2a34998a46678e00b941d692aa3348b62c188ba22f5afe2a8bc7f66e20632ee6",
+  "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
+  "reviewer": "Codex integration review",
+  "scope": "Measured native assistant notifications and scope dispatch after real store transactions. Synthetic loopback endpoint, no participant speech.",
+  "command": "python3.12 App/range.py",
+  "artifact": "evidence/P6-RANGE.json",
+  "artifactSHA256": "ed901d708aabf058868905e346f440b5ffdd6e4ffea07c6977339d2303c890d2",
+  "observed": {
+    "duplicateCommits": 0,
+    "manualHandled": true,
+    "segmentFinalized": true,
+    "stopFlushed": true,
+    "thoughtAnalyzed": true
+  }
+}

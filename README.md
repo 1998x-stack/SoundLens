@@ -20,7 +20,7 @@ SwiftPM fetches the pinned GRDB dependency. The bundle carries its MIT notice. T
 2. Record only authorized material. Choose Microphone or System audio and press **Record**. Approve only the intended macOS prompt. Check the meter. If access is denied, stop and review Privacy & Security in System Settings before a fresh start. A silent system tap cannot distinguish silence from a missing grant.
 3. Select **Transcribe file** in the library for a local audio file. This path needs no microphone or playback. For an audible lecture, choose **Play and transcribe lecture** and authorize the scoped tap. Only this player supports automatic pause ownership. Meetings and other applications keep playing.
 4. Use Control–Option plus R to show the recorder, N for a segment, T to enter or leave a personal thought, B to bookmark, P to pause or resume, and S to confirm stop. Change registrations in Settings. These shortcuts require the app to be running. For launch while quit use the macOS Shortcuts app's Open App action and assign an unused key.
-5. Hiding the recorder leaves capture active. A thought suspends the prior source and requires microphone access. The timeline shows the missed interval. Stop and wait for finalization before quitting. Restart never starts recording.
+5. Hiding the recorder leaves capture active. File transcription supports pause and resume. A replaced file ends the session as incomplete. A thought suspends the prior source and requires microphone access. The timeline shows the missed interval. Stop and wait for finalization before quitting. Restart never starts recording.
 6. Select a session and a source row. Search spans sessions. The result includes time and a reference to the source. Filter the timeline for thoughts, marks or knowledge. Review the original before relying on a suggested edit.
 
 ## Privacy and portability
@@ -32,6 +32,8 @@ Keeping audio is opt-in for new recordings on the current launch. Playback and C
 ## Optional intelligence
 
 Use the sparkle button. Select a local loopback server or a trusted HTTPS endpoint with an OpenAI-compatible chat completions path and JSON output. API keys go to Keychain by exact endpoint. A local server may use an empty key. The preset uses [DeepSeek Flash](https://api-docs.deepseek.com/quick_start/pricing). Enabling, testing, sending a selected source, following a session and asking a question are separate actions. Testing uses synthetic text. Provider calls may cost money. Following a session can send multiple requests for existing and future finals. Personal thoughts require the separate toggle. Disable to stop and cancel. Text already sent cannot be recalled.
+
+For analysis of a selected time range, choose a segment and enter seconds relative to session start. Only complete Apple finals inside both limits are eligible. The selection is frozen before confirmation and always excludes thoughts.
 
 A suggested revision permits conservative punctuation and capitalization. Knowledge extracts and answers must quote their sources. Historical questions use up to six matching original texts from one selected session. Use short search terms. AI starts disabled on each launch. No auxiliary model or speaker recognition is enabled.
 
@@ -47,6 +49,8 @@ bash App/verify.sh
 python3.12 App/fault.py
 python3.12 Tests/IntelligenceTests/provider.py
 python3.12 App/loopback.py
+python3.12 App/canary.py
+python3.12 App/range.py
 python3.12 App/scope.py --listing
 python3.12 Benchmarks/corpus.py --download
 bash App/exercise.sh

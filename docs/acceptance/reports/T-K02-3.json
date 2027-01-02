@@ -6,8 +6,8 @@
   "reviewer": "Codex integration review",
   "scope": "Actual native assistant, synthetic provider replies on loopback, two preference launches and a dated public model listing. No paid provider or human factual evaluation.",
   "command": "python3.12 App/scope.py --listing",
-  "artifact": "evidence/P6-AIQA.json",
-  "artifactSHA256": "78f86a073742f9fd4ada7579e9995dd062e98028e0c0ade8c24c890054209ff1",
+  "artifact": "evidence/P6-RANGE.json",
+  "artifactSHA256": "ed901d708aabf058868905e346f440b5ffdd6e4ffea07c6977339d2303c890d2",
   "observed": {
     "fabricatedFields": 0,
     "unspecifiedAccepted": true
