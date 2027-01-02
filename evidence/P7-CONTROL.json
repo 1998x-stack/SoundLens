@@ -1,0 +1,26 @@
+{
+  "taskID": "P7-CONTROL",
+  "parent": "53a77b2b69db230f8c75d4407b22a92adf470dbf",
+  "testedTree": "408cecf77b68cb5e3ddf64ba834232f7632cfd3e",
+  "runs": [
+    {
+      "command": "python3.12 App/commands.py",
+      "output": "{\"observed\": {\"newSegments\": 2, \"repeatedCommands\": 0}, \"test\": \"T-U04-2\"}\n{\"observed\": {\"activeLeases\": 0, \"finalizations\": 1, \"postStopFrames\": 0}, \"test\": \"T-A04-1\"}\n{\"observed\": {\"acceptedGenerations\": [8], \"stateRollbacks\": 0}, \"test\": \"T-A04-2\"}\nFile sources, application-level key events and authorization continuation. No physical key or permission changes.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-U04-2",
+    "R-A04-1",
+    "R-A04-2",
+    "R-U06-1",
+    "R-U03-2"
+  ],
+  "tests": [
+    "T-U04-2",
+    "T-A04-1",
+    "T-A04-2",
+    "T-U06-1",
+    "T-U03-2"
+  ]
+}
