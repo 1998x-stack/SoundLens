@@ -1,29 +1,33 @@
 {
   "G01": {
     "status": "PASS",
-    "artifact": "evidence/P7-VERIFY.json",
-    "sha256": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
-    "command": "bash App/final.sh",
+    "artifact": "evidence/P7-REBUILD.json",
+    "sha256": "87634aad26531bb0482084a4fb6f06393830536f3fd227fecddea33da7116d3f",
+    "command": "bash App/package-check.sh",
     "reviewer": "Codex release engineering review",
     "environment": "macOS 27.4 arm64, Xcode 27.3, SDK 27.3, Swift 6.4.4",
-    "scope": "Clean debug and optimized product checkouts. Lock, minimum OS, package, signature, installation and launch. No Developer ID distribution."
+    "scope": "Independent locked debug and optimized builds. Strict ad hoc signatures, entitlement allowlist, ZIP round trip, resource tamper rejection, installed executable launch with temporary library and optimized file replay. Developer ID distribution pending."
   },
   "G02": {
     "status": "BLOCKED",
-    "reason": "Native file N boundary, menu and timeline passed. L120, TCC and actual microphone and tap transitions require an authorized interactive Mac.",
+    "reason": "File mode controls, session continuity and menu passed. Physical mic, system tap, real shortcut delivery, media restoration and L120 still need authorized testing.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
       "evidence/P6-SAFETY.json": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b",
-      "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e"
+      "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e",
+      "evidence/P7-PANEL.json": "defefd328c5a18ddce061b5084d3fb3957d6f7a1c69418ca9f306e4facbaed7d",
+      "evidence/P7-CALLBACK.json": "1a17acfe877c932503c8e39ca253b5caa3ebe6f925beef2f653d82ef2ba35fc6"
     }
   },
   "G03": {
     "status": "BLOCKED",
-    "reason": "Both host routes reachable. Run disconnected L120 without a key through export and restore.",
+    "reason": "IPv4 and IPv6 routes reachable. Verify disconnected no-key L120 through restore on an isolated authorized host. Route guards alone do not establish isolation.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
-      "evidence/P7-LOCAL.json": "4afa4ed90e5dd37c4c926eaa160583c1e35be89b94369052765f6875ca86e1bb"
+      "evidence/P7-LOCAL.json": "4afa4ed90e5dd37c4c926eaa160583c1e35be89b94369052765f6875ca86e1bb",
+      "evidence/P7-NETWORK.json": "79986b2c1fd363277988940849b4f1f0c96b8e4b0fd3a193530cb0b38b6fe445",
+      "evidence/P7-ROOT.json": "ed6cf51a915c2df7ed86deb8cbb51f628ed3c4c36b0742f1441eb1a1466369fa"
     }
   },
   "G04": {
@@ -60,11 +64,13 @@
   },
   "G07": {
     "status": "BLOCKED",
-    "reason": "Loopback redirect, credential and deletion checks passed. Denial and revocation during live capture need an authorized interactive account.",
+    "reason": "Loopback, redaction and Keychain checks passed. Live TCC denial and revocation need an authorized interactive account.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-PRIVACY.json": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9",
-      "evidence/P1-GATEWAY.json": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd"
+      "evidence/P1-GATEWAY.json": "9280bdc20572f96aa6ee76d799016df14136b4c634ef25b839f7bd02d621f4dd",
+      "evidence/P7-SCAN.json": "a25160e302ae223568249137ba07ddf53b78b711ae595e85c32b9f2e1e6bf889",
+      "evidence/P7-CALLBACK.json": "1a17acfe877c932503c8e39ca253b5caa3ebe6f925beef2f653d82ef2ba35fc6"
     }
   },
   "G08": {
@@ -116,10 +122,11 @@
   },
   "G12": {
     "status": "BLOCKED",
-    "reason": "Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.",
+    "reason": "Both temporary developer packages launched and resource tampering was rejected. No Developer ID identity or authorized notarization profile. Independent installation remains unverified.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
-      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9"
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
+      "evidence/P7-REBUILD.json": "87634aad26531bb0482084a4fb6f06393830536f3fd227fecddea33da7116d3f"
     }
   }
 }

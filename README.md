@@ -39,7 +39,21 @@ A suggested revision permits conservative punctuation and capitalization. Knowle
 
 Select a saved original, revision or thought and choose **Save linked note**. Edit a note with **Revise note**. Earlier versions stay available in the unfiltered session, with only the newest revision in search.
 
+The recorder offers compact, large-caption and focus modes. Its menu status
+remains visible while the panel is hidden. In the workspace, **Speaker labels**
+shows unknown identity separately from microphone or external audio.
+Confirming a time range submits one authorized source per request. The
+store publishes consecutive pairs together. A rejected second citation
+rolls back that pair, leaving earlier committed results intact.
+
 ## Engineering checks
+
+Use `bash App/package-check.sh` to build clean debug and optimized copies,
+exercise each installed ZIP in a temporary library and check that modifying
+a resource invalidates the developer signature. `bash App/final-local.sh`
+runs the combined regression suite. These scripts require the local corpus.
+The signed distribution and hardware gates remain open.
+
 
 Python 3.12 is used only for verification. Close the app before running the launch exercises. From the repository root use
 

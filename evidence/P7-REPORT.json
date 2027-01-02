@@ -1,0 +1,40 @@
+{
+  "taskID": "P7-REPORT",
+  "parent": "ad5abe77e12d81f7c6589858eb645615fab038dc",
+  "testedTree": "4d62dad787b5f4d549e780cd1cd2699e62c692bd",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 23,\n    \"PASS\": 69\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m tools.check_links",
+      "output": "{\"cases\": {\"T-A02-1\": \"08091ee240fd5ea61ac64b512b5ffaddd3a6f5f3\", \"T-A02-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-A03-1\": \"933749fefa76f85ae87e612faef1d464984c8ddf\", \"T-A03-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-A03-3\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-A04-1\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-A04-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-D01-1\": \"0be43d1817cef5e42611bf55d8b47751bc23b70e\", \"T-D01-2\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-D01-3\": \"0be43d1817cef5e42611bf55d8b47751bc23b70e\", \"T-D02-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-D02-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-D02-4\": \"0be43d1817cef5e42611bf55d8b47751bc23b70e\", \"T-D03-1\": \"b25dba513399d0ee808826e73fb55248897e9229\", \"T-D03-2\": \"b25dba513399d0ee808826e73fb55248897e9229\", \"T-D03-3\": \"b25dba513399d0ee808826e73fb55248897e9229\", \"T-E01-1\": \"92604e4ef7e542621e15e10e34293eb4a1558f68\", \"T-E01-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-E01-3\": \"92604e4ef7e542621e15e10e34293eb4a1558f68\", \"T-E02-1\": \"e265d37b6eb51f60eba0aff61470f471dd431467\", \"T-E02-2\": \"e265d37b6eb51f60eba0aff61470f471dd431467\", \"T-E02-3\": \"63f37829a7f5045d2178f9f2b64432e0197d8076\", \"T-E03-1\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-E03-2\": \"08091ee240fd5ea61ac64b512b5ffaddd3a6f5f3\", \"T-E03-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-E04-1\": \"e0d1cbe7ff7d4e18290e0a2526ae46de2bab1810\", \"T-E04-2\": \"09721c74e07a9673d79c147d000747e7908b9248\", \"T-E04-3\": \"09721c74e07a9673d79c147d000747e7908b9248\", \"T-E04-4\": \"09721c74e07a9673d79c147d000747e7908b9248\", \"T-K01-1\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K01-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K01-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K01-4\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-K02-1\": \"59afc31a179a4765bb84c88f5d160a8f3a03dda0\", \"T-K02-2\": \"59afc31a179a4765bb84c88f5d160a8f3a03dda0\", \"T-K02-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K03-1\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-K03-2\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-K03-3\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-K04-1\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K04-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-K04-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-P01-2\": \"59afc31a179a4765bb84c88f5d160a8f3a03dda0\", \"T-P01-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-P02-1\": \"13ade7e58e15913eefa52e2a66f682be6d840cf6\", \"T-P02-2\": \"894ee6203936e651b016159f57ba460b19a4b1c2\", \"T-P03-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-P04-3\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-P05-1\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-P06-3\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-S02-1\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-S02-2\": \"59afc31a179a4765bb84c88f5d160a8f3a03dda0\", \"T-S03-1\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-S03-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-S04-1\": \"38b8160c1e5a5144e2d80cd000cdcfeac41c1dd4\", \"T-S04-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-S05-1\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-U01-1\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-U02-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-U03-1\": \"7e6ad6b2619538c2171047aa6f2d77920c7e8896\", \"T-U03-2\": \"7e6ad6b2619538c2171047aa6f2d77920c7e8896\", \"T-U03-3\": \"7e6ad6b2619538c2171047aa6f2d77920c7e8896\", \"T-U04-2\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\", \"T-U05-1\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-U05-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-U05-3\": \"600cd5395fb6ed562e4f6b2a2e0c29c039b575c4\", \"T-U06-1\": \"7e6ad6b2619538c2171047aa6f2d77920c7e8896\", \"T-U06-2\": \"4a61908eef0d64af8b94450a7aa1e2734ec78292\", \"T-U06-3\": \"aa6ebaf4927bafcb210bcf71d6fe0b59decbda08\"}, \"commits\": 17, \"verified\": 69}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/gates.py --status",
+      "output": "G02 BLOCKED — File mode controls, session continuity and menu passed. Physical mic, system tap, real shortcut delivery, media restoration and L120 still need authorized testing.\nG03 BLOCKED — IPv4 and IPv6 routes reachable. Verify disconnected no-key L120 through restore on an isolated authorized host. Route guards alone do not establish isolation.\nG04 BLOCKED — 68 held-out public files scored across four groups. Only three mixed references, one technical term, no graded clean/general Mandarin or word-level timing cohort.\nG05 BLOCKED — Scoped loopback, rollback on invalid citations and durable cursor pass. Approved provider and human support judgments pending.\nG06 BLOCKED — Synthetic challenge showed zero Recall@10 on mixed, ambiguous and paraphrased subsets. Human labels and controlled cold-cache tests remain open.\nG07 BLOCKED — Loopback, redaction and Keychain checks passed. Live TCC denial and revocation need an authorized interactive account.\nG08 BLOCKED — SIGKILL during four archive stages, restart and cleanup passed. Live capture interruption and hardware faults remain unverified.\nG09 FAIL — Cold panel render P95 2.369 s baseline and 2.156 s experimental. No unoccluded sample. No optimization promoted. Live profiling pending.\nG10 NOT RUN — 1 h wall-clock file replay passed. First 4 h attempt stalled before native input. Second attempt started from zero. Mandatory live hardware endurance remains unverified.\nG11 FAIL — 69 scoped passes, 23 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.\nG12 BLOCKED — Both temporary developer packages launched and resource tampering was rejected. No Developer ID identity or authorized notarization profile. Independent installation remains unverified.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-1",
+    "R-E04-2",
+    "R-E04-3",
+    "R-E02-3",
+    "R-E02-2",
+    "R-P06-1",
+    "R-P06-2"
+  ],
+  "tests": [
+    "T-E04-1",
+    "T-E04-2",
+    "T-E04-3",
+    "T-E02-3",
+    "T-E02-2",
+    "T-P06-1",
+    "T-P06-2"
+  ]
+}

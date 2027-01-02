@@ -1,4 +1,34 @@
-# SoundLens local MVP delivery
+# SoundLens release hardening
+
+**INCOMPLETE_PRE_RELEASE** on the development branch. Recovery began at
+`92a229ee144aac4f587368956e27f2e9d5eb0528`. Run `git rev-parse HEAD`
+and `git log --reverse --oneline 92a229e..HEAD` to identify subsequent
+commits. The [current matrix](COVERAGE.md) has 69 scoped passes and 23
+unrun cases. No optional exclusion was used. G01 passed the local build
+and package checks. Eleven gates remain unresolved. The
+[gate inventory](../acceptance/gates.json) records the exact scope.
+
+- [Clean package check](../../evidence/P7-REBUILD.json) verified ad hoc
+  signatures, both ZIP round trips, bundle hashes, launch and a negative
+  tamper check. Developer ID, notarization and clean independent install
+  require an authorized distribution environment.
+- [Native UI checks](../../evidence/P7-CUE-RECHECK.json) cover the menu,
+  segmentation, caption modes, speaker labels and pressure stop. These use
+  file capture, local synthetic inputs or isolated application events.
+- [Archive recovery](../../evidence/P6-STAGES.json) covers interrupted
+  publication and replacement. [Analysis transactions](../../evidence/P7-RECEIPTS.json)
+  cover consent, invalid second citations, whole-set rollback and restart.
+- [Performance](EXPERIMENTS.md) covers paired latency, licensed ASR and
+  retrieval failures. The candidate stayed experimental. [Endurance](ENDURANCE.md)
+  distinguishes file input and unverified hardware tests.
+- [Handoff](HANDOFF.md) lists exact commands and external prerequisites.
+  Build and launch using `bash tools/app.sh release` and
+  `open .build/SoundLens.app`. Use only a development Mac.
+
+The following is the historical starting report. Its counts and original
+test revisions remain here for comparison.
+
+# Baseline delivery at 92a229e
 
 **Pre-release.** The development app starts on Apple Silicon, targets macOS 26
 and ran on macOS 27.4. No distribution package, release tag or paid provider

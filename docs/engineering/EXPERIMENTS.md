@@ -181,3 +181,114 @@ No claim about disconnected Apple service behavior follows from this test.
 - 5e1e711 inspects offscreen SwiftUI text with Vision across two test process
   launches. Use `python3.12 App/views.py`. The test uses an artificial archive
   derivative. The live validator would reject that amount change.
+
+## Recovery from 92a229e on macOS 27.4
+
+The [instrumentation](../../evidence/P6-TIMING.json) at 6d3e0b3 used a monotonic
+clock beginning immediately before file start. A fresh process and its second
+recording reached the original model poll in 2.706 and 2.102 s. Separate
+[installed release trials](../../evidence/P7-INSTALL.json) later measured
+2.750, 2.033 and 1.999 s. These observations include setup.
+
+### G09 paired preparation trial
+
+[Raw measurements](../../evidence/P6-LAZY.json) and [runner](../../Benchmarks/lazy.py)
+use the instrumented 6d3e0b3 commit for both builds. The candidate defers
+explicit analyzer preparation for file sources. A seeded order varies
+variants across three pairs on the same Mac and 3.505 s development clip.
+Each process starts once and repeats once without exiting. The system speech
+service cache is uncontrolled. Each cell gives P50 / P95 / P99 in seconds.
+Nearest-rank P95 and P99 coincide with the maximum of three observations.
+
+| Process and variant | First input | First ASR partial | Panel draw | Apple final | Durable final |
+|---|---|---|---|---|---|
+| Cold baseline | .280 / .460 / .460 | 2.187 / 2.367 / 2.367 | 2.191 / 2.369 / 2.369 | 3.859 / 4.010 / 4.010 | 3.862 / 4.014 / 4.014 |
+| Cold candidate | .108 / .167 / .167 | 2.026 / 2.127 / 2.127 | 2.040 / 2.156 / 2.156 | 3.673 / 3.743 / 3.743 | 3.679 / 3.746 / 3.746 |
+| Warm baseline | .097 / .127 / .127 | 2.011 / 2.037 / 2.037 | 2.020 / 2.047 / 2.047 | 3.712 / 3.734 / 3.734 | 3.713 / 3.735 / 3.735 |
+| Warm candidate | .027 / .033 / .033 | 1.942 / 1.942 / 1.942 | 1.951 / 1.957 / 1.957 | 3.595 / 3.694 / 3.694 | 3.602 / 3.701 / 3.701 |
+
+The renderer drew into a visible panel. AppKit reported zero unoccluded
+observations in all 12 trials. The S02 first-visible P95 remains unmeasured.
+Cold panel-draw P95 missed 2 s even under the weaker observation. The
+paired median draw changes were −35 ms (95% interval −330 to −21) cold
+and −69 ms (−90 to −28) warm. These are 10,000 seeded resamples of
+three pairs from a single session. They cannot establish generality.
+Input to partial took about 1.91 s. Main-actor update to draw took 3 ms
+at cold baseline median. The observed timing does not support prioritizing
+a rendering rewrite. Every trial preserved all eight words and 56,080
+frames with zero reported drops or gaps. The paired median changes in
+process CPU time were +11 ms cold and +111 ms warm. Energy changed by
++133 and +149 mJ respectively. Peak RSS changed by +278,528 and
+−1,228,800 bytes. These counters exclude the system service.
+
+The unpaced comparison on the original 22 held-out clips returned identical
+error counts, with English WER 1.23%, Mandarin CER 7.90% and mixed MER
+10.20%. All nine numbers and the one glossary occurrence matched. The
+10,000-draw paired session intervals for changes were [0, 0], with only
+one Mandarin group. Baseline RTF was .0276 (36.18×), candidate .0385
+(25.98×). This single throughput comparison ran candidate first, alongside
+independent build activity. Use it only as a diagnostic. Cold latency and
+higher measured CPU costs ruled out promoting the candidate. The normal
+app keeps explicit preparation and its original 100 ms file cadence.
+
+### G04 expanded held-out run
+
+[03939f8](../../evidence/P6-SAMPLE.json) extends the fixed evaluation sample
+to 68 clips, 620.445 seconds in four groups. All 68 produced partials,
+finals and a successful first-unit search. English WER was 18/1,172
+(1.54%), Mandarin CER 51/667 (7.65%) and mixed MER 11/124 (8.87% on three
+files). All nine reference numbers matched, but the system added one.
+Only one glossary occurrence was available. The ungraded FLEURS cohort
+cannot establish separate clean and general Mandarin acceptance. No audio
+or hypotheses enter Git. The additional data was held out from tuning.
+
+### G06 retrieval challenge
+
+[caf850b](../../evidence/P6-RANK.json) ran 210 distinct synthetic queries
+on 1,040 documents with seed 911. Reopening the database, a warm pass
+and an index rebuild yielded the same ranked IDs. Warm P95 ranged from
+0.90 to 3.60 ms. Recall@10 was 1 for short Han and distractor cases,
+0 for ambiguous, mixed and paraphrase groups. All 40 no-answer queries
+returned no hits. Mixed queries shared terms with shorter distractors.
+Paraphrases used synonyms absent from the documents. A perfect lexical
+control score cannot establish natural-language relevance. The ambiguous
+queries have 20 relevant documents each, limiting attainable Recall@10
+to 0.5. These programmatic labels do not replace human judgments. The
+reopen run did not flush system caches.
+
+### File-only acoustic diagnostics and cleanup
+
+[ab69406](../../evidence/P6-CUES.json) runs an opt-in energy threshold and
+bounded pitch calculation on developer file traces only. The app does not
+enable this analysis, retain acoustic features or infer identities. A normal
+run evaluated 24 windows. With the threshold forced negative, all 56,534
+input frames reached both disk and the analyzer queue. Selecting an absent
+channel disabled this observer once without affecting native speech. With
+the final reader suspended for 300 ms after commit the audio remained
+available. It was absent after reader completion. Search resolved the same
+source after a database reopen. No performance or identity claim follows.
+
+### Installed developer builds at 7dab713
+
+The [package round trip](../../evidence/P7-REBUILD.json) checked every
+installed file against the source bundle for each configuration and
+rejected a modified resource. Three clean optimized launches reached
+the original application poll at 2.173, 2.040 and 2.008 s. No first-visible
+claim follows. The clean release executable was 7,846,720 bytes. The
+incremental developer build was 7,829,264 bytes with SHA-256
+`597c60900d50e32d052136876e15fd312aec51c48305f43aec12f793a978fd97`.
+Both started with independent temporary libraries. These are repeatable
+build and install procedures. The binaries differ between builds.
+Launch Services routed the ordinary open request to an existing instance.
+The original session was left running.
+
+### Scenario coverage
+
+[The scenario harness](../../evidence/P7-ROLES.json) created a two-voice
+meeting, lecture video with a chart, and keynote using local synthetic
+speech. All three saved, reopened and returned two matching hits each.
+The same session controller supplied seven, three and four final units
+respectively. Run `python3.12 App/scenarios.py` with the macOS voices
+Samantha and Daniel plus ffmpeg and ffprobe available. No device,
+participant consent, human relevance or acoustic quality assertion
+is inferred from this synthetic control.

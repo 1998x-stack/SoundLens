@@ -1,45 +1,52 @@
-# Current development handoff
+# Recovery checkpoint for the hardened developer build
 
-Branch feat/soundlens-mvp started this delivery at bfbf9f36e91fa48a062af2feaea079b958f65448.
-Use Python 3.12 for all engineering commands below. System Python 3.9 lacks strict zip.
-The native product and integration runs supersede the historical P0 notes.
-Read README.md for the ad hoc build. Run `git status`, `python3.12 tools/state.py status`,
-`python3.12 tools/worker.py status`, `python3.12 tools/gates.py --status`.
-Check for VERIFIED first. Compare the staged tree and evidence hash, commit with
-the journal helper, then push that task. For DONE with push pending or failed,
-check remote ancestry and retry the helper. Preserve unowned edits. The evidence
-trailer binds each commit's file even after branch advancement.
+Use `git status --short --branch`, `python3.12 tools/state.py status` and
+`python3.12 tools/endurance.py status` before selecting any new work.
+The release checker intentionally fails while mandatory evidence is missing.
+Do not replace an active file job. Check the owner and last heartbeat,
+then inspect the pinned job's state and individual attempt directories.
+A second start is refused while the owner holds its lock. The old one-hour
+worker is independent and must not be queued for this sequence.
 
-## Release status
+The file experiment runs under a one-shot per-user LaunchAgent. Suspension,
+logout, restarts or a worker crash can invalidate an attempt. After diagnosis,
+`python3.12 tools/endurance.py resume` retries an incomplete tier once from
+zero. Check that the pinned SHA, SDK, environment, binary and fixture match.
+Retain the failed attempt and its fingerprint. No user capture is resumed.
+The Mac needs a sustained active user session and sufficient free disk.
+Do not prevent sleep, change host networking or trigger TCC on a shared Mac.
 
-[Delivery and remaining work](DELIVERY.md) and [acceptance coverage](COVERAGE.md)
-supersede the older preflight records. G01 alone passes. Check the local
-blocker records for concrete resumption procedures. Do not resume a live
-recording from a checkpoint. A completed development handoff does not
-authorize a release or credentials.
+For verification on this host, use `bash App/final-local.sh` and
+`bash App/installed.sh`. The latter launches an unchanged temporary copy
+directly with a smoke library and compares the packaged resource hashes
+before testing tamper detection. The older Launch Services smoke needs
+other copies closed. Start the product with `bash tools/app.sh release`
+and `open .build/SoundLens.app`. When an older copy is already active,
+Launch Services may focus it. Finish any current session and quit the older
+copy normally before checking version-specific behavior.
 
-## Resumption order
+The next manual work is the [L120 protocol](../acceptance/README.md).
+[The gap inventory](../acceptance/gaps.tsv) records the 36 initial cases.
+A path in the last column points to the reviewed report. For remaining
+cases collect only authorized, local artifacts. On an isolated Mac verify
+both routes, run `python3.12 Preflight/SDK/disconnected.py` and
+`python3.12 Preflight/SDK/offline.py` with assets installed, then complete
+L120 without credentials and independently monitor egress through restore.
+Neither route sampling nor a network-denied process proves host isolation.
+Use a separate test account for denial, grant, revocation, physical
+shortcuts, two displays and assistive technology. Use an approved provider,
+human-rated relevance and source support, and an authorized test rig for
+the hardware runs. No automatic billing or network changes are authorized.
 
-1. P6-HOUR finished successfully. See [the endurance record](ENDURANCE.md).
-   `python3.12 tools/soak.py` verifies duration, 60 minutes with finals, cleanup and gaps.
-   A failed or blocked sample must never count as an hour. Build the pinned Evaluate
-   product with the native builder and use `python3.12 tools/worker.py queue soak`
-   on a new clean product revision to start a fresh attempt. Jobs are per SHA.
-   This per-user LaunchAgent handles local regression jobs only. It cannot resume
-   an agent conversation or grant OS permissions. Run `python3.12 tools/worker.py remove`
-   only after pending jobs finish if decommissioning it.
-2. Close open copies first. Verify the final product with `bash App/final.sh`.
-   Recheck the gate inventory and acceptance digests before release decisions.
-3. Use the manual commands below only in an isolated and authorized test environment.
-   Reproduce scoped tap with `python3.12 Preflight/Scoped/run.py --scoped-tone`.
-   Do not reset TCC or alter a shared network. Run the L120 protocol in
-   docs/acceptance/README.md with macOS 26 hardware, separate authorization for
-   participant audio, offline conditions and operator control of permissions.
-4. Collect human labels, natural queries and real provider output only with
-   appropriate authorization and cost approval. Run sustained device and energy
-   tests. Distribution requires an actual Developer ID identity and notarization.
+Run `python3.12 -m tools.check_links` with full Git history. It checks
+the commit, receipt, requirement, test, source and runner bytes for each
+scoped pass. The full test suite has separate opt-in cases. Run
+`bash App/legacy.sh`, `bash App/lesson.sh` and `python3.12 App/scenarios.py`
+for the production store, ten-minute lesson and synthetic scenario fixtures.
+The last command needs ffmpeg and ffprobe as engineering tools only.
+The offline guard has a separate check-only mode. It never changes routes.
 
-# Resuming SoundLens
+## Resuming SoundLens
 
 Use the repository root and Python 3.11+ for engineering tools. The native
 product has no Python dependency. Start with `python3 tools/state.py status`

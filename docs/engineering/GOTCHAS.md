@@ -180,3 +180,119 @@ in-process test. Window-level labels were insufficient to prove a rendered
 amount. P7-VIEWS (5e1e711) renders only the fixture's SwiftUI detail view
 offscreen, reads it locally through Vision and compares it with the selected
 row. This test cannot establish VoiceOver or physical keyboard support.
+
+## menu.idle-during-file-session
+
+With only a label closure, a running native file session still showed the
+idle waveform at 300 ms and one second later. The actor had a nonzero timer.
+[b86f285](../../evidence/P7-PANEL.json) made the status label a view observing
+the delegate and model. Run `python3.12 App/Acceptance/session.py`. The
+30 s hidden-panel check reads the actual status button image on both sides
+of recording. It also verifies all 576,000 numbered frames across one N event.
+
+## backup.abandoned-stage
+
+[d49d1b1](../../evidence/P6-ARCHIVE.json) killed disposable writers before
+ZIP publication, after validation, inside a stepped SQLite transfer and
+after its commit. Database atomicity held but each SIGKILL left one stage
+because process death skips Swift defer. [223300b](../../evidence/P6-STAGES.json)
+cleans a strict UUID and regular-file allowlist under the instance lock.
+`python3.12 App/archive.py` tests repeated cleanup, foreign files, links,
+two reopens, integrity checks and retry. It cannot simulate hardware failure.
+
+## analysis.cursor-partial-publication
+
+Two independent per-source commits could expose the first item when the
+second failed validation. [5db7375](../../evidence/P6-CURSOR.json) atomically
+binds their receipts to one set. [5604e4d](../../evidence/P6-INTENT.json)
+uses this for pairs in user-confirmed time ranges. Each source retains its
+own dispatch grant. Run `bash App/receipts.sh`. The fault fires at cursor
+5 after the first update. Reopening shows 3, then two identical retries
+produce one set and cursor 5. Loopback rejects an invented second citation
+and leaves zero published results. The single-source body format is unchanged.
+No schema migration is required.
+
+## recovery.duplicate-observation
+
+An interrupted validation left a partial Swift log. Status reconciled to
+REPAIR. The first complete rerun printed three command observations twice
+because the full suite already ran CommandTests. The evidence binder rejected
+the duplication even though values matched. [d27b466](../../evidence/P7-UNIQUE.json)
+removed the duplicate invocation and reran the dedicated command check.
+Use `bash App/regression.sh` and verify report uniqueness before binding.
+
+## benchmark.process-result-shadowed
+
+The first expanded evaluator finished with 68 outputs and exit 0. Python
+then overwrote the process object with the score dictionary and failed at
+returncode. [03939f8](../../evidence/P6-SAMPLE.json) keeps the objects
+separate. `python3.12 Benchmarks/expanded.py --run` repeated the full run
+and six metric tests passed. Never infer a passing run from partial logs.
+
+## packaging.read-only-copy
+
+The local MIT resource inherited read-only permissions from SwiftPM, so a
+tamper check initially failed before invoking codesign. P7-INSTALL adjusts
+only the disposable installed resource after hash comparison. Running
+`bash App/installed.sh` confirms strict validation fails after tampering
+in both configurations. It never modifies a production library or signs for distribution.
+
+## offline.bundle-root
+
+The route guard correctly rejected this connected host. A separate signature
+preflight on the development build showed that passing its Contents directory
+to codesign yields an unrecognized bundle. P7-ROOT checks the enclosing .app
+before starting the isolated file exercise. Run the nine guard tests with
+`python3.12 -m unittest Preflight.SDK.test_offline Preflight.SDK.test_disconnected`.
+This path correction cannot establish offline behavior by itself.
+
+## endurance.worker-before-native-progress
+
+The first four-hour worker had 24 independent heartbeats but no native
+progress file, input CAF or database, with 0.06 CPU seconds at both ends.
+The supervisor preserved the directory and stopped the process at 120.588 s.
+Input duration alone does not explain this result. The second attempt using
+the identical pinned binary created a 921,604,096-byte file and reached
+ASR in under 11 seconds. The failed worker left no stack, so the precise
+blocking call is unknown. Preserve the original attempt and fingerprint
+in [the one-hour review](ENDURANCE.md). Reconcile each tier against its
+own PID, clock, frame counter, store and receipt with tools/tier_report.py.
+Do not weaken the watchdog or join attempts. Regression P6-CONTINUITY.
+
+## lecture.critical-budget
+
+A combined regression ended at 174.879 s before the scheduled bookmark.
+The initial assertion recorded only the missed mark, so the exact cause
+of that first stop is unknown. [7f0243e](../../evidence/P7-LECTURE-RETRY.json)
+added local diagnostics. A subsequent attempt ended at 44.2 s with an
+explicit critical-pressure notice, 707,200 frames, zero retries or rejected
+buffers and no queue growth. The disposable database had five finals,
+one gap, an incomplete session and clean integrity and foreign-key checks.
+The separately launched [13ade7e](../../evidence/P7-LECTURE-WALL.json)
+ran the same input for 600 s with the pressure protection intact. Both
+the failure and the full new run remain distinct. Use `bash App/lesson.sh`
+to repeat. The initial system pressure reading alone cannot predict the
+outcome. Do not disable the resource monitor to obtain a passing run.
+
+## trace.receipt-planning
+
+Seven historical reports matched their actual outputs and source bytes,
+but their task lists omitted the corresponding test IDs. P7-LEGACY reruns
+the original acceptance procedures with explicit IDs. The production
+SQLite store now supplies the rollback and tokenizer observations and
+all three BM25 and normalization checks. Run `python3.12 -m tools.check_links`.
+P7-EVIDENCE reconstructs each tested tree by replacing only the receipt
+subtree with its parent version. It verifies hashes even in a fresh clone
+where the intermediate test tree may be unreachable.
+
+## queue.setup-time-in-watchdog
+
+In a concurrent 66-test run the stalled-consumer assertion failed at 5.019 s.
+The standalone run passed in 6 ms. The old compound assertion could not
+distinguish scheduling, fixture allocation and ring stalls. The underlying
+delay is unknown. [08091ee](../../evidence/P6-WATCH.json) separates a
+dedicated producer's setup from the same five-second submission deadline.
+In [cc92352](../../evidence/P7-PACK.json) setup took 1.186 ms and submission
+0.227 ms. No consumer ran during submission. All eight slots were read in
+order with four explicit rejections and no silent drops. This is a worker
+test. The hardware callback still needs an allocation and blocking profile.

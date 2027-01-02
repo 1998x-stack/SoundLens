@@ -99,3 +99,76 @@ fidelity counts nine literal digit tokens without converting spoken numbers.
 Both compare per-clip multisets, exposing missing and extra occurrences.
 Timestamps are checked against file bounds. Word alignment accuracy requires
 independent reference times and remains unmeasured.
+
+## Paired G09 file replay
+
+Use the exact instrumented source revision below. The script builds two
+optimized executables in an isolated source copy. Only the experimental
+copy defers explicit analyzer preparation for files. Hardware, credentials,
+network inference and the shipping source tree are untouched. Prepare the
+frozen manifest first and run on an otherwise idle, unlocked Mac.
+
+```sh
+python3.12 Benchmarks/test_paired.py
+python3.12 Benchmarks/lazy.py 6d3e0b3aa4187083f88eaabd5b291a8726a4312d
+python3.12 Benchmarks/lazy.py 6d3e0b3aa4187083f88eaabd5b291a8726a4312d --quality
+```
+
+The first experiment runs three seeded pairs on the 3.505-second English
+development clip. Each variant starts a fresh app, then replays once in
+that process. Cold refers to the process, without flushing system caches.
+Both trials use the original segment, bookmark, hide, reopen and search
+workload. Timers start at recording intent after the two-second idle
+sample. They include disk, language and analyzer preparation. The first
+partial and final must have a positive range and an alphanumeric character.
+The app also reports the historical 25 ms model poll separately.
+
+The `input` mark is the first successful analyzer stream yield. The
+`buffer` mark is on the writer after obtaining valid PCM. The
+`panelVisible` mark requires a SwiftUI caption draw and a visible panel.
+The stricter `visible` mark also requires AppKit to report the panel
+unoccluded. Missing observations remain missing. Neither measures display
+scanout. The S02 target concerns the first visible text. Analyzer, model
+or occluded rendering times cannot establish compliance.
+
+The summaries use nearest-rank P50, P95 and P99. With three observations,
+the latter two are maxima. Intervals bootstrap paired median changes over
+runs of this single session with 10,000 draws and seed 42. The frozen clip
+must match all eight normalized words and exactly 56,080 frames. A failed
+run prevents comparison. Resource counters cover app CPU and energy in
+nanojoules over each recording, peak process RSS to date and thermal state
+after completion. They exclude shared system service costs. Queue depth is
+observed at enqueue, including the case of direct consumer handoff.
+
+Paced RTF includes the deliberate file clock. The separate `--quality`
+experiment removes this pacing in both copies of Evaluate. It measures
+whole-process elapsed time per source duration and its reciprocal, on
+the 22 held-out files. It uses the frozen scores and session bootstrap
+above. It does not measure live latency or endurance. Binaries, local
+build logs and any hypotheses stay in ignored `.state/experiments/lazy-*`
+directories. No promotion follows from these exploratory runs alone.
+
+## Extended evaluation
+
+Keep the original manifest intact. From the repository root run
+
+```sh
+python3.12 Benchmarks/corpus.py --download
+python3.12 Benchmarks/expanded.py --run
+```
+
+The expansion reads only the verified prefixes above. It adds the next
+12 English files per held-out speaker and the next ten unique Mandarin
+sentence IDs in archive order. The two development clips remain unchanged.
+The frozen combined manifest has SHA-256
+`3efd94c9b1b37d09df8501d2f2809f786f586a0eb4d7d78f2d293975231d2c46`.
+The optimized evaluator reads all 68 held-out files without pacing.
+Use `python3.12 Benchmarks/expanded.py --predictions PATH` with the local
+predictions file from a prior run to score without starting ASR again.
+Do not tune on this sample. Keep outputs local. FLEURS speakers are unverified
+and grouped as one cohort. The four groups remain insufficient to establish
+representative recognition quality.
+
+Use `python3.12 App/lecture.py` separately for the ten-minute bilingual
+bookmark fixture. It uses local synthetic narration and actual streaming
+Apple transcription. The lecture is excluded from all recognition metrics.
