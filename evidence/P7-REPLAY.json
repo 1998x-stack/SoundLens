@@ -1,0 +1,20 @@
+{
+  "taskID": "P7-REPLAY",
+  "parent": "0d90617014a0fbfae26bdff1f5876732e063d8ab",
+  "testedTree": "91e8920153a7425018ea2c7ac0080ee381fb5104",
+  "runs": [
+    {
+      "command": "python3.12 App/replay.py",
+      "output": "P1-NATIVE cd9a21d7828fbf73f2452eafdcd1b814dd1ef14e build=0 isolated-bundle-id smoke=0 validated\nP2-REPLAY 6c38f4fcc5ccbb9d9ec40ecef7f83e700ab991af build=0 isolated-bundle-id smoke=0 validated\nP3-CONTROLS f827c4dff1fff95ccdb4ad80619f78591f48f5de build=0 isolated-bundle-id smoke=0 validated\nP4-PORTABLE b25dba513399d0ee808826e73fb55248897e9229 build=0 isolated-bundle-id smoke=0 validated\nP5-APP 600cd5395fb6ed562e4f6b2a2e0c29c039b575c4 build=0 isolated-bundle-id smoke=0 validated\nP6-RANGE 8bd539019480d38455dede51dc98b4abae3785a7 build=0 isolated-bundle-id smoke=0 validated\nP7-VERIFY 5e5d68b07c25c85dc091775e5059b5d7b17b0ee7 build=0 isolated-bundle-id smoke=0 validated\n{\"details\": {\"commands\": [\"bash tools/app.sh\", \"bash tools/smoke.sh\"], \"milestones\": [\"P1-NATIVE\", \"P2-REPLAY\", \"P3-CONTROLS\", \"P4-PORTABLE\", \"P5-APP\", \"P6-RANGE\", \"P7-VERIFY\"]}, \"observed\": {\"dependencyViolations\": 0, \"unevidencedPromotions\": 0, \"unrunnableSlices\": 0}, \"test\": \"T-E04-1\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-1",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E04-1",
+    "T-E04-3"
+  ]
+}
