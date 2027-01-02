@@ -20,3 +20,41 @@ power loss, 24 h or 72 h operation. G10 remains open.
 The per-user LaunchAgent selected the job once, then returned to idle.
 Use `python3.12 tools/soak.py` to check the pinned run with its local
 per-attempt log. No automatic audio capture is scheduled.
+
+## P6-RUN on 1edc1004e9735248f411228508142a805a0a8bf1
+
+The monitored file job uses a separate immutable release binary and
+licensed development clip. It cannot capture from a device. One run
+consists of one continuous session and one worker PID. The supervisor
+samples progress, power, memory, queues, file seals, SQLite and FTS every
+five seconds. The duration check uses the native session clock plus the
+awake clock. The CPU and RSS of speech services can include unrelated work.
+
+[One-hour replay](../../evidence/P6-RUN.json) finished in 3,600.688 s
+of native session time with 57,600,000 frames, 719 finals, 719 index
+rows, no reported gaps, no rejected buffers, no input retries and a peak
+queue of 31/128. The independent monitor recorded 684 samples and saw
+359 sealed chunks before cleanup. The last seal can be removed before
+the next poll. The terminal audio folder count was zero. Integrity, FK
+and FTS5 checks passed. Worker peak sampled RSS was 17,399,808 bytes.
+Maximum sampled shared speech-service RSS was 150,913,024 bytes. Peak
+WAL size was 4,177,712 bytes. Thermal state was nominal. These are
+observations on a file evaluator and exclude the UI.
+
+The first four-hour attempt stalled before producing its input file,
+database or native progress. The worker used 0.06 CPU seconds over
+24 samples. The independent watchdog stopped it at 120.588 seconds.
+More than 120 GiB remained free. The failure fingerprint is
+`a5506872a8932b0bd661949ffdc38c60b7a1ca8093f2ac837e53c4d217339903`.
+No stack was available from that attempt, so the reason for the stall
+is unresolved. The exact same pinned executable was restarted from zero
+in 14400-2 with a new working directory. The second worker passed input
+preparation and began producing durable finals. Do not add these attempts.
+
+Run `python3.12 tools/endurance.py status` for the current job. Reconcile
+a finished tier with `python3.12 tools/tier_report.py 1 --job replay-k8g0m_qb`
+or `python3.12 tools/tier_report.py 4 --attempt 2 --job replay-k8g0m_qb`.
+Subsequent 8, 24 and 72 h tiers run in sequence. A tier is incomplete
+until its terminal report passes. Preserve every failed directory and
+investigate before retrying. The supervisor limits each tier to two
+attempts. No representative hardware or release gate is implied.

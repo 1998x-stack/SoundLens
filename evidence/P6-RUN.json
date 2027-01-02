@@ -1,0 +1,27 @@
+{
+  "taskID": "P6-RUN",
+  "parent": "a8f8b9d6e44f6e0bae7d3fe6599b2b623054dd7e",
+  "testedTree": "d6b8b3ba228abd75bb96c662ca94782590cbdb96",
+  "runs": [
+    {
+      "command": "python3.12 tools/tier_report.py 1 --job replay-k8g0m_qb",
+      "output": "{\"attempt\": 1, \"binary\": \"da5d5bc2e51f26d868e0c015a1e35117d63a587d195b33ccb1d96517d9000573\", \"environment\": {\"hardware\": \"Mac17,2\", \"os\": \"26D5036g\", \"python\": \"3.12.16\", \"sqlite\": \"3.55.0\"}, \"fixture\": \"9ce35224156f071ab58eb7feb8a5ceae600f6f9f353da2a6cbf797b6b1ac8a23\", \"head\": \"1edc1004e9735248f411228508142a805a0a8bf1\", \"record\": {\"audioFolders\": 0, \"db\": {\"dbBytes\": 958464, \"durationNS\": 3600000000000, \"gaps\": 0, \"indexed\": 719, \"integrity\": \"sqlite+fk+fts5\", \"latestFinalNS\": 3598560000000, \"minutes\": 60, \"units\": 719, \"walBytes\": 0}, \"exit\": 0, \"freeBytes\": 132473352192, \"heartbeatSHA256\": \"cc1c98becc0b76ae900197f4be6eb8208a1043b0c03c8d7e0aba09bdb17228ef\", \"native\": {\"awakeNS\": 3600688368541, \"droppedBuffers\": 0, \"frames\": 57600000, \"idle\": 1, \"lowPower\": 0, \"maxFootprint\": 11420224, \"processEnergyNJ\": 11014176716, \"processWrites\": 528195584, \"queueDepth\": 0, \"queueHighWater\": 31, \"retries\": 0, \"sessionNS\": 3600688359250, \"sourceNS\": 3600000000000, \"thermal\": 0}, \"observedSeals\": 359, \"planSHA256\": \"999b40a11173ea07501049f4854831a18f34a94ed1eb2c4c50aa46a772ac299f\", \"sampledPeakRSS\": 17399808, \"sourceSHA256\": \"6890b744ce4957a60c206c9dc8065d9f9824cf9d5c498fd63e250ae2823b9a92\", \"summary\": {\"maxima\": {\"sharedSpeechRSSBytes\": 150913024, \"thermal\": 0, \"walBytes\": 4177712, \"workerCPUPercent\": 2.9}, \"rssChangeBytes\": 6586368, \"samples\": 684}, \"uptime\": 3601.2872546671424, \"utc\": 1798874361.113027}, \"resultSHA256\": \"142104217f7b7c2dbb3095f75afa5244a95f030bf6612c48c8ae5b1f623ed52d\", \"tierSeconds\": 3600, \"tree\": \"bc3087cf83e0ae5f6dfaa99d2145f2c7a2e99a8a\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/endurance.py status",
+      "output": "replay-k8g0m_qb 1edc1004e9735248f411228508142a805a0a8bf1 {'run': '14400-2', 'state': 'running'}\n{\"latest\": {\"audioFolders\": 1, \"db\": {\"dbBytes\": 4096, \"gaps\": 0, \"indexed\": 5, \"latestFinalNS\": 28920000000, \"minutes\": 1, \"units\": 5, \"walBytes\": 770472}, \"exit\": null, \"freeBytes\": 131503558656, \"native\": {\"awakeNS\": 30199036875, \"droppedBuffers\": 0, \"frames\": 470400, \"idle\": 0, \"lowPower\": 0, \"maxFootprint\": 8946216, \"processEnergyNJ\": 254628964, \"processWrites\": 923987968, \"queueDepth\": 0, \"queueHighWater\": 2, \"retries\": 0, \"sessionNS\": 30199027209, \"sourceNS\": 29400000000, \"thermal\": 0}, \"observedSeals\": 3, \"sampledPeakRSS\": 14630912, \"speechServices\": [{\"cpuPercent\": 0.0, \"cpuTime\": \"0:28.39\", \"pid\": 375, \"rssBytes\": 1376256, \"service\": \"corespeechd_system\"}, {\"cpuPercent\": 0.0, \"cpuTime\": \"1:58.72\", \"pid\": 914, \"rssBytes\": 1851392, \"service\": \"corespeechd\"}, {\"cpuPercent\": 6.7, \"cpuTime\": \"0:00.97\", \"pid\": 86909, \"rssBytes\": 48545792, \"service\": \"localspeechrecognition\"}], \"uptime\": 37.0361710828729, \"utc\": 1798887666.9039612, \"worker\": {\"cpuPercent\": 0.4, \"cpuTime\": \"0:00.55\", \"pid\": 86855, \"rssBytes\": 14336000}}, \"owner\": {\"plan\": \"999b40a11173ea07501049f4854831a18f34a94ed1eb2c4c50aa46a772ac299f\", \"seconds\": 14400, \"started\": 1798887629.869788, \"supervisor\": 86850, \"uid\": 501, \"worker\": 86855}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P06-1",
+    "R-E03-1",
+    "R-E03-2"
+  ],
+  "tests": [
+    "T-P06-1",
+    "T-E03-1",
+    "T-E03-2"
+  ]
+}
