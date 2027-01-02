@@ -1,0 +1,27 @@
+{
+  "taskID": "P7-ROOT",
+  "parent": "a97ff5ed4f8812e02ba860c03d2f55e6f8f10bcd",
+  "testedTree": "4682a763665ded3caaa47ffebea7b80869498cec",
+  "runs": [
+    {
+      "command": "python3.12 -m unittest Preflight.SDK.test_disconnected Preflight.SDK.test_offline",
+      "output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.559s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "codesign --verify --strict .build/SoundLens.app",
+      "output": "",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P03-1",
+    "R-S01-1",
+    "R-E02-3"
+  ],
+  "tests": [
+    "T-P03-1",
+    "T-S01-1",
+    "T-E02-3"
+  ]
+}

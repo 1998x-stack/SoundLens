@@ -44,3 +44,14 @@ class IsolationGuard(unittest.TestCase):
         self.assertEqual(count, guard.call_count)
         self.assertGreaterEqual(count, 2)
         self.assertGreater(seconds, 0)
+
+    def test_signature_targets_bundle(self):
+        with patch.object(check,"require_offline"), patch.object(check,"FIXTURE") as fixture, \
+             patch.object(check, "sha256") as digest, patch.object(check.subprocess,"run") as verify:
+            digest.return_value.hexdigest.return_value = check.CLIP
+            fixture.read_bytes.return_value = b"local"
+            verify.side_effect = check.OfflineUnconfirmed("before launch")
+            with self.assertRaisesRegex(check.OfflineUnconfirmed, "before launch"):
+                check.verify()
+            verify.assert_called_once_with(["codesign","--verify","--strict",
+                                            check.ROOT/".build/SoundLens.app"],check=True)

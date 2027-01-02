@@ -53,7 +53,7 @@ def verify():
     require_offline()
     if sha256(FIXTURE.read_bytes()).hexdigest() != CLIP:
         raise OfflineUnconfirmed("wrong fixture")
-    subprocess.run(["codesign", "--verify", "--strict", BINARY.parents[1]], check=True)
+    subprocess.run(["codesign", "--verify", "--strict", BINARY.parents[2]], check=True)
     before = sha256(BINARY.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
