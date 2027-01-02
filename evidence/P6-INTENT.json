@@ -1,0 +1,38 @@
+{
+  "taskID": "P6-INTENT",
+  "parent": "5db7375a32ece76dfc1e53bf4735a39e9eec2d38",
+  "testedTree": "95790a8bc5aa1eaaf45862f4f8692de96b8df164",
+  "runs": [
+    {
+      "command": "python3.12 App/window.py",
+      "output": "Loopback rejected invented second citation, no partial commits. Retried pair saved once.\nAuthorized single-source calls: 4 off-window or credential leaks: 0\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/range.py",
+      "output": "{\"details\": {\"end\": 4000000000, \"id\": \"E2C5F98D-EA4F-4A4E-8990-A366ACE80659\", \"start\": 2000000000}, \"observed\": {\"otherSegmentBytes\": 0, \"selectedRangeOnly\": true, \"thoughtBytes\": 0}, \"test\": \"T-P03-3\"}\n{\"details\": {\"dispatches\": 4, \"notifications\": \"native assistant\"}, \"observed\": {\"duplicateCommits\": 0, \"manualHandled\": true, \"segmentFinalized\": true, \"stopFlushed\": true, \"thoughtAnalyzed\": true}, \"test\": \"T-U05-2\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/loopback.py",
+      "output": "Native app loopback: synthetic test, cited QA and one incremental analysis. No off-scope canaries or auth header.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K01-1",
+    "R-P03-3",
+    "R-U05-2",
+    "R-D01-3",
+    "R-E03-1",
+    "R-K02-3"
+  ],
+  "tests": [
+    "T-K01-1",
+    "T-P03-3",
+    "T-U05-2",
+    "T-D01-3",
+    "T-E03-1",
+    "T-K02-3"
+  ]
+}

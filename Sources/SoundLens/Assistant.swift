@@ -136,6 +136,10 @@ import SwiftUI
         let expected = revision, allow = window == nil && thoughts
         status = "Analyzing authorized text…"
         task = Task {
+            // Keep each provider grant single-use and per source. Pair only
+            // explicitly reviewed range results; never hold live deltas or
+            // thoughts while waiting for an unrelated request.
+            var staged: (job: AnalysisJob, refined: String?, items: [String])?
             do {
                 var saved = 0
                 var ids = try window?.ids ?? id.map { [$0] } ?? library.pendingAnalysis(session: session,
@@ -143,6 +147,7 @@ import SwiftUI
                 while let next = ids.first {
                     guard expected == revision else { throw CancellationError() }
                     if pressure {
+                        if let staged { try library.cancelAnalysis(staged.job) }
                         pending = automatic != nil
                         status = pending ? "Waiting for resources." : "Analysis interrupted. Review any remaining sources."
                         busy = false
@@ -160,9 +165,18 @@ import SwiftUI
                             let response = try await gateway.analyze(grant: token, inputs: [input], instruction: Grounded.instruction)
                             guard expected == revision else { throw CancellationError() }
                             let verified = try Grounded.parse(response, input: input)
-                            try library.commitAnalysis(job, refined: verified.revision, items: verified.items)
-                            saved += 1
-                            refresh?()
+                            if let prior = staged {
+                                try library.commitAnalysisSet([prior, (job, verified.revision, verified.items)])
+                                staged = nil
+                                saved += 2
+                                refresh?()
+                            } else if window != nil && !ids.isEmpty {
+                                staged = (job, verified.revision, verified.items)
+                            } else {
+                                try library.commitAnalysis(job, refined: verified.revision, items: verified.items)
+                                saved += 1
+                                refresh?()
+                            }
                         } catch {
                             try library.cancelAnalysis(job)
                             throw error
@@ -173,6 +187,12 @@ import SwiftUI
                                                           model: provider.model, thoughts: allow)
                     }
                 }
+                if let last = staged {
+                    try library.commitAnalysis(last.job, refined: last.refined, items: last.items)
+                    staged = nil
+                    saved += 1
+                    refresh?()
+                }
                 if expected == revision {
                     if let window {
                         status = "Saved \(saved) of \(window.ids.count) sources. Earlier or unavailable jobs are skipped."
@@ -181,8 +201,13 @@ import SwiftUI
                     }
                 }
             } catch {
+                var failure = error
+                if let staged {
+                    do { try library.cancelAnalysis(staged.job) }
+                    catch { failure = error }
+                }
                 if expected == revision {
-                    status = message(error)
+                    status = message(failure)
                     automatic = nil
                     pending = false
                 }
