@@ -1,0 +1,29 @@
+{
+  "taskID": "P6-CONTINUITY",
+  "parent": "722ecee874d334f480037b510be8d5d3e16b2d81",
+  "testedTree": "494676de19338b79d23f667cd6b859f7857a5ee1",
+  "runs": [
+    {
+      "command": "python3.12 tools/test_tier_report.py",
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/endurance_test.py",
+      "output": "test_inherited_lock_survives_supervisor_death (__main__.SupervisorTests.test_inherited_lock_survives_supervisor_death) ... ok\ntest_invalid_telemetry (__main__.SupervisorTests.test_invalid_telemetry) ... ok\ntest_no_summing_or_mutation (__main__.SupervisorTests.test_no_summing_or_mutation) ... ok\ntest_reject_changed_clip (__main__.SupervisorTests.test_reject_changed_clip) ... ok\ntest_reject_gapped_heartbeat (__main__.SupervisorTests.test_reject_gapped_heartbeat) ... ok\ntest_unexpected_exit_preserves_attempt (__main__.SupervisorTests.test_unexpected_exit_preserves_attempt) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.271s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-1",
+    "R-E03-2",
+    "R-P06-1",
+    "R-A03-1"
+  ],
+  "tests": [
+    "T-E03-1",
+    "T-E03-2",
+    "T-P06-1",
+    "T-A03-1"
+  ]
+}
