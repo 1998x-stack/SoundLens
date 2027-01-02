@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-S03-1",
+  "caseSHA256": "6806751d7118c06b1292b6f95ada135eb6a2889e4aad79373a92ce2e1206a3a3",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "Same file transcribed with acoustic cues disabled and then an invalid channel in the optional pitch observer. Search, storage and cleanup succeeded in both. No speaker identification or live device evidence.",
+  "command": "bash App/acoustics.sh",
+  "artifact": "evidence/P7-CUE-RECHECK.json",
+  "artifactSHA256": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437",
+  "commit": "aa6ebaf4927bafcb210bcf71d6fe0b59decbda08",
+  "testedTree": "6855d2a827c0188a09256922ea139a339e3cc449",
+  "observed": {
+    "blockedCommits": 0,
+    "cleanupRuns": 2,
+    "searchableRuns": 2
+  }
+}

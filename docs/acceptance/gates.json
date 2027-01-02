@@ -91,22 +91,26 @@
   },
   "G10": {
     "status": "NOT RUN",
-    "reason": "A 60 s harness check passed. File replay tiers cannot establish the required 24 h and applicable 72 h representative hardware results.",
+    "reason": "1 h wall-clock file replay passed. First 4 h attempt stalled before native input. Second attempt started from zero. Mandatory live hardware endurance remains unverified.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-HOUR.json": "c3c9be11b5d91524ed2b72906e85c74dbdb417993e3b63e23d838d24bbe36bc4",
-      "evidence/P6-TIERS.json": "0f31bd872cf7674622eb8a8f41f0c2f96b9d172731aa494b396d89d482710ce5"
+      "evidence/P6-TIERS.json": "0f31bd872cf7674622eb8a8f41f0c2f96b9d172731aa494b396d89d482710ce5",
+      "evidence/P6-RUN.json": "d951847b8c1187e3fe6540c89c1a2339b8ed0428bba124a3713cd6064e832b36"
     }
   },
   "G11": {
     "status": "FAIL",
-    "reason": "65 scoped passes, 27 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
+    "reason": "68 scoped passes, 24 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8",
       "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e",
       "evidence/P7-RECOVERY.json": "c3e55cbfffcc7d97fe212e60de9d08643c911a93adb91703af2c634937f39c51",
-      "evidence/P7-RECEIPTS.json": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415"
+      "evidence/P7-RECEIPTS.json": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415",
+      "evidence/P7-LECTURE.json": "1e9ae3e45aeb13bcc6132a2ac845fee2abb8db64383bd706a0cfc95889080b93",
+      "evidence/P6-CUES.json": "324dc00aa3da2bd1ceee5373b8061be57132b0c4a4e4c469c10d77553b2c1c8e",
+      "evidence/P7-CUE-RECHECK.json": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437"
     }
   },
   "G12": {

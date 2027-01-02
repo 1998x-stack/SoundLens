@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "test": "T-A02-2",
+  "caseSHA256": "34872c008bfd99a8998a4d919855334331b42aef1179246429c616efd929f160",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "Low-amplitude speech surrounded by silence, energy threshold forced negative. The optional pitch path skipped every frame. Counted written frames and successful ASR queue submissions.",
+  "command": "bash App/acoustics.sh",
+  "artifact": "evidence/P7-CUE-RECHECK.json",
+  "artifactSHA256": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437",
+  "commit": "aa6ebaf4927bafcb210bcf71d6fe0b59decbda08",
+  "testedTree": "6855d2a827c0188a09256922ea139a339e3cc449",
+  "observed": {
+    "missingVoicedFrames": 0,
+    "missingWriterFrames": 0
+  }
+}

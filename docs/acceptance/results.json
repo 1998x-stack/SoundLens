@@ -524,14 +524,18 @@
     "status": "PASS",
     "code": {
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "Tests/CoreTests/SwitchTests.swift": "71a711c9ac96ad7bbe23d346ce8103ffa44b3fc671faded028498a519ff2b5f3",
-      "App/sanitizer.sh": "2f621695c00435a8a87a88f13c3957796529f64e7eb2f64436fac07277b86cd6"
+      "App/sanitizer.sh": "2f621695c00435a8a87a88f13c3957796529f64e7eb2f64436fac07277b86cd6",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E01-2.json": "360daaa5c07a51c05d3c1bee586afc2d3c234a39b64cea348982da997ade22c7"
+      "docs/acceptance/reports/T-E01-2.json": "099fd1c852b4f0af4919e00752e225d036eaf77a01956ba48a8060fd31a9a57f"
     }
   },
   "T-P03-3": {
@@ -602,14 +606,18 @@
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
-      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
-      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
+      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A03-3.json": "515d2c55dd01bb8198bf7409bdbb4bc89a2bedab12738f46bbbd8b2af4e5e0b8"
+      "docs/acceptance/reports/T-A03-3.json": "8d1822e0b5b6bd19c0388155ad82c8edc44b9a0adc80eb1cd0582a6f106a9bec"
     }
   },
   "T-S02-1": {
@@ -618,14 +626,18 @@
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
-      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
-      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
+      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-S02-1.json": "3ec1b312f8351074ea8da123d77a0fdb672ee49ee06ad2c8fa29aacae6c086d1"
+      "docs/acceptance/reports/T-S02-1.json": "4f1bc78607b2ec080a5d19523ec657df9576fc71284c9fa696afd0219ab28674"
     }
   },
   "T-U06-3": {
@@ -634,14 +646,18 @@
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
-      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
-      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
+      "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U06-3.json": "71a8f0007432e6f79bd5e09572a1cb9713251addace99a8441ada31d3e5c6e52"
+      "docs/acceptance/reports/T-U06-3.json": "991d6defe916c86b179b4769d831f9f271c7195d3e1d93a11a8e643b8e3eb109"
     }
   },
   "T-P06-3": {
@@ -845,48 +861,57 @@
     "status": "PASS",
     "code": {
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
-      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
+      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "Tests/IntelligenceTests/CommandTests.swift": "247fba8495668c889630490cdbf48a50702d357ff9f40627c57399a065b6c38f",
-      "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A04-1.json": "9a69bbc8259b751b1372ab16dc04291e498509e920a28a2b8b5ba4d4762842f6"
+      "docs/acceptance/reports/T-A04-1.json": "b643a4891e408f464c6c7b484b51ffa41579d89d843d3a4b92ee271d5943477d"
     }
   },
   "T-A04-2": {
     "status": "PASS",
     "code": {
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
-      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
+      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "Tests/IntelligenceTests/CommandTests.swift": "247fba8495668c889630490cdbf48a50702d357ff9f40627c57399a065b6c38f",
-      "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A04-2.json": "aa753f1a17c67cfcd642886db16248786f7b2ed1134f99a46b62d7a99b1a3dea"
+      "docs/acceptance/reports/T-A04-2.json": "155e3b23a5c58c23d12d73a43940f287ce2dc99e90c5228604dcbaa655d1540f"
     }
   },
   "T-U04-2": {
     "status": "PASS",
     "code": {
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
-      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
+      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "Tests/IntelligenceTests/CommandTests.swift": "247fba8495668c889630490cdbf48a50702d357ff9f40627c57399a065b6c38f",
-      "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U04-2.json": "fd0fe328bfbbcbffb7d4fc0a5be8c872ee81ea36ac2bf7c7d8cbea334f6e5954"
+      "docs/acceptance/reports/T-U04-2.json": "3212294d756a3af538eb12084fc094d02d159b49f787508a1749faebeb825d79"
     }
   },
   "T-U03-2": {
@@ -937,17 +962,21 @@
       "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
       "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e",
-      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
-      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-P04-3.json": "0ca9ffd0b929887072469a4692cf07e5a3e4170368bb88015613a510a8cf9a4d"
+      "docs/acceptance/reports/T-P04-3.json": "dc9238e30add18dd046f87110a836ee4e82071f446a2a6a736e4facb7c63b270"
     }
   },
   "T-U01-1": {
@@ -956,15 +985,19 @@
       "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
-      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
-      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U01-1.json": "c622272aace0c1cd0540c54e3e3b8e1a707fa7abadeb6a66968b5a874bad12b4"
+      "docs/acceptance/reports/T-U01-1.json": "855f11188bf48c75dda3fa6871afa43453a3015eff491709fad082e00358bcd6"
     }
   },
   "T-U02-2": {
@@ -973,16 +1006,20 @@
       "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
-      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U02-2.json": "ea1afd498b5cd6bf7ae1f18d82442c8fe2e01c2eaae76f979aa8f0adce149280"
+      "docs/acceptance/reports/T-U02-2.json": "5b1db282e6e76d520fe0305f25c1a69f5e62e8c3e1f54cae62c0166062dbba5b"
     }
   },
   "T-S05-1": {
@@ -991,16 +1028,20 @@
       "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
       "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
       "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
-      "Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe"
+      "Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
       "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
-      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-S05-1.json": "2025e81ad79ed6caaa82f45086f82c8ea0f40c8622f1eaf7448e6396681333fe"
+      "docs/acceptance/reports/T-S05-1.json": "d6fbebc3e4037288a7c95798cc8616178ab3a5b692bbe644e4e76fb6c4c18fd0"
     }
   },
   "T-U03-3": {
@@ -1060,14 +1101,74 @@
       "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
       "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
-      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297"
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e"
     },
     "runner": {
-      "Tests/IntelligenceTests/LectureTests.swift": "7c340019d085a3da4e8ce46da72f192ca5abbe41d4372ae77d9b4839c904fee6",
-      "App/lecture.py": "0b778660bddd15c1937d2711722f231c50d5731d0fc9e1b8768f020a8dc293d1"
+      "Tests/IntelligenceTests/LectureTests.swift": "410b7af3ab1e73257d76fae6229f01f766576cd0ad56ab596771e5d4ff1326eb",
+      "App/lecture.py": "c36772792822d4df8d60b33ac25decafee0712e0c54ab7bcb56a5d5c7433e76f",
+      "App/lesson.sh": "1da2f69be07fe406e4b24f67a167f1cdb56cd619be3c546e1c931ecc5feed3eb"
     },
     "evidence": {
-      "docs/acceptance/reports/T-P02-1.json": "fec679747263650c2c9ee3ed6011f1bee4e94c15e46e20128aed1372d4f23999"
+      "docs/acceptance/reports/T-P02-1.json": "5fe7ddb0ecbd321175a1e58f9ce1bf8ce2ab9145c1f821807d36bbfbe5693aac"
+    }
+  },
+  "T-A03-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "Tests/CoreTests/CueTests.swift": "8a732830119683b021871639c2ef2e5dbbdd46a59de0badf46916df24febfd0e",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-A03-2.json": "d9e9225f2ee39f06982cafcec344fd93c08e057d5bd178bbda68b33cee1492d6"
+    }
+  },
+  "T-A02-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "Tests/CoreTests/CueTests.swift": "8a732830119683b021871639c2ef2e5dbbdd46a59de0badf46916df24febfd0e",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-A02-2.json": "4b8dc04a12f464be6b8d5628859d9b1179a163ff923900e377d10792e37bef3a"
+    }
+  },
+  "T-S03-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Audio/LatencyTrace.swift": "0df091da0ce76a72279fe5c535fac4a1bfd7cf62eb4422f772532437e57ae61d",
+      "Sources/Audio/AcousticCues.swift": "0ae196e96f097bbf1d2ce8065e8ddc4c26b06d18d0c99073a25fad6040159b9e",
+      "Sources/Audio/AudioEpoch.swift": "5abab68138aadfb0927f940cb94cbe4693895b1c06891104dd8fbf09bc6d0d5c",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "Tests/CoreTests/CueTests.swift": "8a732830119683b021871639c2ef2e5dbbdd46a59de0badf46916df24febfd0e",
+      "App/regression.sh": "6dc99e2939c816681f3aa5bfa9f86b3969ac532f427f194885d00d7821df08ab",
+      "App/acoustics.sh": "c550d966fabd23f2072317b59402b3269cf4988f724c48cce2fcae5e02012db1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-S03-1.json": "1d41100c6253376d83febc991abb1d95e4d3bb032011d5bd70bb916e8709d3b4"
     }
   }
 }

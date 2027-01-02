@@ -21,13 +21,13 @@ T-U04-3	external blocker	Authorized active mic thought and stop confirmation twi
 T-A01-1	external blocker	One thousand permitted hardware transitions, delayed buffers and overlap counters.	NOT RUN
 T-A01-2	external blocker	Enter and leave real thought with owned media, paused or changed media, and live meeting.	NOT RUN
 T-A01-3	external blocker	Unpausable source with ten seconds of authorized microphone and timed gap.	NOT RUN
-T-A02-2	implementation gap	No optional VAD path to force negative. Digital PCM preservation alone does not exercise this case.	NOT RUN
+T-A02-2	implementation gap	No optional VAD path to force negative. Digital PCM preservation alone does not exercise this case.	docs/acceptance/reports/T-A02-2.json
 T-A02-3	external blocker	Mic authorization and actual unreferenced AEC request. Current product exposes no AEC.	NOT RUN
-T-A03-2	implementation gap	No optional speaker-failure path. Delayed ASR reader plus failure must precede cleanup.	NOT RUN
+T-A03-2	implementation gap	No optional speaker-failure path. Delayed ASR reader plus failure must precede cleanup.	docs/acceptance/reports/T-A03-2.json
 T-A04-3	external blocker	Live callback profile on stalled consumer with allocation and blocking trace.	NOT RUN
 T-S01-1	external blocker	Disconnected host with speech assets and egress inspection.	NOT RUN
 T-S01-2	external blocker	Approved licensed acoustic model, runtime and explicit paired evaluation.	NOT RUN
-T-S03-1	implementation gap	No optional speaker module to exercise in both disabled and faulted states.	NOT RUN
+T-S03-1	implementation gap	No optional speaker module to exercise in both disabled and faulted states.	docs/acceptance/reports/T-S03-1.json
 T-S05-1	test gap	Run paired native launches, fresh preferences, inspect cache, requests, settings and libraries.	docs/acceptance/reports/T-S05-1.json
 T-S05-2	external blocker	Approved candidate, licensing and pinned downloader before transfer fault testing.	NOT RUN
 T-S05-3	external blocker	Two approved pinned models and runtime required before load cancellation and pressure tests.	NOT RUN

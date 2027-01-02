@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-A03-2",
+  "caseSHA256": "35b8d30dd8b8454e8b84e89890f93a51e1be9cd7fcea98dd74f20925122c2dde",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3",
+  "reviewer": "Codex integration review",
+  "scope": "A live Apple final-result reader stayed suspended after durable delivery while the optional file cue failed. The actual audio existed until reader release, then disappeared. Search and reopen retained the original.",
+  "command": "bash App/acoustics.sh",
+  "artifact": "evidence/P7-CUE-RECHECK.json",
+  "artifactSHA256": "fcfbb2d3f8df67264c8ba7647541bdaf9dd939efbd302b6dfc3dbb5921cc3437",
+  "commit": "aa6ebaf4927bafcb210bcf71d6fe0b59decbda08",
+  "testedTree": "6855d2a827c0188a09256922ea139a339e3cc449",
+  "observed": {
+    "prematureDeletes": 0,
+    "rawReadable": true,
+    "remainingAudio": 0
+  }
+}
