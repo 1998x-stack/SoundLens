@@ -1,0 +1,20 @@
+{
+  "taskID": "P7-JOURNAL",
+  "parent": "5e5d68b07c25c85dc091775e5059b5d7b17b0ee7",
+  "testedTree": "4f6aaf4fd8826a443e2295248c9d99af46c9d384",
+  "runs": [
+    {
+      "command": "python3.12 -m tools.test_protocol",
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.304s\n\nOK\n{\"details\": {\"cutPoints\": [\"after-append\", \"before-rename\"], \"replayedSequences\": [5, 8]}, \"observed\": {\"duplicateTasks\": 0, \"forensicCopy\": true, \"parallelWriters\": 0, \"truncationRejected\": true}, \"test\": \"T-E04-2\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-2",
+    "R-E04-3"
+  ],
+  "tests": [
+    "T-E04-2",
+    "T-E04-3"
+  ]
+}
