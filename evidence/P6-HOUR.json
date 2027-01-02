@@ -1,0 +1,20 @@
+{
+  "taskID": "P6-HOUR",
+  "parent": "5488a466f7060aa59d0246ce6258a10710c88aed",
+  "testedTree": "2e70d9b15cfad8fae018f7a832e399184d313998",
+  "runs": [
+    {
+      "command": "python3.12 tools/soak.py",
+      "output": "input commit 1436e0d9e2f8a581c8f4285d9546f8ed9be808eb binary SHA-256 da38bb5d6ed34f3d16a3f937ecad2328b088a5813304eef4dda7e2f8b29d4fb3 attempt 1\nsourceSeconds=3600 realtime=true elapsedSeconds=3601.264536084 RTF=1.0003512600233333 peakRSSBytes=19300352\nfinals=719 minutesWithFinalStart=60 gaps=0 remainingAudioFolders=0 state=saved durationNS=3600000000000\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-2",
+    "R-P06-1"
+  ],
+  "tests": [
+    "T-E03-2",
+    "T-P06-1"
+  ]
+}
