@@ -238,14 +238,14 @@
   "T-U03-1": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
       "Tests/CoreTests/SessionTests.swift": "24a12718574beb91946f8db498650167e02ca195acc6dec4e4f7d43f28054a8f"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U03-1.json": "3ba938a175d22340d86372fbf672dc2db2cb86cdbeab0cda4887671285ff0e53"
+      "docs/acceptance/reports/T-U03-1.json": "b647231b3b11c44b23e654ee2d53dd6c82525dcadb62a9c938b0a5d325d31d48"
     }
   },
   "T-K01-4": {
@@ -517,15 +517,15 @@
   "T-E01-2": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d"
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297"
     },
     "runner": {
       "Tests/CoreTests/SwitchTests.swift": "71a711c9ac96ad7bbe23d346ce8103ffa44b3fc671faded028498a519ff2b5f3",
       "App/sanitizer.sh": "2f621695c00435a8a87a88f13c3957796529f64e7eb2f64436fac07277b86cd6"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E01-2.json": "e3c21b1d1db4957dc90461c9b49c91dba6a97cc724713315c42922eb0f5e2d81"
+      "docs/acceptance/reports/T-E01-2.json": "360daaa5c07a51c05d3c1bee586afc2d3c234a39b64cea348982da997ade22c7"
     }
   },
   "T-P03-3": {
@@ -591,49 +591,49 @@
   "T-A03-3": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
       "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A03-3.json": "634d7eb8099d1abf067a93f19f3863884480c4d4ad69794a2666375252d5f634"
+      "docs/acceptance/reports/T-A03-3.json": "515d2c55dd01bb8198bf7409bdbb4bc89a2bedab12738f46bbbd8b2af4e5e0b8"
     }
   },
   "T-S02-1": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
       "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
     },
     "evidence": {
-      "docs/acceptance/reports/T-S02-1.json": "b7b2b2d471fa4bbd8cf3087ff5df0959af734cf8e30c1788c56823e0b0de9187"
+      "docs/acceptance/reports/T-S02-1.json": "3ec1b312f8351074ea8da123d77a0fdb672ee49ee06ad2c8fa29aacae6c086d1"
     }
   },
   "T-U06-3": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
       "Sources/Core/AudioFiles.swift": "ade3c319f55e4acf0dda66f87ab6307a4608c85a3fb9714324251a1169c4fe87",
       "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
       "Tests/CoreTests/RecoveryTests.swift": "216eabe1a6eb888885ef8fdaec29bee13fe6ef3fda1b4deb3339f9b936f8f026"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U06-3.json": "e74c4a2393ce3c97931a514411609e31ca2476b50d99507f4709f781615e4cb5"
+      "docs/acceptance/reports/T-U06-3.json": "71a8f0007432e6f79bd5e09572a1cb9713251addace99a8441ada31d3e5c6e52"
     }
   },
   "T-P06-3": {
@@ -642,16 +642,17 @@
       "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a",
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
       "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
-      "Sources/SoundLens/Resources.swift": "b5b64ea400fa479872ef07d19d5f58d193f9474a00382e609a93aa7a49711665",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
       "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
       "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
     },
     "runner": {
       "Tests/IntelligenceTests/CanaryTests.swift": "0f5ce6e68b5a42419f711eb93377a727172f2b49cd2a20275044d0accfd3caf6",
-      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081"
+      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081",
+      "App/privacy.sh": "0a77d2e3fb16a7267b09950ade9bf0f6326741279536e14a7a30ba760b3aa241"
     },
     "evidence": {
-      "docs/acceptance/reports/T-P06-3.json": "e89e11d9f65c4236f019d109e108e95fdcad47c16cd97689a9c849d7e96a6b0d"
+      "docs/acceptance/reports/T-P06-3.json": "1af47e5b8d823c92272f4a4374ce83417c2fee576a9d62f12a6db7dbb130eb9a"
     }
   },
   "T-D02-2": {
@@ -660,16 +661,17 @@
       "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a",
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
       "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
-      "Sources/SoundLens/Resources.swift": "b5b64ea400fa479872ef07d19d5f58d193f9474a00382e609a93aa7a49711665",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
       "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
       "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
     },
     "runner": {
       "Tests/IntelligenceTests/CanaryTests.swift": "0f5ce6e68b5a42419f711eb93377a727172f2b49cd2a20275044d0accfd3caf6",
-      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081"
+      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081",
+      "App/privacy.sh": "0a77d2e3fb16a7267b09950ade9bf0f6326741279536e14a7a30ba760b3aa241"
     },
     "evidence": {
-      "docs/acceptance/reports/T-D02-2.json": "3b0c11661d6f4d8fc430b91ed85d2eab1bf98673c8ed4f5c53b65e1f7c753760"
+      "docs/acceptance/reports/T-D02-2.json": "af48aee0a115f6e7de67e393257b4d37542a44b0ef245a4537e345b83389cba8"
     }
   },
   "T-D02-3": {
@@ -678,16 +680,17 @@
       "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a",
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
       "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
-      "Sources/SoundLens/Resources.swift": "b5b64ea400fa479872ef07d19d5f58d193f9474a00382e609a93aa7a49711665",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
       "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
       "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
     },
     "runner": {
       "Tests/IntelligenceTests/CanaryTests.swift": "0f5ce6e68b5a42419f711eb93377a727172f2b49cd2a20275044d0accfd3caf6",
-      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081"
+      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081",
+      "App/privacy.sh": "0a77d2e3fb16a7267b09950ade9bf0f6326741279536e14a7a30ba760b3aa241"
     },
     "evidence": {
-      "docs/acceptance/reports/T-D02-3.json": "37614791307535b3468e2183a01bc81cca1cb182d014f44d3b1c6715ac797e75"
+      "docs/acceptance/reports/T-D02-3.json": "e2f83dfd7d6aa80a2738f8f7bc9d10b157f6496dc4d14dcb7238f5c5998b3f58"
     }
   },
   "T-K01-3": {
@@ -696,16 +699,17 @@
       "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a",
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
       "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
-      "Sources/SoundLens/Resources.swift": "b5b64ea400fa479872ef07d19d5f58d193f9474a00382e609a93aa7a49711665",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
       "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
       "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
     },
     "runner": {
       "Tests/IntelligenceTests/CanaryTests.swift": "0f5ce6e68b5a42419f711eb93377a727172f2b49cd2a20275044d0accfd3caf6",
-      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081"
+      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081",
+      "App/privacy.sh": "0a77d2e3fb16a7267b09950ade9bf0f6326741279536e14a7a30ba760b3aa241"
     },
     "evidence": {
-      "docs/acceptance/reports/T-K01-3.json": "3c2f52cbc852bdc629d9dfd30aa3e00790a99a9605ef1167e478dc4f4425e883"
+      "docs/acceptance/reports/T-K01-3.json": "145abf34b307cc773e2f25cd6eaf36f26856a975e8cc2373c6db0a8aad13d53a"
     }
   },
   "T-E03-3": {
@@ -714,16 +718,17 @@
       "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a",
       "Sources/Intelligence/PrivacyGateway.swift": "497f1f2791b1a5b57243ee251b944ff693ee48913565fca9a1e9ccb7d5c309ad",
       "Sources/Intelligence/Provider.swift": "544ecb7d65c9a612c721041d2869abe460450fe037846dd28761117146fcc19e",
-      "Sources/SoundLens/Resources.swift": "b5b64ea400fa479872ef07d19d5f58d193f9474a00382e609a93aa7a49711665",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
       "Sources/Storage/Backup.swift": "d370fd71029c2459b4b25619c65c21d9ebe44668c135803a38411a553793a2cd",
       "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9"
     },
     "runner": {
       "Tests/IntelligenceTests/CanaryTests.swift": "0f5ce6e68b5a42419f711eb93377a727172f2b49cd2a20275044d0accfd3caf6",
-      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081"
+      "App/canary.py": "5a7368fb119a8da9c1c3672926c205b011f1cbc27a084979153e7b65fb028081",
+      "App/privacy.sh": "0a77d2e3fb16a7267b09950ade9bf0f6326741279536e14a7a30ba760b3aa241"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E03-3.json": "63df5f1d0775b1c3841fa577f32e505b6dad9ff27a1d81f9d341f2b541d34b7d"
+      "docs/acceptance/reports/T-E03-3.json": "51ea11eba20d2123b6c14856296acfcb004e2c31f6df671016fa37ac4f048f6e"
     }
   },
   "T-E04-2": {
@@ -822,8 +827,8 @@
   "T-A04-1": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
       "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
     },
@@ -832,14 +837,14 @@
       "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A04-1.json": "427176d1b2a7fa3253e8b4ee0a3186c0d66c92cfd7428f099e2df01da0300001"
+      "docs/acceptance/reports/T-A04-1.json": "9a69bbc8259b751b1372ab16dc04291e498509e920a28a2b8b5ba4d4762842f6"
     }
   },
   "T-A04-2": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
       "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
     },
@@ -848,14 +853,14 @@
       "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
     },
     "evidence": {
-      "docs/acceptance/reports/T-A04-2.json": "5bb48f984e784c5b9f0b7cc73a6d9815f0c228d0de4e1032f98e660e1a4277a7"
+      "docs/acceptance/reports/T-A04-2.json": "aa753f1a17c67cfcd642886db16248786f7b2ed1134f99a46b62d7a99b1a3dea"
     }
   },
   "T-U04-2": {
     "status": "PASS",
     "code": {
-      "Sources/Core/SessionController.swift": "abdfced8f361bb5ae91a66f6b83e0ad33a721016b726c76ae771e10ec5ba7564",
-      "Sources/Audio/AudioEpoch.swift": "1f9a4ab1d9ae3000f83ca338ac08445d533b801534367ffde43e5f39d562390d",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
       "Sources/Core/Intent.swift": "df47269cf14f6d3139be5917f5e988eaa5167e4a24df8fd8ef2e0eea4890db7a",
       "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e"
     },
@@ -864,14 +869,14 @@
       "App/commands.py": "389d382b3d698333894ca97793a5b84165c6098849d618f4a7871085f4c7dd8f"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U04-2.json": "216226d420a8874c2f42a7900dccc5ee0c9552596d75769ffb0f3f171f82019b"
+      "docs/acceptance/reports/T-U04-2.json": "fd0fe328bfbbcbffb7d4fc0a5be8c872ee81ea36ac2bf7c7d8cbea334f6e5954"
     }
   },
   "T-U03-2": {
     "status": "PASS",
     "code": {
-      "Sources/SoundLens/Workspace.swift": "57d173e642c18f2f932a12fa4d89f2485af9005666d38bfaad4f036b3ce140a2",
-      "Sources/SoundLens/SoundLens.swift": "cb7321d71542d5ac2aed14fb3dc477b08e76afe69318f35e20b272420ed5d9a7",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
@@ -879,14 +884,14 @@
       "App/views.py": "b6356540c2dc27f0b07a6b2bf4f65e1d0f905ca7c3a765cc550211ef5c80a0c8"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U03-2.json": "91505005e913fd02853cee2d010c6b33532fe59f1ccd09c8ef2a96a4f194ee98"
+      "docs/acceptance/reports/T-U03-2.json": "5cd9b84c22a4b613d6abcd9052d494e71cf69f95cd8850fe5429890be86bf91d"
     }
   },
   "T-U06-1": {
     "status": "PASS",
     "code": {
-      "Sources/SoundLens/Workspace.swift": "57d173e642c18f2f932a12fa4d89f2485af9005666d38bfaad4f036b3ce140a2",
-      "Sources/SoundLens/SoundLens.swift": "cb7321d71542d5ac2aed14fb3dc477b08e76afe69318f35e20b272420ed5d9a7",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
@@ -894,7 +899,7 @@
       "App/views.py": "b6356540c2dc27f0b07a6b2bf4f65e1d0f905ca7c3a765cc550211ef5c80a0c8"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U06-1.json": "87afd24641f179347d836253591a083d9b6a2853129c8e26396f0cb971bc0d34"
+      "docs/acceptance/reports/T-U06-1.json": "b75c842b8a91cd0fafa5e59fc4fa2506a134822c4406486e5b2136c6898ff5e0"
     }
   },
   "T-E04-4": {
@@ -907,6 +912,108 @@
     },
     "evidence": {
       "docs/acceptance/reports/T-E04-4.json": "d1d72f3814ad27d2afd2134c7c25ecdfb19d48a7b1afd6efc56b0c9f0cf9cf5c"
+    }
+  },
+  "T-P04-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/SoundLens/HotKeys.swift": "b065e12e4bf355de86484d459b927e908500cdf0c53be7feaf55f93f55590d8e",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-P04-3.json": "0ca9ffd0b929887072469a4692cf07e5a3e4170368bb88015613a510a8cf9a4d"
+    }
+  },
+  "T-U01-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a"
+    },
+    "runner": {
+      "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U01-1.json": "c622272aace0c1cd0540c54e3e3b8e1a707fa7abadeb6a66968b5a874bad12b4"
+    }
+  },
+  "T-U02-2": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/Audio/Chunks.swift": "3fccca12fb26a66a1870879e9ed05baa843ad9640d641a03b1b23d7702fff59c",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
+    },
+    "runner": {
+      "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U02-2.json": "ea1afd498b5cd6bf7ae1f18d82442c8fe2e01c2eaae76f979aa8f0adce149280"
+    }
+  },
+  "T-S05-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Recorder.swift": "7c07e84d763cc2dd37709c818f2444699686af2a396f1605f55837c910b0c439",
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Package.resolved": "29c4c64873993a30160ed5686e36ed78d89a7e233e56b7ed8d2fd1621a1d4abe"
+    },
+    "runner": {
+      "App/Acceptance/session.py": "62715b36943036b06f5746771d754b64c07a363c96c0bc181db6654327ba03ad",
+      "App/Acceptance/Session.swift": "6219183a2453c3fe73568b2fa2b90b22ed1ecb9e45b752349cdedc708a94e2bd"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-S05-1.json": "2025e81ad79ed6caaa82f45086f82c8ea0f40c8622f1eaf7448e6396681333fe"
+    }
+  },
+  "T-U03-3": {
+    "status": "PASS",
+    "code": {
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Deletion.swift": "79f8db6df654000d777221b7026021b896227f22b5d7c2f8d611cabca87f1df9",
+      "Sources/Storage/Migrations.swift": "862b03fc4c17922e370d02a59633cc397c22eddb3753a12e92e6e254359757ea"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/SpeakerTests.swift": "63e21776ead46a6d94094824ed8fdf2a9bdf930b0c87cb8a1125b90a1c17155c"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-U03-3.json": "9ab476679702430ac9f16f6046a8f4701c787af1223bd54cda2ba74974faeced"
+    }
+  },
+  "T-E03-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/SoundLens/Resources.swift": "7f616f51e0f37aad99ac925f7952e1d540e69ed8ef355deafbc93bce4f683a5a",
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Assistant.swift": "f7d3d24f0ce57f548668c26776b2f011aec1d3e47ed5b48549336b93a61afd5a"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/DiskTests.swift": "13201d2579975b6b85b029a57d245e38d9454cc80bb1c8a635bc799509590090"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E03-1.json": "32adcb6a481b33b034ce19c0e344332c85a391a4587d70623059941923292f8c"
     }
   }
 }

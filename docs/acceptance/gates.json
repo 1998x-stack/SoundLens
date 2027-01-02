@@ -10,11 +10,12 @@
   },
   "G02": {
     "status": "BLOCKED",
-    "reason": "File-to-UI trials passed. Scoped tap startup timed out. L120 requires authorized microphone, system capture and operator input.",
+    "reason": "Native file N boundary, menu and timeline passed. L120, TCC and actual microphone and tap transitions require an authorized interactive Mac.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
-      "evidence/P6-SAFETY.json": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b"
+      "evidence/P6-SAFETY.json": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b",
+      "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e"
     }
   },
   "G03": {
@@ -45,11 +46,12 @@
   },
   "G06": {
     "status": "BLOCKED",
-    "reason": "Three 200-query synthetic trials passed. Natural relevance judgments and cold/warm comparison pending.",
+    "reason": "Synthetic challenge showed zero Recall@10 on mixed, ambiguous and paraphrased subsets. Human labels and controlled cold-cache tests remain open.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P4-PORTABLE.json": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
-      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9"
+      "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
+      "evidence/P6-RANK.json": "b4656cbcb502c7f24db2fcc47fa900e07abc82e85ec53c8005ba032cebe2c0d1"
     }
   },
   "G07": {
@@ -63,36 +65,43 @@
   },
   "G08": {
     "status": "BLOCKED",
-    "reason": "SIGKILL, SQLITE_FULL and legacy restore checks passed. Live crash, interrupted archive replacement and hardware faults pending.",
+    "reason": "SIGKILL during four archive stages, restart and cleanup passed. Live capture interruption and hardware faults remain unverified.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-FAULT.json": "2ba7dda26f0c06583b321d83e39f036e2d0bea0c5fdc6f48ef6528a037cda97b",
-      "evidence/P4-PORTABLE.json": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead"
+      "evidence/P4-PORTABLE.json": "5c39a011d7c7ff981d23363b7bd5895fec998dab906fb040121894d21552bead",
+      "evidence/P6-ARCHIVE.json": "949d03d51012b36d75fe1d740f88bdc06901838cd9f54fcdcad1d20844e09448",
+      "evidence/P6-STAGES.json": "8cb0c325f39a483430fed403f6ad1199867e48bc8d1ff3abe722b58b17700a44"
     }
   },
   "G09": {
     "status": "FAIL",
-    "reason": "Three optimized first partials including setup were 2.52, 2.04 and 2.28 s on one development file. Proposed 2 s target missed. Live latency, energy and thermal traces pending.",
+    "reason": "Cold panel render P95 2.369 s baseline and 2.156 s experimental. No unoccluded sample. No optimization promoted. Live profiling pending.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P7-VERIFY.json": "2484523f4e3b48a7f1372e6edc8af5b9011c3c772792fb43bc56fed2b718bda9",
-      "evidence/P3-UI.json": "a9a3a0d483d91fe2bbb6a1145dfcdb75ff56844f9f1b7945a91ca518915dbc06"
+      "evidence/P3-UI.json": "a9a3a0d483d91fe2bbb6a1145dfcdb75ff56844f9f1b7945a91ca518915dbc06",
+      "evidence/P6-TIMING.json": "42f7b31e8638f59f213b994c6f1d92143b5d653cb3886d0a1ad7b5ddce6294cc",
+      "evidence/P6-LAZY.json": "e35c130a6e429e0fa5b5c4386208b5912b62f1b6eb75dc0336c8530dd60b9742"
     }
   },
   "G10": {
     "status": "NOT RUN",
-    "reason": "One hour of real-time file input passed. Representative 24 h and applicable 72 h live runs remain unmeasured.",
+    "reason": "A 60 s harness check passed. File replay tiers cannot establish the required 24 h and applicable 72 h representative hardware results.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
-      "evidence/P6-HOUR.json": "c3c9be11b5d91524ed2b72906e85c74dbdb417993e3b63e23d838d24bbe36bc4"
+      "evidence/P6-HOUR.json": "c3c9be11b5d91524ed2b72906e85c74dbdb417993e3b63e23d838d24bbe36bc4",
+      "evidence/P6-TIERS.json": "0f31bd872cf7674622eb8a8f41f0c2f96b9d172731aa494b396d89d482710ce5"
     }
   },
   "G11": {
     "status": "FAIL",
-    "reason": "56 scoped passes, 36 case results missing. Run python3.12 tools/audit.py --release.",
+    "reason": "63 scoped passes, 29 cases outstanding. See docs/acceptance/gaps.tsv.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
-      "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8"
+      "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8",
+      "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e",
+      "evidence/P7-RECOVERY.json": "c3e55cbfffcc7d97fe212e60de9d08643c911a93adb91703af2c634937f39c51"
     }
   },
   "G12": {

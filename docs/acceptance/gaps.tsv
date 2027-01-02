@@ -1,0 +1,37 @@
+case	classification	missing evidence or capability at 92a229e	current evidence
+T-P01-1	external blocker	Disconnected 60 s authorized lecture and egress counts.	NOT RUN
+T-P02-1	evidence gap	Authorized ten-minute bilingual lecture with time-coded research question and bookmark.	NOT RUN
+T-P02-2	evidence gap	Three distinctly licensed meeting, keynote and lecture-video clips with scenario metadata.	NOT RUN
+T-P03-1	external blocker	Disconnected fresh install, granted mic, L120 and restore.	NOT RUN
+T-P03-2	external blocker	Approved inference endpoint, test key and recording lifecycle.	NOT RUN
+T-P04-1	external blocker	Preauthorized microphone with explicit shortcut, cancel, then start.	NOT RUN
+T-P04-2	external blocker	L120 on authorized player and microphone.	NOT RUN
+T-P04-3	test gap	Verify monotonically numbered frames on both sides of an in-process N event on an external file.	docs/acceptance/reports/T-P04-3.json
+T-P05-2	external blocker	Operator-denied and granted mic during external playback.	NOT RUN
+T-P06-1	external blocker	Authorized changes and interruptions on 8 and 24 hour frame-accounted hardware runs.	NOT RUN
+T-P06-2	evidence gap	Frozen general and clean Mandarin groups and representative mixed-language material.	NOT RUN
+T-U01-1	implementation gap	Distinct larger caption mode plus compact, focus, workspace and shared running state.	docs/acceptance/reports/T-U01-1.json
+T-U01-2	external blocker	VoiceOver, keyboard, Reduce Motion and Reduce Transparency inspection on operator account.	NOT RUN
+T-U02-1	external blocker	Caret and focus under physical shortcut delivery to TextEdit.	NOT RUN
+T-U02-2	implementation gap	Observe actual status item recording icon while panel is hidden for 30 s.	docs/acceptance/reports/T-U02-2.json
+T-U02-3	external blocker	Second physical display removal during capture.	NOT RUN
+T-U03-3	implementation gap	No speaker overlay toggle for real timeline rows. Null identity is valid.	docs/acceptance/reports/T-U03-3.json
+T-U04-1	external blocker	Occupied binding, persisted free binding and actual keyboard delivery across relaunch.	NOT RUN
+T-U04-3	external blocker	Authorized active mic thought and stop confirmation twice with reader/writer counters.	NOT RUN
+T-A01-1	external blocker	One thousand permitted hardware transitions, delayed buffers and overlap counters.	NOT RUN
+T-A01-2	external blocker	Enter and leave real thought with owned media, paused or changed media, and live meeting.	NOT RUN
+T-A01-3	external blocker	Unpausable source with ten seconds of authorized microphone and timed gap.	NOT RUN
+T-A02-2	implementation gap	No optional VAD path to force negative. Digital PCM preservation alone does not exercise this case.	NOT RUN
+T-A02-3	external blocker	Mic authorization and actual unreferenced AEC request. Current product exposes no AEC.	NOT RUN
+T-A03-2	implementation gap	No optional speaker-failure path. Delayed ASR reader plus failure must precede cleanup.	NOT RUN
+T-A04-3	external blocker	Live callback profile on stalled consumer with allocation and blocking trace.	NOT RUN
+T-S01-1	external blocker	Disconnected host with speech assets and egress inspection.	NOT RUN
+T-S01-2	external blocker	Approved licensed acoustic model, runtime and explicit paired evaluation.	NOT RUN
+T-S03-1	implementation gap	No optional speaker module to exercise in both disabled and faulted states.	NOT RUN
+T-S05-1	test gap	Run paired native launches, fresh preferences, inspect cache, requests, settings and libraries.	docs/acceptance/reports/T-S05-1.json
+T-S05-2	external blocker	Approved candidate, licensing and pinned downloader before transfer fault testing.	NOT RUN
+T-S05-3	external blocker	Two approved pinned models and runtime required before load cancellation and pressure tests.	NOT RUN
+T-K01-1	implementation gap	One atomic persisted result set for two units. Current receipt count progresses via independent jobs.	NOT RUN
+T-D02-1	external blocker	Operator controls for denial, revocation and explicit recovery during actual tap and microphone capture.	NOT RUN
+T-E03-1	test gap	Inject pressure and low disk with core active and optional worker then verify no restart and durable gap.	docs/acceptance/reports/T-E03-1.json
+T-E04-4	test gap	Real worker collision and fourth rejection with path overlap and interval verification.	docs/acceptance/reports/T-E04-4.json
