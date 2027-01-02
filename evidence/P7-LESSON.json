@@ -1,0 +1,23 @@
+{
+  "taskID": "P7-LESSON",
+  "parent": "ae3980c8f2d1b8c748642992cc5b3489ea068205",
+  "testedTree": "3197b9f69c78a3a9050bb95bda49ee1726785ffc",
+  "runs": [
+    {
+      "command": "python3.12 tools/audit.py",
+      "output": "{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 27,\n    \"PASS\": 65\n  }\n}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 tools/gates.py --status",
+      "output": "G02 BLOCKED — Native file N boundary, menu and timeline passed. L120, TCC and actual microphone and tap transitions require an authorized interactive Mac.\nG03 BLOCKED — Both host routes reachable. Run disconnected L120 without a key through export and restore.\nG04 BLOCKED — 68 held-out public files scored across four groups. Only three mixed references, one technical term, no graded clean/general Mandarin or word-level timing cohort.\nG05 BLOCKED — Scoped loopback, rollback on invalid citations and durable cursor pass. Approved provider and human support judgments pending.\nG06 BLOCKED — Synthetic challenge showed zero Recall@10 on mixed, ambiguous and paraphrased subsets. Human labels and controlled cold-cache tests remain open.\nG07 BLOCKED — Loopback redirect, credential and deletion checks passed. Denial and revocation during live capture need an authorized interactive account.\nG08 BLOCKED — SIGKILL during four archive stages, restart and cleanup passed. Live capture interruption and hardware faults remain unverified.\nG09 FAIL — Cold panel render P95 2.369 s baseline and 2.156 s experimental. No unoccluded sample. No optimization promoted. Live profiling pending.\nG10 NOT RUN — A 60 s harness check passed. File replay tiers cannot establish the required 24 h and applicable 72 h representative hardware results.\nG11 FAIL — 65 scoped passes, 27 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.\nG12 BLOCKED — Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.\nInventory only. No release approval.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P02-1"
+  ],
+  "tests": [
+    "T-P02-1"
+  ]
+}

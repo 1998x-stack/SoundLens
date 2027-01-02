@@ -1051,5 +1051,23 @@
     "evidence": {
       "docs/acceptance/reports/T-K01-1.json": "68bab45724b702f15c18022b8120cc9d1d0f808a9bbabd2532cd3cc334209a35"
     }
+  },
+  "T-P02-1": {
+    "status": "PASS",
+    "code": {
+      "Sources/Core/SessionController.swift": "faf76d4de4f2bd99681a8e979b225a1e612c509dc5172253fe8511142b2fd7a8",
+      "Sources/SoundLens/SoundLens.swift": "10a59c331163619048dfff1d93b610bda011e13d97de869433a516d76e3d9071",
+      "Sources/SoundLens/Workspace.swift": "ce4ce513751c034f19f5bb28ab5afb6c4e514a4877fee66fd3b6c8cc7213e78a",
+      "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca",
+      "Sources/Storage/Index.swift": "98ea463e80d53097acb96c67e64c2ad49850d486d835a10c0305b290e49044ae",
+      "Sources/Audio/AudioEpoch.swift": "de67bee0a313092ebb20ddbe47f56e00009f152f16bb1dd40dd1b7f59c5ef297"
+    },
+    "runner": {
+      "Tests/IntelligenceTests/LectureTests.swift": "7c340019d085a3da4e8ce46da72f192ca5abbe41d4372ae77d9b4839c904fee6",
+      "App/lecture.py": "0b778660bddd15c1937d2711722f231c50d5731d0fc9e1b8768f020a8dc293d1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-P02-1.json": "fec679747263650c2c9ee3ed6011f1bee4e94c15e46e20128aed1372d4f23999"
+    }
   }
 }

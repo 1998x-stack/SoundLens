@@ -100,7 +100,7 @@
   },
   "G11": {
     "status": "FAIL",
-    "reason": "64 scoped passes, 28 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
+    "reason": "65 scoped passes, 27 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8",

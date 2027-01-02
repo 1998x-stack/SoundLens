@@ -1,6 +1,6 @@
 case	classification	missing evidence or capability at 92a229e	current evidence
 T-P01-1	external blocker	Disconnected 60 s authorized lecture and egress counts.	NOT RUN
-T-P02-1	evidence gap	Authorized ten-minute bilingual lecture with time-coded research question and bookmark.	NOT RUN
+T-P02-1	evidence gap	Authorized ten-minute bilingual lecture with time-coded research question and bookmark.	docs/acceptance/reports/T-P02-1.json
 T-P02-2	evidence gap	Three distinctly licensed meeting, keynote and lecture-video clips with scenario metadata.	NOT RUN
 T-P03-1	external blocker	Disconnected fresh install, granted mic, L120 and restore.	NOT RUN
 T-P03-2	external blocker	Approved inference endpoint, test key and recording lifecycle.	NOT RUN
