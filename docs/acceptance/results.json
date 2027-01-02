@@ -94,13 +94,13 @@
   "T-E04-3": {
     "status": "PASS",
     "code": {
-      "tools/state.py": "8e2ab816594bf74dddf997d8ace4109f832f5475eb39d843e1ba7055f6070471"
+      "tools/state.py": "7507dd63eccacd01905f689313af1edcd76fe033ef9c44c9cfdd12ccfab18708"
     },
     "runner": {
       "tools/test_state.py": "223f1460d36a05bc6e768313aa05a42cd09c93a00b0ce923984ae4569bf8b2b6"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E04-3.json": "1cc847f6a97452ba479c7fc387324295eae137b56344c0d1d5f2ecc1a45835d3"
+      "docs/acceptance/reports/T-E04-3.json": "b944c08d4ac17391b169ab2fdd9088b59f178962b5dab11bee469ac86f444b6e"
     }
   },
   "T-K03-1": {
@@ -729,13 +729,13 @@
   "T-E04-2": {
     "status": "PASS",
     "code": {
-      "tools/state.py": "8e2ab816594bf74dddf997d8ace4109f832f5475eb39d843e1ba7055f6070471"
+      "tools/state.py": "7507dd63eccacd01905f689313af1edcd76fe033ef9c44c9cfdd12ccfab18708"
     },
     "runner": {
-      "tools/test_protocol.py": "c6258354ca488914d6305633bf07189799d59341b84aaa9b99455eef22f319ca"
+      "tools/test_protocol.py": "887dc701fb74fbd49f102588b2d1520f226cbb4886f4007a4476c4cd540ebce1"
     },
     "evidence": {
-      "docs/acceptance/reports/T-E04-2.json": "ae30b7c4a33009aad1f580c56fbf489baa7643ecb71af45fd7e80bfca95ff91c"
+      "docs/acceptance/reports/T-E04-2.json": "b0cd027db32d6f89b2a989e0f0a1782d51f77e94ae4a150ec3d07227dbbd7a3c"
     }
   },
   "T-P01-3": {
@@ -895,6 +895,18 @@
     },
     "evidence": {
       "docs/acceptance/reports/T-U06-1.json": "87afd24641f179347d836253591a083d9b6a2853129c8e26396f0cb971bc0d34"
+    }
+  },
+  "T-E04-4": {
+    "status": "PASS",
+    "code": {
+      "tools/state.py": "7507dd63eccacd01905f689313af1edcd76fe033ef9c44c9cfdd12ccfab18708"
+    },
+    "runner": {
+      "tools/test_protocol.py": "887dc701fb74fbd49f102588b2d1520f226cbb4886f4007a4476c4cd540ebce1"
+    },
+    "evidence": {
+      "docs/acceptance/reports/T-E04-4.json": "d1d72f3814ad27d2afd2134c7c25ecdfb19d48a7b1afd6efc56b0c9f0cf9cf5c"
     }
   }
 }

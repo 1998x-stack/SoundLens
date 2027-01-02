@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-E04-4",
+  "caseSHA256": "5698efa133f64832df33a2d8694c3dbe6065e54a79db60743b8b0739d3d0e3d8",
+  "environment": "macOS 27.4 arm64, Python 3.12.16",
+  "reviewer": "Codex integration review",
+  "scope": "Real CLI worker reservations in a disposable Git repository. Compare journal sequence intervals and reject overlapping paths and a fourth assignment before start.",
+  "command": "python3.12 -m tools.test_protocol",
+  "artifact": "evidence/P7-RECOVERY.json",
+  "artifactSHA256": "c3e55cbfffcc7d97fe212e60de9d08643c911a93adb91703af2c634937f39c51",
+  "commit": "09721c74e07a9673d79c147d000747e7908b9248",
+  "testedTree": "e63bc916ba818469753c01d6277a952a74340f5a",
+  "observed": {
+    "actualPeak": 3,
+    "overlappingWrites": 0,
+    "fourthRejected": true
+  }
+}

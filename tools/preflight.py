@@ -22,20 +22,22 @@ def check_evidence():
     seen = set()
     for line in trailers.splitlines():
         sha, key, checksum = line.split("\t")
-        if not key.startswith("P0-"):
+        if not key and not checksum:
             continue
-        if key in seen:
+        if not key or not checksum or key in seen:
             raise ValueError(f"duplicate task {key}")
         seen.add(key)
         name = f"evidence/{key}.json"
         data = subprocess.check_output(["git", "show", sha+":"+name], cwd=ROOT)
         if hashlib.sha256(data).hexdigest() != checksum or data != (ROOT/name).read_bytes():
             raise ValueError(f"changed evidence for {key}")
-        if json.loads(data)["taskID"] != key:
+        artifact = json.loads(data)
+        if artifact["taskID"] != key or artifact["parent"] != subprocess.check_output(
+                ["git", "rev-parse", sha + "^"], cwd=ROOT, text=True).strip():
             raise ValueError(f"unexpected task ID in {name}")
     if not seen:
         raise ValueError("missing preflight history")
-    print(f"Verified {len(seen)} P0 commit trailers and matching evidence files", flush=True)
+    print(f"Verified {len(seen)} commit trailers and matching evidence files", flush=True)
 
 
 def main():
@@ -46,7 +48,7 @@ def main():
     check_evidence()
     run(sys.executable, "tools/audit.py")
     run(sys.executable, "-m", "unittest", "-v", "tools.test_audit", "tools.test_gates",
-        "tools.test_state", "Preflight.SDK.test_tap", "Preflight.SDK.test_offline")
+        "tools.test_state", "tools.test_protocol", "Preflight.SDK.test_tap", "Preflight.SDK.test_offline")
     run(sys.executable, "Preflight/SDK/check_tap.py", "Preflight/SDK/global-synced.txt")
     run(sys.executable, "Preflight/SQL/test_storage.py")
     if options.million:
