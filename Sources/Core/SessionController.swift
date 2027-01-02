@@ -40,6 +40,31 @@ public actor SessionController {
     public nonisolated let updates: AsyncStream<LiveState>
     private let feed: AsyncStream<LiveState>.Continuation
     private let library: Library
+    private let authorize: @Sendable () async -> Bool
+    private var permissionID: UUID?
+    private var cursor: Int64 = 0
+    private var fileIdentity: FileIdentity?
+    private var pace = true
+    private var finishedFile = false
+
+    private struct FileIdentity: Equatable {
+        let fileNumber: UInt64
+        let volume: UInt64
+        let modified: Date
+        let size: UInt64
+        init(_ url: URL) throws {
+            let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
+            guard url.isFileURL, attributes[.type] as? FileAttributeType == .typeRegular,
+                  let number = attributes[.systemFileNumber] as? NSNumber,
+                  let system = attributes[.systemNumber] as? NSNumber,
+                  let date = attributes[.modificationDate] as? Date,
+                  let length = attributes[.size] as? NSNumber else { throw CocoaError(.fileReadCorruptFile) }
+            fileNumber = number.uint64Value
+            volume = system.uint64Value
+            modified = date
+            size = length.uint64Value
+        }
+    }
     private let folder: URL
     private var view = LiveState()
     private var input = AudioEpoch.Source.microphone
@@ -64,6 +89,11 @@ public actor SessionController {
     private let log = Logger(subsystem: "org.soundlens.desktop", category: "Session")
 
     public init(library: Library, folder: URL) {
+        self.init(library: library, folder: folder, authorize: AudioEpoch.requestMicrophone)
+    }
+
+    init(library: Library, folder: URL, authorize: @escaping @Sendable () async -> Bool) {
+        self.authorize = authorize
         self.library = library
         self.folder = folder
         (updates,feed) = AsyncStream.makeStream(bufferingPolicy: .bufferingNewest(1))
@@ -81,6 +111,10 @@ public actor SessionController {
         failed = false
         interrupted = nil
         thoughtStart = nil
+        cursor = 0
+        finishedFile = false
+        fileIdentity = nil
+        pace = realtime
         self.input = input
         self.locale = locale
         self.retain = retain
@@ -91,6 +125,7 @@ public actor SessionController {
         publish()
         do {
             try checkDisk()
+            if case let .file(url) = input { fileIdentity = try FileIdentity(url) }
             if let playLecture {
                 guard case .process(let pid) = input, pid == getpid() else { throw LecturePlayer.Failure.notReady }
                 try lecture.prepare(playLecture)
@@ -121,6 +156,9 @@ public actor SessionController {
     private func acquire(_ mode: AudioEpoch.Source, thought: Bool, realtime: Bool = true) async throws {
         guard let session = view.session, !stopping, epoch == nil else { return }
         try checkDisk()
+        if case let .file(url) = mode, try FileIdentity(url) != fileIdentity {
+            throw CocoaError(.fileReadCorruptFile)
+        }
         if let start = interrupted {
             let elapsed = start.duration(to: .now).components
             let end = view.elapsed + elapsed.seconds * 1_000_000_000 + elapsed.attoseconds / 1_000_000_000
@@ -151,7 +189,7 @@ public actor SessionController {
             try await self?.receive(event, id: id)
         }
         epoch = active
-        try await active.start()
+        try await active.start(atFileFrame: thought ? 0 : cursor)
         guard !stopping, sourceID == id else { return }
         if !thought && lecture.isPrepared {
             if !armed {
@@ -191,7 +229,7 @@ public actor SessionController {
         }
     }
 
-    private func receive(_ event: AudioEpoch.Event, id: String) throws {
+    func receive(_ event: AudioEpoch.Event, id: String) throws {
         guard sourceID == id, let session = view.session else { throw CancellationError() }
         switch event {
         case let .partial(start, end, text):
@@ -210,11 +248,13 @@ public actor SessionController {
             view.levels = Array((view.levels + [value]).suffix(42))
         case .endOfFile:
             eof = true
+            if permissionID != nil { permissionID = nil; busy = false }
             if !busy { Task { await finishIfCurrent(id) } }
         case .failure(let message):
             failed = true
             stopping = true
             view.notice = message
+            if permissionID != nil { permissionID = nil; busy = false }
             if !busy { Task { await finishIfCurrent(id) } }
         }
         publish()
@@ -235,6 +275,11 @@ public actor SessionController {
         } catch {
             view.elapsed = max(view.elapsed, offset + (await active.durationNS()), spanEnd)
             fail(error)
+        }
+        if let position = await active.position() {
+            cursor = position.next
+            finishedFile = cursor == position.total
+            if finishedFile { eof = true }
         }
         interrupted = start
         epoch = nil
@@ -286,6 +331,12 @@ public actor SessionController {
         stopping = true
         view.phase = .stopping
         publish()
+        // A pending permission sheet has no new lease. Invalidate that
+        // continuation and drain the original epoch without waiting on TCC.
+        if permissionID != nil {
+            permissionID = nil
+            busy = false
+        }
         guard !busy else { return }
         busy = true
         await settle()
@@ -300,14 +351,13 @@ public actor SessionController {
 
     public func pauseOrResume() async {
         guard !busy, let session = view.session, view.phase == .recording || view.phase == .paused else { return }
-        if case .file = input { return report("File transcription runs to completion. Stop to end early.") }
         busy = true
         let resume = view.phase == .paused
         view.phase = .switching
         publish()
         do {
             if resume {
-                try await acquire(input, thought: false)
+                try await acquire(input, thought: false, realtime: pace)
             } else {
                 await drain()
                 try finishThought()
@@ -320,21 +370,28 @@ public actor SessionController {
 
     public func toggleThought() async {
         guard !busy, view.phase == .recording else { return }
-        if case .file = input { return report("Thought capture requires a live source.") }
         busy = true
         let entering = !view.thought
-        if entering, !(await AudioEpoch.requestMicrophone()) {
-            report("Microphone denied. Previous source unchanged.")
-            await settle()
-            return
+        if entering {
+            let request = UUID()
+            permissionID = request
+            let allowed = await authorize()
+            guard permissionID == request else { return }
+            permissionID = nil
+            guard allowed else {
+                report("Microphone denied. Previous source unchanged.")
+                await settle()
+                return
+            }
         }
         if !stopping && !eof {
             view.phase = .switching
             publish()
             await drain()
             do {
-                try await acquire(entering ? .microphone : input, thought: entering)
-                if entering { report(lecture.isPrepared ? "Lecture paused for your thought." : "Previous source suspended. Live media continues during your thought.") }
+                if finishedFile || stopping { await settle(); return }
+                try await acquire(entering ? .microphone : input, thought: entering, realtime: entering || pace)
+                if entering { report(fileIdentity != nil ? "File paused for your thought." : lecture.isPrepared ? "Lecture paused for your thought." : "Previous source suspended. Live media continues during your thought.") }
                 else if !failed { report("") }
             } catch { fail(error) }
         }

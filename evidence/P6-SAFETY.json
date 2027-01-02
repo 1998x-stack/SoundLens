@@ -1,0 +1,31 @@
+{
+  "taskID": "P6-SAFETY",
+  "parent": "5d0971b02fe8be9d3ee3607dcd9f01f5dcd6b093",
+  "testedTree": "3527a7e5964ba9b469fb7503560df346f53b5263",
+  "runs": [
+    {
+      "command": "bash App/sanitizer.sh",
+      "output": "Permission suspended then stop then late success. saved=1 active=0 extraNS=0\nRace stateRegressions=0 leasesAfterStop=0\nFile pause and resume epochs=2 frames=80000 stale level and completion rejected\n✔ Test run with 3 tests in 1 suite passed after 7.847 seconds.\n{\"test\":\"T-E01-2\",\"observed\":{\"stateRegressions\":0,\"dataRaces\":0,\"leasesAfterStop\":0}}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter SessionTests.finalAndPartial",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/6] Write swift-version--58304C5D6DBC2206.txt\nBuild complete! (0.77s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite SessionTests started.\n◇ Test finalAndPartial() started.\n{\"test\":\"T-U03-1\",\"observed\":{\"visibleText\":\"ABC\",\"finalUnits\":2,\"volatileRanges\":0}}\n✔ Test finalAndPartial() passed after 0.058 seconds.\n✔ Suite SessionTests passed after 0.058 seconds.\n✔ Test run with 1 test in 1 suite passed after 0.058 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-A04-1",
+    "R-A04-2",
+    "R-E01-2",
+    "R-P05-2",
+    "R-A01-3"
+  ],
+  "tests": [
+    "T-A04-1",
+    "T-A04-2",
+    "T-E01-2",
+    "T-P05-2",
+    "T-A01-3"
+  ]
+}

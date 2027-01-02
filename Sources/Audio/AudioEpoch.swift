@@ -26,6 +26,11 @@ public actor AudioEpoch {
     private let closing = StopSignal()
     private var started = false
     private var duration: Int64 = 0
+    private var filePosition: Int64 = 0
+    private var fileLength: Int64?
+    public func position() -> (next: Int64, total: Int64)? {
+        fileLength.map { (filePosition, $0) }
+    }
     private var fault: AudioFault?
     private var analyzer: SpeechAnalyzer?
     private var writer: Task<Void, Never>?
@@ -80,7 +85,7 @@ public actor AudioEpoch {
         guard !stopped && !Task.isCancelled else { throw AudioFault.interrupted }
     }
 
-    public func start() async throws {
+    public func start(atFileFrame frame: Int64 = 0) async throws {
         try checkStart()
         guard !started else { throw AudioFault.interrupted }
         started = true
@@ -115,7 +120,13 @@ public actor AudioEpoch {
             case .file(let url):
                 guard url.isFileURL else { throw AudioFault.format }
                 ring = nil
-                file = try AVAudioFile(forReading: url)
+                let stream = try AVAudioFile(forReading: url)
+                guard frame >= 0, frame < stream.length else { throw AudioFault.format }
+                if frame != 0 { stream.framePosition = frame }
+                guard stream.framePosition == frame else { throw AudioFault.format }
+                filePosition = frame
+                fileLength = stream.length
+                file = stream
             }
             try checkStart()
             guard let format = ring?.format ?? file?.processingFormat,
@@ -273,6 +284,7 @@ public actor AudioEpoch {
                 } else { throw AudioFault.device }
 
                 try chunks.write(buffer)
+                if file != nil { filePosition += Int64(buffer.frameLength) }
                 duration = Int64((Double(chunks.written) / format.sampleRate * 1e9).rounded())
                 if (!heardSignal || duration - lastMeter >= 50_000_000), let planes = buffer.floatChannelData {
                     var peak: Float = 0

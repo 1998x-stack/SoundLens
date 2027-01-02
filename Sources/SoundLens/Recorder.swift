@@ -62,7 +62,7 @@ struct Recorder: View {
                         Text("Part \(state.segment)").font(.caption).foregroundStyle(.secondary)
                     }
                     Meter(levels: state.levels)
-                    if state.source != "File" {
+                    Group {
                         Button(state.thought ? "End thought" : "Capture thought", systemImage: state.thought ? "arrow.uturn.left" : "bubble.left") {
                             model.thought()
                         }.disabled(!running)
