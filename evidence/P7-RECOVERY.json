@@ -1,0 +1,27 @@
+{
+  "taskID": "P7-RECOVERY",
+  "parent": "92a229ee144aac4f587368956e27f2e9d5eb0528",
+  "testedTree": "e63bc916ba818469753c01d6277a952a74340f5a",
+  "runs": [
+    {
+      "command": "python3.12 -m tools.test_protocol",
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 3.208s\n\nOK\n{\"details\": {\"cutPoints\": [\"after-append\", \"before-rename\"], \"replayedSequences\": [5, 8]}, \"observed\": {\"duplicateTasks\": 0, \"forensicCopy\": true, \"parallelWriters\": 0, \"truncationRejected\": true}, \"test\": \"T-E04-2\"}\n{\"test\": \"T-E04-4\", \"observed\": {\"actualPeak\": 3, \"overlappingWrites\": 0, \"fourthRejected\": true}, \"intervals\": [[\"B\", \"Tests/\", 14, 15], [\"A\", \"Sources/\", 10, 18], [\"C\", \"tools/check/\", 12, 19], [\"D\", \"App/\", 17, 20]]}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 -m unittest tools.test_state",
+      "output": "To .state/remote\n * [new branch]      9efcd48890291fbe89547cd166a3502b0f5af731 -> feat/soundlens-mvp\n.........\n----------------------------------------------------------------------\nRan 9 tests in 4.396s\n\nOK\n{\"artifact\": {\"commit\": \"9efcd48890291fbe89547cd166a3502b0f5af731\", \"sequence\": 9, \"trailer\": \"4be62dcde82ae25b16a793ca0980a5e00a46e5b5880dde9102ece03a26f4c709\"}, \"observed\": {\"corruptEvidenceAccepted\": false, \"matchingCommits\": 1, \"reconciled\": true}, \"test\": \"T-E04-3\"}\n[Errno 2] No such file or directory: './nonexistent'",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E04-2",
+    "R-E04-3",
+    "R-E04-4"
+  ],
+  "tests": [
+    "T-E04-2",
+    "T-E04-3",
+    "T-E04-4"
+  ]
+}

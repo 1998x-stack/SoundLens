@@ -61,6 +61,28 @@ def owns(task, name):
                for p in task["expected"])
 
 
+def check_assignment(tasks, task, worker):
+    """Reserve delegated writes until the integration owner takes over validation."""
+    require(re.fullmatch(r"[a-zA-Z0-9_-]+", worker), "invalid worker")
+    active = [t for t in tasks.values() if t["state"] == "RUNNING" and t.get("worker")]
+    require(len(active) < 3, "fourth worker")
+    root = Path.cwd().resolve()
+
+    def scopes(t):
+        for name in t["expected"]:
+            p = Path(name)
+            require(not p.is_absolute() and ".." not in p.parts, "invalid scope")
+            resolved = p.resolve()
+            require(resolved != root and resolved.is_relative_to(root), "invalid scope")
+            yield str(resolved).casefold().rstrip("/") + "/"
+
+    requested = list(scopes(task))
+    for t in active:
+        require(worker != t["worker"], "busy worker")
+        require(not any(a.startswith(b) or b.startswith(a)
+                        for a in requested for b in scopes(t)), "overlapping scope")
+
+
 def unreviewed(task):
     unstaged = git("diff", "--name-only", "--no-renames", "-z", raw=True)
     extra = git("ls-files", "--others", "--exclude-standard", "-z", raw=True)
@@ -151,11 +173,13 @@ class Journal:
                     tests=["T-"+i for i in ids], failure="", commands=[], evidence={},
                     commit="", push="NOT RUN", blocker="", resume=resume)
 
-    def start(self, key):
+    def start(self, key, worker=None):
         task = self.tasks[key]
+        if worker is not None:
+            check_assignment(self.tasks, task, worker)
         if task["state"] in ("PENDING", "BLOCKED", "CANCELLED"):
             self.record(key, "READY")
-        self.record(key, "RUNNING", attempt=task["attempt"]+1, blocker="",
+        self.record(key, "RUNNING", attempt=task["attempt"]+1, blocker="", worker=worker,
                     baseHEAD=git("rev-parse", "HEAD"))
 
     def reconcile(self):
@@ -254,8 +278,9 @@ class Journal:
                 and not unreviewed(task) and task["parent"] == git("rev-parse", "HEAD"), "review and validate current tree")
         require(subject and "\n" not in subject, "one-line subject required")
         git("diff", "--cached", "--check")
-        git("commit", "-m", subject, "-m", " ".join(task["requirements"]),
-            "-m", f"Task-ID: {key}\nEvidence-SHA256: {next(iter(task['evidence'].values()))}")
+        git("commit", "-m", subject, "-m",
+            f"Task-ID: {key}\nRequirements: {' '.join(task['requirements'])}\n"
+            f"Evidence-SHA256: {next(iter(task['evidence'].values()))}")
         self.reconcile()
 
     def push(self, key):
@@ -290,6 +315,7 @@ def main():
     p.add_argument("--deps", nargs="*", default=[])
     p.add_argument("--ids", nargs="+")
     p.add_argument("--resume")
+    p.add_argument("--worker", help="delegate a task to one of at most three disjoint workers")
     a = p.parse_args()
     os.umask(0o077)
     ROOT.mkdir(exist_ok=True)
@@ -306,7 +332,7 @@ def main():
         if a.action == "plan":
             j.plan(key, a.ids, a.args, a.deps, a.resume)
         elif a.action == "start":
-            j.start(key)
+            j.start(key, a.worker)
         elif a.action == "verify":
             j.validation(key, a.args)
         elif a.action == "commit":

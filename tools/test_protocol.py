@@ -80,5 +80,61 @@ class ProtocolTest(unittest.TestCase):
                 details=dict(replayedSequences=sequences,cutPoints=["after-append","before-rename"])),sort_keys=True))
 
 
+
+    def test_worker_intervals(self):
+        with TemporaryDirectory() as work, chdir(work):
+            git("init", "-q", "-b", BRANCH)
+            git("config", "user.name", "Local test")
+            git("config", "user.email", "local@example.invalid")
+            git("config", "commit.gpgsign", "false")
+            git("commit", "-qm", "baseline", "--allow-empty")
+            ROOT.mkdir()
+            journal = Journal()
+            Path("alias").symlink_to("Sources", target_is_directory=True)
+            for key, path in [("A","Sources/"),("B","Tests/"),("C","tools/check"),
+                              ("D","App/"),("E","sources/sub/file"),("F","alias/test"),
+                              ("G","tools/"),("H","../outside")]:
+                journal.plan(key, ["E04-4"], [path], [], "check assignments")
+            def invite(key, error=None):
+                result = subprocess.run([sys.executable, SCRIPT, "start", key, "--worker", key],
+                                        capture_output=True, text=True, timeout=15)
+                if error:
+                    self.assertIn("ValueError: " + error, result.stderr)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(Journal().tasks[key]["state"], "PENDING")
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
+            invite("A")
+            invite("E", "overlapping scope")
+            invite("F", "overlapping scope")
+            invite("H", "invalid scope")
+            invite("C")
+            invite("G", "overlapping scope")
+            invite("B")
+            invite("D", "fourth worker")
+            rejected = Journal().tasks["D"]["attempt"] == 0
+            Journal().record("B", "CANCELLED", blocker="released fixture")
+            invite("D")
+            for key in "ACD":
+                Journal().record(key, "CANCELLED", blocker="released fixture")
+
+            active, intervals = {}, []
+            peak = overlap = 0
+            for event in map(json.loads, journal.path.read_text().splitlines()):
+                if event["state"] == "RUNNING":
+                    path = event["expected"][0].rstrip("/") + "/"
+                    overlap += sum(path.startswith(other) or other.startswith(path)
+                                   for other, _ in active.values())
+                    active[event["worker"]] = path, event["sequence"]
+                    peak = max(peak, len(active))
+                elif event["state"] == "CANCELLED":
+                    path, start = active.pop(event["worker"])
+                    intervals.append([event["worker"], path, start, event["sequence"]])
+            self.assertEqual((peak, overlap, rejected, active), (3, 0, True, {}))
+            print(json.dumps(dict(test="T-E04-4", observed=dict(actualPeak=peak,
+                overlappingWrites=overlap, fourthRejected=rejected), intervals=intervals)))
+
+
 if __name__ == "__main__":
     unittest.main()
