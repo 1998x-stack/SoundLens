@@ -46,6 +46,7 @@ import UniformTypeIdentifiers
             try files.createDirectory(at: root, withIntermediateDirectories: true)
             lock = Darwin.open(root.appendingPathComponent("instance").path, O_CREAT | O_RDWR, 0o600)
             guard lock >= 0, flock(lock, LOCK_EX | LOCK_NB) == 0 else { NSApp.terminate(nil); return }
+            try Library.removeInterruptedStages(in: root)
             let model = try Model(root: root)
             self.model = model
             if !smoke { model.installKeys() }

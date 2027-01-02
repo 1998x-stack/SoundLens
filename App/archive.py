@@ -61,9 +61,27 @@ with tempfile.TemporaryDirectory() as tmp:
         if (data/"saved.zip").read_bytes() != old:
             raise ValueError("published backup changed before commit")
         leftovers = sum(len(list(d.glob("stage-*"))) for d in [data/"live", data/"incoming"])
+        if leftovers != 1:
+            raise ValueError("failed to interrupt inside a staging operation")
+        # Unknown directories and symlinks are never cleanup candidates.
+        outside = data / "foreign"
+        outside.mkdir()
+        (outside / "library.sqlite3").write_bytes(b"untouched")
+        def stage(n):
+            return data / "live" / f"stage-11223344-1122-1122-1122-11223344556{n}"
+        stage(1).symlink_to(outside, target_is_directory=True)
+        stage(2).mkdir()
+        (stage(2)/"unknown").touch()
+        stage(3).mkdir()
+        (stage(3)/"library.sqlite3").symlink_to(outside/"library.sqlite3")
+        run("clean")
+        if not (stage(1).is_symlink() and (stage(2)/"unknown").is_file()
+                and (stage(3)/"library.sqlite3").is_symlink()
+                and (outside/"library.sqlite3").read_bytes() == b"untouched"):
+            raise ValueError("cleanup modified unowned files")
         for _ in range(2):
             run("reopen" if point == "committed" else "check")
         run("retry")
         run("reopen")
-        print(json.dumps(dict(cut=point, signal="SIGKILL", reopens=2, staleStages=leftovers,
+        print(json.dumps(dict(cut=point, signal="SIGKILL", reopens=2, staleStages=leftovers, removedOnce=True, unknownPreserved=True,
                               originalZipUnchanged=True, retry="ok", checks=["sqlite","fk","fts","search"])))

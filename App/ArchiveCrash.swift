@@ -31,6 +31,12 @@ import GRDB
     static func main() throws {
         guard CommandLine.arguments.count == 3 else { exit(64) }
         let dir = URL(filePath: CommandLine.arguments[2], directoryHint: .isDirectory)
+        if CommandLine.arguments[1] == "clean" {
+            let first = try ["live","incoming"].map { try Library.removeInterruptedStages(in: dir.appending(path: $0)) }
+            let second = try ["live","incoming"].map { try Library.removeInterruptedStages(in: dir.appending(path: $0)) }
+            guard first.reduce(0,+) == 1, second == [0,0] else { exit(35) }
+            return
+        }
         let live = try Library(root: dir.appending(path: "live"))
         let zip = dir.appending(path: "saved.zip")
         let next = dir.appending(path: "new.zip")
