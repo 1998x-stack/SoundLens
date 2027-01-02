@@ -1,0 +1,56 @@
+{
+  "taskID": "P7-RECEIPTS",
+  "parent": "5604e4dde2b7f0d7f3018a5023d7ecb3d2bb244b",
+  "testedTree": "11391a96d059f70751ad88a6db043538e3aba80e",
+  "runs": [
+    {
+      "command": "bash App/receipts.sh",
+      "output": "{\"test\":\"T-S04-2\",\"observed\":{\"aiVersions\":2,\"orphanParents\":0,\"originalChanged\":false,\"modelRecorded\":true}}\n{\"details\":{\"abortAtCursor\":5,\"done\":5,\"retryAttempts\":2,\"setReceipts\":2},\"observed\":{\"cursorAfterAbort\":3,\"cursorAfterRetry\":5,\"resultSets\":1},\"test\":\"T-K01-1\"}\n{\"details\":{\"elapsedNS\":5200000000,\"freeBytesAtStop\":134217728,\"gapCount\":1,\"transitions\":3},\"observed\":{\"automaticRestart\":false,\"controlledStop\":true,\"gapRecorded\":true,\"optionalDeferred\":true},\"test\":\"T-E03-1\"}\n✔ Test run with 6 tests in 2 suites passed after 6.301 seconds.\nLoopback rejected invented second citation, no partial commits. Retried pair saved once.\nAuthorized single-source calls: 4 off-window or credential leaks: 0\n{\"details\": {\"end\": 4000000000, \"id\": \"AF0DF938-EA54-47F6-BCBD-5BE783B88B50\", \"start\": 2000000000}, \"observed\": {\"otherSegmentBytes\": 0, \"selectedRangeOnly\": true, \"thoughtBytes\": 0}, \"test\": \"T-P03-3\"}\n{\"details\": {\"dispatches\": 4, \"notifications\": \"native assistant\"}, \"observed\": {\"duplicateCommits\": 0, \"manualHandled\": true, \"segmentFinalized\": true, \"stopFlushed\": true, \"thoughtAnalyzed\": true}, \"test\": \"T-U05-2\"}\n{\"details\": {\"authorizedSessions\": 1, \"sessions\": 2}, \"observed\": {\"citationsInA\": true, \"libraryMutations\": 0, \"sessionBBytes\": 0, \"thoughtBytes\": 0}, \"test\": \"T-K04-2\"}\n{\"details\": {\"fixture\": \"invented quote then explicit abstention\", \"invalidReplyRejected\": true}, \"observed\": {\"abstained\": true, \"fabricatedCosts\": 0, \"toolCalls\": 0}, \"test\": \"T-K04-3\"}\n{\"details\": {\"stableTransactions\": 2}, \"observed\": {\"firstDelta\": \"A\", \"secondDelta\": \"B\", \"volatileInputs\": 0}, \"test\": \"T-U05-1\"}\n{\"details\": {\"candidates\": 2}, \"observed\": {\"fabricatedFields\": 0, \"unspecifiedAccepted\": true}, \"test\": \"T-K02-3\"}\n{\"details\": {\"checkedUTC\": \"2027-01-02T06:58:09.781969+00:00\", \"launches\": 2, \"model\": \"deepseek-flash\", \"pageSHA256\": \"bf037415fd61bc77116e3760cc4dbb2eafbbee28da3f2e9439ddc2a85770e2b5\", \"url\": \"https://api-docs.deepseek.com/quick_start/pricing/\"}, \"observed\": {\"automaticCalls\": 0, \"customValuesPersist\": true, \"identifierVerified\": true}, \"test\": \"T-K01-2\"}\n{\"details\": {\"authStatus\": 401, \"syntheticChecks\": 3}, \"observed\": {\"authRetries\": 0, \"canaryBytes\": 0, \"errorVisible\": true, \"syntheticOnly\": true}, \"test\": \"T-K01-3\"}\n{\"details\": {\"checkedBodies\": 4, \"exactSchema\": true, \"matchedAppleUnit\": true}, \"observed\": {\"audioBytes\": 0, \"authorizedTextSeen\": true, \"ungrantedThoughtBytes\": 0}, \"test\": \"T-D02-2\"}\n{\"details\": {\"exports\": 15, \"launches\": 4, \"removed\": true, \"scannedFiles\": 28}, \"observed\": {\"keychainRoundTrip\": true, \"leakedCopies\": 0, \"redirectCredentialBytes\": 0}, \"test\": \"T-D02-3\"}\n{\"details\": {\"restores\": 2, \"revokedBeforeDispatch\": true}, \"observed\": {\"credentialLeaks\": 0, \"resurrectedRows\": 0, \"unauthorizedBytes\": 0}, \"test\": \"T-P06-3\"}\n{\"details\": {\"diagnosticExports\": 2, \"trafficScope\": \"isolated loopback provider and redirect receiver\"}, \"observed\": {\"automaticUploads\": 0, \"canaryLeaks\": 0, \"localMetricsPresent\": true}, \"test\": \"T-E03-3\"}\nSandbox verified, no network entitlements. Linked storage and GRDB only.\n{\"observed\": {\"inventedIdentity\": false, \"source\": \"external\", \"speaker\": null}, \"test\": \"T-S03-2\"}\n{\"observed\": {\"priorAIVisible\": true, \"remoteCalls\": 0, \"sessionCount\": 2}, \"test\": \"T-K04-1\"}\n{\"observed\": {\"inferenceCalls\": 0, \"priorAIHits\": 1, \"rawHits\": 1, \"thoughtHits\": 1}, \"test\": \"T-U06-2\"}\n{\"observed\": {\"networkRequests\": 0, \"sessions\": 2, \"vectorDependencies\": 0}, \"test\": \"T-P01-3\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K01-1",
+    "R-D01-3",
+    "R-S04-2",
+    "R-K04-2",
+    "R-K04-3",
+    "R-U05-1",
+    "R-K02-3",
+    "R-K01-2",
+    "R-P03-3",
+    "R-U05-2",
+    "R-P06-3",
+    "R-D02-2",
+    "R-D02-3",
+    "R-K01-3",
+    "R-E03-3",
+    "R-P01-3",
+    "R-U06-2",
+    "R-K04-1",
+    "R-S03-2",
+    "R-E03-1"
+  ],
+  "tests": [
+    "T-K01-1",
+    "T-D01-3",
+    "T-S04-2",
+    "T-K04-2",
+    "T-K04-3",
+    "T-U05-1",
+    "T-K02-3",
+    "T-K01-2",
+    "T-P03-3",
+    "T-U05-2",
+    "T-P06-3",
+    "T-D02-2",
+    "T-D02-3",
+    "T-K01-3",
+    "T-E03-3",
+    "T-P01-3",
+    "T-U06-2",
+    "T-K04-1",
+    "T-S03-2",
+    "T-E03-1"
+  ]
+}
