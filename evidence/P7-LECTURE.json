@@ -1,0 +1,22 @@
+{
+  "taskID": "P7-LECTURE",
+  "parent": "3aedcb0b9ec789c1a95017d8519ab0ee952bde3e",
+  "testedTree": "acd46c1e1366061304b25c0d358551e7c0062daf",
+  "runs": [
+    {
+      "command": "python3.12 App/lecture.py",
+      "output": "{\"fixture\": \"original hydrology lecture, local synthetic voices\", \"frames\": 9600000, \"sha256\": \"e7e4f198941e1d32f1271d7d524a368887079e9487a8bd73397552bab19c90f6\", \"voicedFileFrames\": [305767, 190859, 364298, 186935, 341854, 165851, 314281, 168133, 330001, 184108, 324643, 194388, 330808, 178758, 336177, 197692, 321981, 204825, 358463, 215000], \"questionStartSeconds\": 300}\n{\"test\": \"T-P02-1\", \"observed\": {\"bookmarkAtQuestion\": true, \"sourceOpens\": true}, \"details\": {\"bookmarkNS\": 305100000000, \"startNS\": 301560000000, \"endNS\": 309240000000, \"durationNS\": 600000000000, \"elapsed\": 600, \"processes\": 2}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P02-1",
+    "R-P01-2",
+    "R-U06-2"
+  ],
+  "tests": [
+    "T-P02-1",
+    "T-P01-2",
+    "T-U06-2"
+  ]
+}
