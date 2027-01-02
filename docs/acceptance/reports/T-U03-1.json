@@ -5,9 +5,9 @@
   "environment": "Swift 6.4.4, macOS 27.4 arm64, SDK 27.3, GRDB 7.12.1",
   "reviewer": "Codex integration review",
   "scope": "Overlapping volatile ranges, late partial and duplicate final in a disposable library.",
-  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter SessionTests.finalAndPartial",
-  "artifact": "evidence/P6-SAFETY.json",
-  "artifactSHA256": "64016cb8991d670c1e20f12402127c5e4b37761432d0622160325d66c81ad29b",
+  "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter SessionTests",
+  "artifact": "evidence/P6-START.json",
+  "artifactSHA256": "ac468375e8f1b1ff01e34d013df1e97ab5cfc4f5ccc8c536f9237e423589cf57",
   "observed": {
     "visibleText": "ABC",
     "finalUnits": 2,

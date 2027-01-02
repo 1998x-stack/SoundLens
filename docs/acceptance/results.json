@@ -242,10 +242,10 @@
       "Sources/Storage/Library.swift": "aa91b099e57821ef50c16b2c969ba660e085510422d1d8c5aa60a3021ad16fca"
     },
     "runner": {
-      "Tests/CoreTests/SessionTests.swift": "146c3fef57462534b9e2465303debe8ed99cd50c9e43b97f8ca00efa025f26c1"
+      "Tests/CoreTests/SessionTests.swift": "24a12718574beb91946f8db498650167e02ca195acc6dec4e4f7d43f28054a8f"
     },
     "evidence": {
-      "docs/acceptance/reports/T-U03-1.json": "e23fc507f1126a7f532182915f12489f131cc8923ab9d1a3f1f8514f38ba7cd1"
+      "docs/acceptance/reports/T-U03-1.json": "3ba938a175d22340d86372fbf672dc2db2cb86cdbeab0cda4887671285ff0e53"
     }
   },
   "T-K01-4": {

@@ -155,3 +155,11 @@ P6-PRIVACY (15cd90c) first rejected the test request. The assertion was
 prepending the analysis instruction to the synthetic check. The two paths
 have distinct system messages. Compare the exact schema for each. Run
 `python3.12 App/canary.py` for request, redirect, Keychain and restore checks.
+
+## recording.start-fixture-missing
+
+After file ownership checks moved ahead of the first transaction, the old
+stopDuringStart fixture used a missing file and expected eight sessions.
+It no longer reached the race. P6-START verifies zero sessions for missing
+media and exercises eight stops with a real local speech file. Run
+`swift test --build-system native --scratch-path .build/work --filter SessionTests`.
