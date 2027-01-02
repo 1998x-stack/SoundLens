@@ -1,0 +1,22 @@
+{
+  "taskID": "P7-NETWORK",
+  "parent": "3cf9b34976e9bdf4c660eb31c53361814a032f48",
+  "testedTree": "3bddc64f4d9275f86184388cf6c605de32fd39c8",
+  "runs": [
+    {
+      "command": "python3.12 -m unittest -v Preflight.SDK.test_disconnected Preflight.SDK.test_offline",
+      "output": "test_guard_prevents_launch (Preflight.SDK.test_disconnected.IsolationGuard.test_guard_prevents_launch) ... ok\ntest_process_completion_checked (Preflight.SDK.test_disconnected.IsolationGuard.test_process_completion_checked) ... ok\ntest_reconnect_stops_child (Preflight.SDK.test_disconnected.IsolationGuard.test_reconnect_stops_child) ... ok\ntest_timeout (Preflight.SDK.test_disconnected.IsolationGuard.test_timeout) ... ok\ntest_unexpected_exit (Preflight.SDK.test_disconnected.IsolationGuard.test_unexpected_exit) ... ok\ntest_probe_must_succeed (Preflight.SDK.test_offline.OfflineChecks.test_probe_must_succeed) ... ok\ntest_reconnected_after_start (Preflight.SDK.test_offline.OfflineChecks.test_reconnected_after_start) ... ok\ntest_refuse_reachable_or_unknown_before_launch (Preflight.SDK.test_offline.OfflineChecks.test_refuse_reachable_or_unknown_before_launch) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.569s\n\nOK\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P03-1",
+    "R-S01-1",
+    "R-E02-3"
+  ],
+  "tests": [
+    "T-P03-1",
+    "T-S01-1",
+    "T-E02-3"
+  ]
+}
