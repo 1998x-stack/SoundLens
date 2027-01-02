@@ -1,0 +1,22 @@
+{
+  "taskID": "P6-ARCHIVE",
+  "parent": "e94e1594b75f3a9cf9827a2fef2b6728df0293db",
+  "testedTree": "e41e8cfda7814dde215b719e384274e3a62ee148",
+  "runs": [
+    {
+      "command": "python3.12 App/archive.py",
+      "output": "instrumentedSHA256 81ac9711f18af412f2db51b17dd0d0abc51cb2b652b3fb7755a9fe6030a6ddab\n{\"cut\": \"publish\", \"signal\": \"SIGKILL\", \"reopens\": 2, \"staleStages\": 1, \"originalZipUnchanged\": true, \"retry\": \"ok\", \"checks\": [\"sqlite\", \"fk\", \"fts\", \"search\"]}\n{\"cut\": \"staged\", \"signal\": \"SIGKILL\", \"reopens\": 2, \"staleStages\": 1, \"originalZipUnchanged\": true, \"retry\": \"ok\", \"checks\": [\"sqlite\", \"fk\", \"fts\", \"search\"]}\n{\"cut\": \"midway\", \"signal\": \"SIGKILL\", \"reopens\": 2, \"staleStages\": 1, \"originalZipUnchanged\": true, \"retry\": \"ok\", \"checks\": [\"sqlite\", \"fk\", \"fts\", \"search\"]}\n{\"cut\": \"committed\", \"signal\": \"SIGKILL\", \"reopens\": 2, \"staleStages\": 1, \"originalZipUnchanged\": true, \"retry\": \"ok\", \"checks\": [\"sqlite\", \"fk\", \"fts\", \"search\"]}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-D03-2",
+    "R-D03-3",
+    "R-D01-1"
+  ],
+  "tests": [
+    "T-D03-2",
+    "T-D03-3",
+    "T-D01-1"
+  ]
+}
