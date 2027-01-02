@@ -31,7 +31,7 @@ T-S03-1	implementation gap	No optional speaker module to exercise in both disabl
 T-S05-1	test gap	Run paired native launches, fresh preferences, inspect cache, requests, settings and libraries.	docs/acceptance/reports/T-S05-1.json
 T-S05-2	external blocker	Approved candidate, licensing and pinned downloader before transfer fault testing.	NOT RUN
 T-S05-3	external blocker	Two approved pinned models and runtime required before load cancellation and pressure tests.	NOT RUN
-T-K01-1	implementation gap	One atomic persisted result set for two units. Current receipt count progresses via independent jobs.	NOT RUN
+T-K01-1	implementation gap	One atomic persisted result set for two units. Current receipt count progresses via independent jobs.	docs/acceptance/reports/T-K01-1.json
 T-D02-1	external blocker	Operator controls for denial, revocation and explicit recovery during actual tap and microphone capture.	NOT RUN
 T-E03-1	test gap	Inject pressure and low disk with core active and optional worker then verify no restart and durable gap.	docs/acceptance/reports/T-E03-1.json
 T-E04-4	test gap	Real worker collision and fourth rejection with path overlap and interval verification.	docs/acceptance/reports/T-E04-4.json

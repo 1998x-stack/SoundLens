@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "test": "T-K01-1",
+  "caseSHA256": "019f51506616db4345d5bc208673d609150a92f778d6316e5d1527c10a7a9abb",
+  "environment": "macOS 27.4 arm64, Swift 6.4.4 SDK 27.3, Python 3.12.16",
+  "reviewer": "Codex integration review",
+  "scope": "On-disk GRDB. Abort at the second cursor update and reopen with three committed finals. Retry the two new sources twice. One set ID with two distinct source receipts, two knowledge projections and no duplicate advance.",
+  "command": "bash App/receipts.sh",
+  "artifact": "evidence/P7-RECEIPTS.json",
+  "artifactSHA256": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415",
+  "commit": "4a61908eef0d64af8b94450a7aa1e2734ec78292",
+  "testedTree": "11391a96d059f70751ad88a6db043538e3aba80e",
+  "observed": {
+    "cursorAfterAbort": 3,
+    "cursorAfterRetry": 5,
+    "resultSets": 1
+  }
+}

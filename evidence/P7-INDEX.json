@@ -1,0 +1,56 @@
+{
+  "taskID": "P7-INDEX",
+  "parent": "4a61908eef0d64af8b94450a7aa1e2734ec78292",
+  "testedTree": "b4b9019ca325fe46c8cff2f4354a069972b49cf7",
+  "runs": [
+    {
+      "command": "python3.12 tools/preflight.py",
+      "output": "Verified 82 commit trailers and matching evidence files\n+ python3.12 tools/audit.py\n{\n  \"baseline\": \"3ff8cdbbbc7b68b0c02c92e088dc44a9db8ee970\",\n  \"adrs\": 32,\n  \"recoveredSummaries\": 17,\n  \"specifications\": 16,\n  \"links\": 24,\n  \"commitReferences\": 3,\n  \"phases\": [\n    \"P0\",\n    \"P1\",\n    \"P2\",\n    \"P3\",\n    \"P4\",\n    \"P5\",\n    \"P6\",\n    \"P7\"\n  ],\n  \"releaseGates\": [\n    \"G01\",\n    \"G02\",\n    \"G03\",\n    \"G04\",\n    \"G05\",\n    \"G06\",\n    \"G07\",\n    \"G08\",\n    \"G09\",\n    \"G10\",\n    \"G11\",\n    \"G12\"\n  ],\n  \"resolutions\": 15,\n  \"requirements\": 92,\n  \"cases\": 92,\n  \"genericCasesReplaced\": 92,\n  \"acceptance\": {\n    \"NOT RUN\": 28,\n    \"PASS\": 64\n  }\n}\n+ python3.12 -m unittest -v tools.test_audit tools.test_gates tools.test_state tools.test_protocol Preflight.SDK.test_tap Preflight.SDK.test_offline\ntest_all_assertions_detect_mutations (tools.test_audit.AuditTests.test_all_assertions_detect_mutations) ... ok\ntest_baseline_and_release (tools.test_audit.AuditTests.test_baseline_and_release) ... ok\ntest_baseline_drift (tools.test_audit.AuditTests.test_baseline_drift) ... ok\ntest_dangling_references_and_dependency_cycles (tools.test_audit.AuditTests.test_dangling_references_and_dependency_cycles) ... ok\ntest_missing_duplicate_or_generic_case (tools.test_audit.AuditTests.test_missing_duplicate_or_generic_case) ... ok\ntest_refuse_unsupported_claims (tools.test_audit.AuditTests.test_refuse_unsupported_claims) ... ok\ntest_report_must_match_actual_run (tools.test_audit.AuditTests.test_report_must_match_actual_run) ... ok\ntest_stale_evidence_paths_and_case (tools.test_audit.AuditTests.test_stale_evidence_paths_and_case) ... ok\ntest_typed_and_bounded_observations (tools.test_audit.AuditTests.test_typed_and_bounded_observations) ... ok\ntest_bad_inventory (tools.test_gates.GateTests.test_bad_inventory) ... ok\ntest_each_gate_blocks (tools.test_gates.GateTests.test_each_gate_blocks) ... ok\ntest_inventory_cli (tools.test_gates.GateTests.test_inventory_cli) ... ok\ntest_tampered_artifact (tools.test_gates.GateTests.test_tampered_artifact) ... ok\ntest_commit_crash_replay_and_remote (tools.test_state.Recovery.test_commit_crash_replay_and_remote) ... To .state/remote\n * [new branch]      f645b640e7daf4158510f6337e1f8e05a82460e9 -> feat/soundlens-mvp\nok\ntest_dependency_cancel_and_failure_bound (tools.test_state.Recovery.test_dependency_cancel_and_failure_bound) ... ok\ntest_interrupted_evidence_write (tools.test_state.Recovery.test_interrupted_evidence_write) ... ok\ntest_interrupted_validation_and_ownership (tools.test_state.Recovery.test_interrupted_validation_and_ownership) ... ok\ntest_lock (tools.test_state.Recovery.test_lock) ... ok\ntest_missing_command_and_invalid_plan (tools.test_state.Recovery.test_missing_command_and_invalid_plan) ... ok\ntest_process_exit_during_checkpoint (tools.test_state.Recovery.test_process_exit_during_checkpoint) ... ok\ntest_reject_truncation_or_tampering (tools.test_state.Recovery.test_reject_truncation_or_tampering) ... ok\ntest_restart_preserves_unstaged_changes (tools.test_state.Recovery.test_restart_preserves_unstaged_changes) ... ok\ntest_interruptions (tools.test_protocol.ProtocolTest.test_interruptions) ... ok\ntest_worker_intervals (tools.test_protocol.ProtocolTest.test_worker_intervals) ... ok\ntest_explicit_global_signal (Preflight.SDK.test_tap.TapReport.test_explicit_global_signal) ... ok\ntest_reject_missing_silent_or_contaminated_reports (Preflight.SDK.test_tap.TapReport.test_reject_missing_silent_or_contaminated_reports) ... ok\ntest_probe_must_succeed (Preflight.SDK.test_offline.OfflineChecks.test_probe_must_succeed) ... ok\ntest_reconnected_after_start (Preflight.SDK.test_offline.OfflineChecks.test_reconnected_after_start) ... ok\ntest_refuse_reachable_or_unknown_before_launch (Preflight.SDK.test_offline.OfflineChecks.test_refuse_reachable_or_unknown_before_launch) ... ok\n\n----------------------------------------------------------------------\nRan 29 tests in 6.082s\n\nOK\n{\"artifact\": {\"commit\": \"f645b640e7daf4158510f6337e1f8e05a82460e9\", \"sequence\": 9, \"trailer\": \"137a3ad23cc000df3a0c0f3867c284c3eba32ed4cacc2ac404d9da77fb40fc32\"}, \"observed\": {\"corruptEvidenceAccepted\": false, \"matchingCommits\": 1, \"reconciled\": true}, \"test\": \"T-E04-3\"}\n[Errno 2] No such file or directory: './nonexistent'{\"details\": {\"cutPoints\": [\"after-append\", \"before-rename\"], \"replayedSequences\": [5, 8]}, \"observed\": {\"duplicateTasks\": 0, \"forensicCopy\": true, \"parallelWriters\": 0, \"truncationRejected\": true}, \"test\": \"T-E04-2\"}\n{\"test\": \"T-E04-4\", \"observed\": {\"actualPeak\": 3, \"overlappingWrites\": 0, \"fourthRejected\": true}, \"intervals\": [[\"B\", \"Tests/\", 14, 15], [\"A\", \"Sources/\", 10, 18], [\"C\", \"tools/check/\", 12, 19], [\"D\", \"App/\", 17, 20]]}\n+ python3.12 Preflight/SDK/check_tap.py Preflight/SDK/global-synced.txt\nInfo.plist: OK\nmic and system probe built, ad hoc signature verified\nfixture armed, explicitly selected global tap\ntap setup duration=2.175775459 seconds\nsystem callbacks=197 firstBufferBytes=806912 nonzeroBuffers=197 delivery=signal\nfixture advanced after tap start\nlive probe finished\n+ python3.12 Preflight/SQL/test_storage.py\nPython 3.12.16 SQLite 3.55.0 migration SHA256\nb75704b2a0fea488ced2e32ee420b6e3e1bf4c35dc43162cda826e1ee29341d0\n054f1fb802fb2e894063f521afd60ca4ed85c50c3e18dcd3d4f7ee1b6edeadb1\na6cf32177d33da667a00e0bac3bedf07cf3780c718cff1848e4bea420746b662\ntest_atomic_job_and_cursor (__main__.Storage.test_atomic_job_and_cursor) ... ok\ntest_consent_scope_and_revocation (__main__.Storage.test_consent_scope_and_revocation) ... ok\ntest_final_and_revision_provenance (__main__.Storage.test_final_and_revision_provenance) ... ok\ntest_fts_update_delete_rebuild_and_rollback (__main__.Storage.test_fts_update_delete_rebuild_and_rollback) ... ok\ntest_full_disk_sqlite_page_budget (__main__.Storage.test_full_disk_sqlite_page_budget) ... ok\ntest_full_migrations_and_legacy_regression (__main__.Storage.test_full_migrations_and_legacy_regression) ... ok\ntest_legacy_snapshot_reauthorization_and_missing_ledger (__main__.Storage.test_legacy_snapshot_reauthorization_and_missing_ledger) ... ok\ntest_missing_or_advanced_cursor_discards_entire_result (__main__.Storage.test_missing_or_advanced_cursor_discards_entire_result) ... ok\ntest_mixed_source_forget_and_projection_cleanup (__main__.Storage.test_mixed_source_forget_and_projection_cleanup) ... ok\ntest_new_revision_rejects_inflight_result (__main__.Storage.test_new_revision_rejects_inflight_result) ... ok\ntest_orphan_staged_corrupt_missing_and_unsafe_chunk (__main__.Storage.test_orphan_staged_corrupt_missing_and_unsafe_chunk) ... ok\ntest_primary_keys_and_replace_cascades (__main__.Storage.test_primary_keys_and_replace_cascades) ... ok\ntest_process_exit_before_commit (__main__.Storage.test_process_exit_before_commit) ... ok\ntest_session_isolation_and_boundaries (__main__.Storage.test_session_isolation_and_boundaries) ... ok\ntest_thought_deletion_invalidates_mixed_outputs (__main__.Storage.test_thought_deletion_invalidates_mixed_outputs) ... ok\ntest_unrelated_revocation_preserves_authorized_mixed_job (__main__.Storage.test_unrelated_revocation_preserves_authorized_mixed_job) ... ok\ntest_wal_snapshot_and_ledger_restore (__main__.Storage.test_wal_snapshot_and_ledger_restore) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.218s\n\nOK\n+ python3.12 tools/gates.py --status\nG02 BLOCKED — Native file N boundary, menu and timeline passed. L120, TCC and actual microphone and tap transitions require an authorized interactive Mac.\nG03 BLOCKED — Both host routes reachable. Run disconnected L120 without a key through export and restore.\nG04 BLOCKED — 68 held-out public files scored across four groups. Only three mixed references, one technical term, no graded clean/general Mandarin or word-level timing cohort.\nG05 BLOCKED — Scoped loopback, rollback on invalid citations and durable cursor pass. Approved provider and human support judgments pending.\nG06 BLOCKED — Synthetic challenge showed zero Recall@10 on mixed, ambiguous and paraphrased subsets. Human labels and controlled cold-cache tests remain open.\nG07 BLOCKED — Loopback redirect, credential and deletion checks passed. Denial and revocation during live capture need an authorized interactive account.\nG08 BLOCKED — SIGKILL during four archive stages, restart and cleanup passed. Live capture interruption and hardware faults remain unverified.\nG09 FAIL — Cold panel render P95 2.369 s baseline and 2.156 s experimental. No unoccluded sample. No optimization promoted. Live profiling pending.\nG10 NOT RUN — A 60 s harness check passed. File replay tiers cannot establish the required 24 h and applicable 72 h representative hardware results.\nG11 FAIL — 64 scoped passes, 28 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.\nG12 BLOCKED — Ad hoc temporary installations launched. No Developer ID Application identity available. Distribution and independent installation unverified.\nInventory only. No release approval.\nRequested regression checks finished. Live, offline and release checks are separate.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-K01-1",
+    "R-D01-3",
+    "R-S04-2",
+    "R-K04-2",
+    "R-K04-3",
+    "R-U05-1",
+    "R-K02-3",
+    "R-K01-2",
+    "R-P03-3",
+    "R-U05-2",
+    "R-P06-3",
+    "R-D02-2",
+    "R-D02-3",
+    "R-K01-3",
+    "R-E03-3",
+    "R-P01-3",
+    "R-U06-2",
+    "R-K04-1",
+    "R-S03-2",
+    "R-E03-1"
+  ],
+  "tests": [
+    "T-K01-1",
+    "T-D01-3",
+    "T-S04-2",
+    "T-K04-2",
+    "T-K04-3",
+    "T-U05-1",
+    "T-K02-3",
+    "T-K01-2",
+    "T-P03-3",
+    "T-U05-2",
+    "T-P06-3",
+    "T-D02-2",
+    "T-D02-3",
+    "T-K01-3",
+    "T-E03-3",
+    "T-P01-3",
+    "T-U06-2",
+    "T-K04-1",
+    "T-S03-2",
+    "T-E03-1"
+  ]
+}

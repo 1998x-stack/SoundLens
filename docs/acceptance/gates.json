@@ -28,20 +28,24 @@
   },
   "G04": {
     "status": "BLOCKED",
-    "reason": "22 licensed clips and four groups are insufficient for representative annotated held-out audio and word timing.",
+    "reason": "68 held-out public files scored across four groups. Only three mixed references, one technical term, no graded clean/general Mandarin or word-level timing cohort.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P1-NATIVE.json": "abae61784556e79e6a5af3372f49c76b68f7f2fd9b61f878d925db82ef81eac2",
-      "evidence/P0-CORPUS.json": "02a69b844fb9fe66a5cdcdb5adb5b05f317c8cc9881486b3c06a057d0112f8cb"
+      "evidence/P0-CORPUS.json": "02a69b844fb9fe66a5cdcdb5adb5b05f317c8cc9881486b3c06a057d0112f8cb",
+      "evidence/P6-SAMPLE.json": "5ebfa6ed823ff6555fc959faffd1f3b959ec6e47db6199bac0a2e5b680fb1ca3"
     }
   },
   "G05": {
     "status": "BLOCKED",
-    "reason": "Loopback fixtures passed. Need an approved inference endpoint and adjudicated source-support labels.",
+    "reason": "Scoped loopback, rollback on invalid citations and durable cursor pass. Approved provider and human support judgments pending.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-RANGE.json": "ed901d708aabf058868905e346f440b5ffdd6e4ffea07c6977339d2303c890d2",
-      "evidence/P6-PRIVACY.json": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9"
+      "evidence/P6-PRIVACY.json": "ad020ce1aa08645611b051b0f47cee008035aba564d69e847e710ffcf83f2df9",
+      "evidence/P6-CURSOR.json": "56b797bce7eaed59d8a9fbd3baea98eed5610706feef4f03ecb9333d59b809f8",
+      "evidence/P6-INTENT.json": "031dc0d8a5d5fb38233f972dffc07050747ba470f5f83285f5191a5e1f90f3b2",
+      "evidence/P7-RECEIPTS.json": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415"
     }
   },
   "G06": {
@@ -96,12 +100,13 @@
   },
   "G11": {
     "status": "FAIL",
-    "reason": "63 scoped passes, 29 cases outstanding. See docs/acceptance/gaps.tsv.",
+    "reason": "64 scoped passes, 28 outstanding. No optional exclusions granted. See docs/acceptance/gaps.tsv.",
     "reviewer": "Codex release engineering review",
     "relatedEvidence": {
       "evidence/P6-RESULTS.json": "140a559b7b01b5e9bf6692f4d2969f03ee287d5a34d221f4dd9a7a528f3507d8",
       "evidence/P7-REGRESS.json": "d720b0e6357d954059201ef44c5d2c623669579947c23460e5c25b64d3cc1f6e",
-      "evidence/P7-RECOVERY.json": "c3e55cbfffcc7d97fe212e60de9d08643c911a93adb91703af2c634937f39c51"
+      "evidence/P7-RECOVERY.json": "c3e55cbfffcc7d97fe212e60de9d08643c911a93adb91703af2c634937f39c51",
+      "evidence/P7-RECEIPTS.json": "9aaab5970daf7df83a7d1c64e7a400be6ffb4f4deebd37dba44db3274c204415"
     }
   },
   "G12": {
