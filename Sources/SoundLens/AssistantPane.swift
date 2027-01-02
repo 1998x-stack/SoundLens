@@ -7,6 +7,7 @@ struct AssistantPane: View {
     let model: Model
     @Environment(\.dismiss) private var dismiss
     @State private var key = ""
+    @State private var showRange = false
     private var session: String? { model.selectedEntry?.session ?? model.selection }
 
     var body: some View {
@@ -63,6 +64,10 @@ struct AssistantPane: View {
                                 }
                             }.disabled(row.kind == "thought" && !ai.thoughts)
                         }
+                        Button("Analyze a segment or time range…") { showRange = true }
+                            .sheet(isPresented: $showRange) {
+                                RangeSheet(ai: ai, model: model, session: session)
+                            }
                         if ai.automatic == nil {
                             Button("Analyze session and follow new text…") {
                                 let scope = ai.thoughts ? "including personal thoughts" : "excluding personal thoughts"
@@ -95,5 +100,99 @@ struct AssistantPane: View {
             if ai.pressure { Text("Optional analysis paused under resource pressure.") }
             Text(ai.status).foregroundStyle(.secondary)
         }.padding(24).frame(width: 520)
+    }
+}
+
+/// Parse decimal seconds without rounding an authorization outward.
+enum SessionSeconds {
+    static func nanos(_ value: String) -> Int64? {
+        let components = value.split(separator: ".", omittingEmptySubsequences: false)
+        guard (1...2).contains(components.count), value.count <= 20,
+              components.allSatisfy({ !$0.isEmpty && $0.utf8.allSatisfy { (48...57).contains($0) } })
+        else { return nil }
+        let fraction = components.count == 2 ? String(components[1]) : ""
+        guard fraction.count <= 9 else { return nil }
+        return Int64(String(components[0]) + fraction + String(repeating: "0", count: 9 - fraction.count))
+    }
+
+    static func string(_ time: Int64) -> String {
+        let whole = time / 1_000_000_000
+        var fraction = String(format: "%09lld", time % 1_000_000_000)
+        while fraction.last == "0" { fraction.removeLast() }
+        return fraction.isEmpty ? String(whole) : "\(whole).\(fraction)"
+    }
+}
+
+private struct RangeSheet: View {
+    let ai: Assistant
+    let model: Model
+    let session: String
+    @Environment(\.dismiss) private var dismiss
+    @State private var segments: [AnalysisSegment] = []
+    @State private var chosen = ""
+    @State private var from = ""
+    @State private var to = ""
+    @State private var message = ""
+
+    private var selected: AnalysisSegment? { segments.first { $0.id == chosen } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Analyze a range").font(.title2.bold())
+            Text("Only complete Apple transcripts within both limits are eligible. Thoughts and partial text stay private.")
+            Picker("Segment", selection: $chosen) {
+                ForEach(segments) { segment in
+                    Text("\(segment.title) · \(clockText(segment.start))").tag(segment.id)
+                }
+            }.onChange(of: chosen) {
+                if let selected {
+                    from = SessionSeconds.string(selected.start)
+                    to = selected.end.map(SessionSeconds.string) ?? ""
+                    message = ""
+                }
+            }
+            Text("Seconds from the start of this session").font(.caption)
+            HStack {
+                TextField("From", text: $from)
+                Text("to")
+                TextField("End in seconds", text: $to)
+            }
+            if !message.isEmpty { Text(message).foregroundStyle(.secondary) }
+            HStack {
+                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                Spacer()
+                Button("Review request…") { review() }
+                    .disabled(selected == nil || !ai.active || ai.busy || ai.pressure || model.working)
+            }
+        }.padding(22).frame(width: 420)
+        .onAppear {
+            do {
+                segments = try model.library.analysisSegments(session: session)
+                chosen = model.selectedEntry?.segment ?? segments.first?.id ?? ""
+                if segments.isEmpty { message = "No segments are available." }
+            } catch { message = "Cannot load the local segment list." }
+        }
+    }
+
+    private func review() {
+        guard let selected, let start = SessionSeconds.nanos(from), let end = SessionSeconds.nanos(to),
+              start >= selected.start, end <= (selected.end ?? Int64.max), start < end
+        else { message = "Enter increasing decimal seconds inside this segment."; return }
+        do {
+            let request = try ai.review(session, segment: chosen, start: start, end: end)
+            guard !request.window.ids.isEmpty else { message = "No complete transcripts in this range."; return }
+            let count = request.window.ids.count
+            let info = """
+            \(request.provider.endpoint)
+            \(selected.title) · \(from) to \(to) seconds
+            Up to \(count) source requests. Charges may apply. Thoughts are excluded. Completed jobs are skipped.
+            """
+            guard model.ask("Send these sources to \(request.provider.model)?", info),
+                  selected.id == chosen, start == SessionSeconds.nanos(from), end == SessionSeconds.nanos(to),
+                  !model.working else { return }
+            ai.confirm(request, currentSession: model.selectedEntry?.session ?? model.selection)
+            dismiss()
+        } catch LibraryError.exceedsLimit { message = "More than 32 transcripts. Choose a shorter range." }
+        catch { message = "Could not review sources. Recheck authorization." }
     }
 }

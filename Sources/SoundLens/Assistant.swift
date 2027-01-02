@@ -107,19 +107,47 @@ import SwiftUI
         if !busy && !pressure { analyze(session, id: nil) }
     }
 
+    struct Review {
+        let window: AnalysisWindow
+        let provider: Provider
+        fileprivate let authorization: UInt64
+    }
+
+    func review(_ session: String, segment: String, start: Int64, end: Int64) throws -> Review {
+        guard let enabled, automatic == nil, !busy, !pressure else { throw GatewayError.permission }
+        return Review(window: try library.analysisWindow(session: session, segment: segment, start: start, end: end),
+                      provider: enabled, authorization: revision)
+    }
+
+    func confirm(_ review: Review, currentSession: String?) {
+        guard review.authorization == revision, review.provider == enabled, !review.window.ids.isEmpty,
+              currentSession == review.window.session, automatic == nil else { return }
+        process(review.window.session, id: nil, window: review.window)
+    }
+
     func analyze(_ session: String, id: String?) {
+        process(session, id: id, window: nil)
+    }
+
+    private func process(_ session: String, id: String?, window: AnalysisWindow?) {
         guard let provider = enabled, !busy, !pressure else { return }
         busy = true
         pending = false
-        let expected = revision, allow = thoughts
+        let expected = revision, allow = window == nil && thoughts
         status = "Analyzing authorized text…"
         task = Task {
             do {
-                var ids = try id.map { [$0] } ?? library.pendingAnalysis(session: session,
+                var saved = 0
+                var ids = try window?.ids ?? id.map { [$0] } ?? library.pendingAnalysis(session: session,
                     provider: provider.endpoint, model: provider.model, thoughts: allow)
                 while let next = ids.first {
                     guard expected == revision else { throw CancellationError() }
-                    if pressure { pending = true; busy = false; return }
+                    if pressure {
+                        pending = automatic != nil
+                        status = pending ? "Waiting for resources." : "Analysis interrupted. Review any remaining sources."
+                        busy = false
+                        return
+                    }
                     ids.removeFirst()
                     if let job = try library.beginAnalysis(session: session, id: next, provider: provider.endpoint,
                             model: provider.model, thoughts: allow, manual: id != nil) {
@@ -127,23 +155,31 @@ import SwiftUI
                             let input = Input(id: next, session: session, thought: job.thought, text: job.text)
                             let token = try await gateway.grant(generation: generation, session: session, ids: [next], thoughts: allow)
                             guard expected == revision else { throw CancellationError() }
+                            if let window { try library.validateWindow(window, job: job) }
                             try library.validateAnalysis(job)
                             let response = try await gateway.analyze(grant: token, inputs: [input], instruction: Grounded.instruction)
                             guard expected == revision else { throw CancellationError() }
                             let verified = try Grounded.parse(response, input: input)
                             try library.commitAnalysis(job, refined: verified.revision, items: verified.items)
+                            saved += 1
                             refresh?()
                         } catch {
                             try library.cancelAnalysis(job)
                             throw error
                         }
                     }
-                    if id == nil && ids.isEmpty && automatic == session {
+                    if window == nil && id == nil && ids.isEmpty && automatic == session {
                         ids = try library.pendingAnalysis(session: session, provider: provider.endpoint,
                                                           model: provider.model, thoughts: allow)
                     }
                 }
-                if expected == revision { status = automatic == nil ? "Analysis saved." : "Following the authorized session." }
+                if expected == revision {
+                    if let window {
+                        status = "Saved \(saved) of \(window.ids.count) sources. Earlier or unavailable jobs are skipped."
+                    } else {
+                        status = automatic == nil ? "Analysis saved." : "Following the authorized session."
+                    }
+                }
             } catch {
                 if expected == revision {
                     status = message(error)

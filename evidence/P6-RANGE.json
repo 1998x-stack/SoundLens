@@ -1,0 +1,27 @@
+{
+  "taskID": "P6-RANGE",
+  "parent": "d1609b6097bf42c0c5ee9146b9bb8c89ae31925b",
+  "testedTree": "065ce1d502ce61da77285e28b5e9c34d4120d8b8",
+  "runs": [
+    {
+      "command": "python3.12 App/range.py",
+      "output": "{\"details\": {\"end\": 4000000000, \"id\": \"BC96BDCC-F0EB-4F6A-A0C0-4B8F9D3A2B42\", \"start\": 2000000000}, \"observed\": {\"otherSegmentBytes\": 0, \"selectedRangeOnly\": true, \"thoughtBytes\": 0}, \"test\": \"T-P03-3\"}\n{\"details\": {\"dispatches\": 4, \"notifications\": \"native assistant\"}, \"observed\": {\"duplicateCommits\": 0, \"manualHandled\": true, \"segmentFinalized\": true, \"stopFlushed\": true, \"thoughtAnalyzed\": true}, \"test\": \"T-U05-2\"}\n",
+      "exitCode": 0
+    },
+    {
+      "command": "python3.12 App/scope.py --listing",
+      "output": "{\"details\": {\"authorizedSessions\": 1, \"sessions\": 2}, \"observed\": {\"citationsInA\": true, \"libraryMutations\": 0, \"sessionBBytes\": 0, \"thoughtBytes\": 0}, \"test\": \"T-K04-2\"}\n{\"details\": {\"fixture\": \"invented quote then explicit abstention\", \"invalidReplyRejected\": true}, \"observed\": {\"abstained\": true, \"fabricatedCosts\": 0, \"toolCalls\": 0}, \"test\": \"T-K04-3\"}\n{\"details\": {\"stableTransactions\": 2}, \"observed\": {\"firstDelta\": \"A\", \"secondDelta\": \"B\", \"volatileInputs\": 0}, \"test\": \"T-U05-1\"}\n{\"details\": {\"candidates\": 2}, \"observed\": {\"fabricatedFields\": 0, \"unspecifiedAccepted\": true}, \"test\": \"T-K02-3\"}\n{\"details\": {\"checkedUTC\": \"2027-01-02T00:00:57.699317+00:00\", \"launches\": 2, \"model\": \"deepseek-flash\", \"pageSHA256\": \"bf037415fd61bc77116e3760cc4dbb2eafbbee28da3f2e9439ddc2a85770e2b5\", \"url\": \"https://api-docs.deepseek.com/quick_start/pricing/\"}, \"observed\": {\"automaticCalls\": 0, \"customValuesPersist\": true, \"identifierVerified\": true}, \"test\": \"T-K01-2\"}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-P03-3",
+    "R-U05-2",
+    "R-K04-2"
+  ],
+  "tests": [
+    "T-P03-3",
+    "T-U05-2",
+    "T-K04-2"
+  ]
+}
