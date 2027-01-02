@@ -1,0 +1,22 @@
+{
+  "taskID": "P6-WATCH",
+  "parent": "4da54c935c607b80a1bf98bd19a4743df0e00d3d",
+  "testedTree": "832e54da553aee8ab7fb5784356256faf0d6c825",
+  "runs": [
+    {
+      "command": "swift test --build-system native --scratch-path .build/work --force-resolved-versions --filter MeasuredTests",
+      "output": "[0/1] Planning build\nBuilding for debugging...\n[0/7] Write sources\n[1/7] Write swift-version--58304C5D6DBC2206.txt\n[3/5] Emitting module AudioTests\n[4/5] Compiling AudioTests MeasuredTests.swift\n[4/6] Write Objects.LinkFileList\n[5/6] Linking SoundLensPackageTests\nBuild complete! (2.95s)\nwarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n◇ Test run started.\n↳ Testing Library Version: 2503\n↳ Target Platform: arm64e-apple-macos14.0\n◇ Suite MeasuredTests started.\n◇ Test digitalWriterBytes() started.\n◇ Test stalledQueueAccounting() started.\n{\"details\":{\"accepted\":[0,1,2,3,4,5,6,7],\"producerNS\":53041,\"rejected\":4,\"setupNS\":1526584},\"observed\":{\"accountedBuffers\":12,\"peakDepth\":8,\"producerBlocked\":false,\"silentDrops\":0},\"test\":\"T-E03-2\"}\n✔ Test stalledQueueAccounting() passed after 0.008 seconds.\n2027-01-02 19:33:38.910 swiftpm-testing-helper[40276:81463210] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.\n2027-01-02 19:33:38.932 swiftpm-testing-helper[40276:81463210] Audio files cannot be non-interleaved. Ignoring setting AVLinearPCMIsNonInterleaved YES.\n{\"details\":{\"chunks\":2,\"frames\":62400,\"inputSHA256\":\"002a42a568ee2f3ceab84568735be86cc619e7ebfe18c4c094a1bcc4023a15a3\",\"outputSHA256\":\"002a42a568ee2f3ceab84568735be86cc619e7ebfe18c4c094a1bcc4023a15a3\",\"path\":\"interleaved PCM through CaptureRing and ChunkWriter, no optional nodes\",\"rate\":48000,\"samples\":124800},\"observed\":{\"AEC\":false,\"AGC\":false,\"NS\":false,\"sampleMismatch\":0},\"test\":\"T-A02-1\"}\n✔ Test digitalWriterBytes() passed after 0.112 seconds.\n✔ Suite MeasuredTests passed after 0.112 seconds.\n✔ Test run with 2 tests in 1 suite passed after 0.113 seconds.\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-E03-2",
+    "R-A02-1",
+    "R-A04-3"
+  ],
+  "tests": [
+    "T-E03-2",
+    "T-A02-1",
+    "T-A04-3"
+  ]
+}

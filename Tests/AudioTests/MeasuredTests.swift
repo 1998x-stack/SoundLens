@@ -14,19 +14,31 @@ struct MeasuredTests {
     @Test func stalledQueueAccounting() throws {
         let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48_000, channels: 1))
         let ring = try CaptureRing(input: format, capacity: 8, maxFrames: 64)
-        // No consumer runs until the producer signals completion or the watchdog fires.
+        // Do not charge dispatch-pool starvation or allocating the fixture
+        // to the ring. Neither is part of push(). Bound both phases separately.
+        let ready = DispatchSemaphore(value: 0)
+        let start = DispatchSemaphore(value: 0)
         let finished = DispatchSemaphore(value: 0)
-        DispatchQueue.global().async {
+        let setup = DispatchTime.now()
+        Thread.detachNewThread {
             defer { ring.close(); finished.signal() }
             guard let raw = AVAudioPCMBuffer(pcmFormat: ring.format, frameCapacity: 64),
                   let plane = raw.floatChannelData?[0] else { return }
             raw.frameLength = 64
+            plane.update(repeating: 0, count: 64)
+            ready.signal()
+            guard start.wait(timeout: .now() + 5) == .success else { return }
             for packet in 0..<12 {
                 plane[0] = Float(packet)
                 ring.push(raw.audioBufferList, sampleTime: Double(packet * 64))
             }
         }
-        let blocked = finished.wait(timeout: .now() + 5) == .timedOut
+        try #require(ready.wait(timeout: .now() + 5) == .success, "producer fixture did not initialize")
+        let begin = DispatchTime.now()
+        start.signal()
+        let blocked = finished.wait(timeout: begin + 5) == .timedOut
+        let end = DispatchTime.now()
+        try #require(!blocked, "producer timed out before any consumer ran")
         let depth = ring.count
         var sequences = [Int]()
         while let item = try ring.pull() {
@@ -34,9 +46,14 @@ struct MeasuredTests {
             sequences.append(Int(plane[0]))
         }
         let count = sequences.count + ring.dropped
-        try #require(!blocked && ring.drained && depth == 8 && ring.dropped == 4 && sequences == Array(0..<8))
+        try #require(ring.drained)
+        try #require(depth == 8)
+        try #require(ring.dropped == 4)
+        try #require(sequences == Array(0..<8))
         try emit("T-E03-2", ["peakDepth": depth, "accountedBuffers": count, "silentDrops": 12-count,
-                            "producerBlocked": blocked], ["accepted": sequences, "rejected": ring.dropped])
+                            "producerBlocked": blocked], ["accepted": sequences, "rejected": ring.dropped,
+                                "setupNS": begin.uptimeNanoseconds - setup.uptimeNanoseconds,
+                                "producerNS": end.uptimeNanoseconds - begin.uptimeNanoseconds])
     }
 
     @Test func digitalWriterBytes() throws {
