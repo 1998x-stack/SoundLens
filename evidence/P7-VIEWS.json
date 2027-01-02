@@ -1,0 +1,22 @@
+{
+  "taskID": "P7-VIEWS",
+  "parent": "b84fe8c0394d1bc9d9ecdad23864983986dff247",
+  "testedTree": "092345fde54cbcddd5f37126925e8fc853d00f3a",
+  "runs": [
+    {
+      "command": "python3.12 App/views.py",
+      "output": "{\"test\": \"T-U03-2\", \"observed\": {\"raw\": \"15 mg\", \"provenanceVisible\": true, \"rawMutations\": 0}, \"details\": {\"processes\": 2}}\nBoth application UI fixtures selected two segments and one thought. Provider disabled.\n{\"test\": \"T-U06-1\", \"observed\": {\"correctDetails\": 3, \"remoteCalls\": 0}, \"details\": {\"providerEnabled\": false, \"scope\": \"offscreen SwiftUI details; Foundation URL observer\"}}\n",
+      "exitCode": 0
+    }
+  ],
+  "requirements": [
+    "R-U03-2",
+    "R-U06-1",
+    "R-U03-3"
+  ],
+  "tests": [
+    "T-U03-2",
+    "T-U06-1",
+    "T-U03-3"
+  ]
+}
